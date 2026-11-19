@@ -1,0 +1,6 @@
+# Project documents
+
+- [Final proposal, TA feedback, and updates](9.66_final_proposal.md) includes the BrickBench-Runs pilot plan. The [original proposal PDF](9.66_final_proposal.pdf) is also available.
+- [Data source review (Chinese)](lego_data_sources_zh.md) compares BrickNet, LDraw OMR, and MEPNet and discusses how BrickGPT could contribute candidate structures.
+- [Literature and research plan (Chinese)](lego_research_plan_zh.md) covers related work, baseline models, and possible experiments. The final proposal makes the human study optional.
+- [Original LEGO project description](ta_lego_proposal.md) from the TA-endorsed project list.
