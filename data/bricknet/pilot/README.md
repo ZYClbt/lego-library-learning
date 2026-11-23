@@ -34,3 +34,21 @@ After generating the primitive programs, run `python scripts/learn_components.py
 Selection greedily maximizes net UTF-8 source bytes saved, requiring uses in two distinct models and disallowing overlapping primitive statements. Both alternatives use the same primitive formatter with one statement per line. The score charges for definition text, calls, all arguments and statement-position metadata. This text cost depends on the serialization. It measures in-sample compression, and the greedy search does not guarantee the globally smallest library.
 
 On the 80-model pilot, 13 of 24 candidates were retained, accounting for 42 calls. Primitive programs used 252,290 bytes; rewritten programs used 247,028 bytes plus 2,942 bytes of definitions. All model slices matched the source NPZ by shape, dtype and bytes, including node and contact order. The three-part door-rail function m16 saved 107 bytes across SFT rows 20557 and 27377 after paying its 314-byte definition cost. The slots keyword carries the original zero-based primitive statement positions for lossless expansion; it is handled by the DSL interpreter.
+
+## Frozen library on the official validation split
+
+Place the released validation graph archive at `data/bricknet/val.npz.xz`. Run `python scripts/evaluate_library.py` from the project root with the trained library in place. The evaluation reads its definitions unchanged (SHA-256 `cadf0bd13d8a6ce30072a28f9e880d4a14471752be70e354c193fb6a4f36482f`). Programs and per-model costs are written to `data/bricknet/val_programs/`. All 158 eligible rows out of 512 were evaluated with the same size and stud-fraction thresholds as the pilot. No captions or validation examples were used to fit the macros.
+
+Matches must satisfy the frozen function body, including literal constants, shared arguments and every internal contact. Free yaw parameters can take the exact observed value. For each model, greedily select non-overlapping positive-savings calls, largest savings first. Byte costs use the training formatter and include call-site slots. Expanded programs reproduced all 158 graph slices exactly in shape, dtype and bytes.
+
+| Macro | Exact matches | Calls used | Models using it | Bytes saved |
+|---|---:|---:|---:|---:|
+| m00 | 1 | 1 | 1 | 188 |
+| m01 | 2 | 2 | 2 | 202 |
+| m06 | 1 | 1 | 1 | 102 |
+| m09 | 10 | 7 | 4 | 706 |
+| m19 | 3 | 3 | 2 | 432 |
+| m21 | 2 | 1 | 1 | 176 |
+| m23 | 14 | 12 | 8 | 647 |
+
+The other six functions (m04, m05, m08, m13, m16, m22) had zero exact matches. Overall, 27 calls across 17 designs reduced 444,859 bytes to 442,406, saving 2,453 bytes with the shared library available. Shipping all 2,942 library bytes once brings the total to 445,348 bytes, 489 above baseline. This measures cross-design transfer on the eligible val subset. Novel motif combinations were not explicitly held out.

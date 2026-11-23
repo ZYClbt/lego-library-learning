@@ -11,3 +11,5 @@
 /data/bricknet/pilot/library/
 
 __pycache__/
+
+/data/bricknet/val_programs/
