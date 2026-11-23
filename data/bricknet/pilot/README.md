@@ -52,3 +52,17 @@ Matches must satisfy the frozen function body, including literal constants, shar
 | m23 | 14 | 12 | 8 | 647 |
 
 The other six functions (m04, m05, m08, m13, m16, m22) had zero exact matches. Overall, 27 calls across 17 designs reduced 444,859 bytes to 442,406, saving 2,453 bytes with the shared library available. Shipping all 2,942 library bytes once brings the total to 445,348 bytes, 489 above baseline. This measures cross-design transfer on the eligible val subset. Novel motif combinations were not explicitly held out.
+
+## Parameterized paired placements
+
+Run `python scripts/paired_rules.py` after the frozen-library evaluation. The specified family is an open triple: one anchor and two same-type child bricks with matching child-side stud interfaces and matching yaw rounded to 0.1 degrees. Colors may differ. Training groups instances by contact count and direction, binds constants, shares identical argument columns, and greedily adds variants that reduce training text bytes after paying their definitions and allowing for competition with the original 13 macros. Raw yaw remains lossless. This experiment covers single-brick children. Matching, interpretation and rendering conventions are shared across alternatives; the metric charges for DSL text, including all actual arguments and slots.
+
+Seven variants were selected on 80 SFT graphs; combined training coverage was 71/80 and net savings were 17,496 bytes. Only then were the same 158 validation rows loaded. The old-library result was checked against the prior per-model costs. All six split-by-library conditions reconstructed every graph slice exactly.
+
+| Validation library | Models using calls | Calls | Program bytes | Definition bytes | Net bytes saved vs. 444,859 |
+|---|---:|---:|---:|---:|---:|
+| Frozen 13 | 17 | 27 | 442,406 | 2,942 | −489 |
+| Seven paired variants | 115 | 207 | 410,992 | 3,504 | 30,363 |
+| Both | 121 | 226 | 409,246 | 6,446 | 29,167 |
+
+The combined library covers 104 additional designs and saves an additional 29,656 bytes net relative to the old library. The paired-only condition reuses the same variants selected for the combined library. All seven transferred. The original functions shorten the paired-only programs by another 1,746 bytes, below their 2,942-byte definition cost on this batch. The validation split had already informed the earlier experiment; these results measure transfer of a prespecified rule family to new designs, not performance on a fresh blind test. Local frozen definitions and per-model CSVs are under `data/bricknet/paired_rules/`.
