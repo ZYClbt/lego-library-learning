@@ -9,3 +9,5 @@
 /data/bricknet/pilot/programs/
 
 /data/bricknet/pilot/library/
+
+__pycache__/
