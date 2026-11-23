@@ -4,3 +4,4 @@
 - [Data source review (Chinese)](lego_data_sources_zh.md) compares BrickNet, LDraw OMR, and MEPNet and discusses how BrickGPT could contribute candidate structures.
 - [Literature and research plan (Chinese)](lego_research_plan_zh.md) covers related work, baseline models, and possible experiments. The final proposal makes the human study optional.
 - [Original LEGO project description](ta_lego_proposal.md) from the TA-endorsed project list.
+- [Construction language design](dsl_design.md) connects the pilot motifs to related work and a proposed DSL experiment.
