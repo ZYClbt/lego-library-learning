@@ -18,3 +18,11 @@ Seed 966 selects 80 distinct SFT rows uniformly without replacement from 19,831 
 In total, 23 port-specific two-part signatures and one open three-part signature occur in at least two distinct model rows. Captions were used for interpretation only. This is exploratory evidence from the sampled rows; transfer and net description-length savings require a held-out evaluation.
 
 From the project root, reproduce with `python scripts/bricknet_pilot.py` using NumPy, the two original SFT archives and the v1 part-name vocabulary in `data/bricknet/`. [Official schema](https://github.com/kulits/BrickNet/blob/master/DATA.md) · [Part vocabulary](https://github.com/kulits/BrickNet/blob/master/src/bricknet/_data/v1/part_names.json)
+
+## Primitive construction programs
+
+Run `python scripts/bricknet_dsl.py` from the project root after generating the pilot. It writes one plain-text program per SFT row to `programs/sft_<row>.lego`, reads each file through a literal-call interpreter, and saves the verified graph batch to `reconstructed.npz`. The 80 programs reproduce all nine arrays, including their dtypes, shapes, node and contact order, and binary64 joint parameters.
+
+`part(handle, stem, color=...)` declares a brick using the BrickNet catalog stem and original color code. `connect(a, port_a, b, port_b, kind, ...)` records one oriented connector contact; several statements may reference the same two bricks. Optional yaw, flip and rotation arguments default to positive zero, false and a zero vector. The arguments preserve BrickNet's raw joint semantics, including the slide value in the yaw field for axle contacts. The statements describe the finished graph. Their order is not a human assembly trace.
+
+In row 20557, p2 is the 2×6 plate and p4 and p5 are the door rails. In row 27377, p5 is the plate and p2 and p7 are the rails. The pilot matcher rounded angles when proposing this motif; the interpreter retains the original values.

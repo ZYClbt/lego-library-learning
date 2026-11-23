@@ -5,3 +5,5 @@
 /data/bricknet/pilot/*.npz
 /data/bricknet/pilot/*.jsonl
 /data/bricknet/pilot/paired_placements.json
+
+/data/bricknet/pilot/programs/
