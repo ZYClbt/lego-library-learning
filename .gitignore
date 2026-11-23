@@ -1,1 +1,7 @@
 .DS_Store
+
+# Local BrickNet archives and reproducible pilot outputs
+/data/bricknet/*.xz
+/data/bricknet/pilot/*.npz
+/data/bricknet/pilot/*.jsonl
+/data/bricknet/pilot/paired_placements.json
