@@ -5,3 +5,4 @@
 - [Literature and research plan (Chinese)](lego_research_plan_zh.md) covers related work, baseline models, and possible experiments. The final proposal makes the human study optional.
 - [Original LEGO project description](ta_lego_proposal.md) from the TA-endorsed project list.
 - [Construction language design](dsl_design.md) connects the pilot motifs to related work and a proposed DSL experiment.
+- [Illustrated pilot report (Chinese, PDF)](bricknet_pilot_report_zh.pdf) summarizes held-out component reuse, compression costs, and reconstruction.
