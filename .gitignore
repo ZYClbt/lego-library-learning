@@ -15,3 +15,5 @@ __pycache__/
 /data/bricknet/val_programs/
 
 /data/bricknet/paired_rules/
+
+/data/bricknet/stitch_ordered/

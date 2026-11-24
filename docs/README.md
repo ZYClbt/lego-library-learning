@@ -6,3 +6,4 @@
 - [Original LEGO project description](ta_lego_proposal.md) from the TA-endorsed project list.
 - [Construction language design](dsl_design.md) connects the pilot motifs to related work and a proposed DSL experiment.
 - [Illustrated pilot report (Chinese, PDF)](bricknet_pilot_report_zh.pdf) summarizes held-out component reuse, compression costs, and reconstruction.
+- [Ordered Stitch baseline](stitch_ordered.md) documents the Conda environment, encoding and comparison.
