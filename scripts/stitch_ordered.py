@@ -10,7 +10,6 @@ import time
 from collections import Counter
 
 import numpy as np
-import stitch_core as stitch
 
 from bricknet_dsl import DATA, PILOT, SCHEMA, encode, interpret
 from evaluate_library import RESULTS
@@ -123,6 +122,7 @@ def load_rows(split: str, rows: list[int], stems: list[str]):
 
 
 def main() -> None:
+    import stitch_core as stitch
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(DATA, "part_names.json")) as source:
         stems = list(json.load(source))
