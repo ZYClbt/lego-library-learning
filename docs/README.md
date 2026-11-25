@@ -8,3 +8,4 @@
 - [Illustrated pilot report (Chinese, PDF)](bricknet_pilot_report_zh.pdf) summarizes held-out component reuse, compression costs, and reconstruction.
 - [Ordered Stitch baseline](stitch_ordered.md) documents the Conda environment, encoding and comparison.
 - [Research framework (Chinese)](research_framework_zh.md) outlines the research questions, experimental factors, and evaluation. A [one-page PDF](research_framework_zh.pdf) is available.
+- [Three-method DSL comparison (Chinese)](method_comparison_zh.md) compares frozen Stitch and SUBDUE libraries, a budgeted DreamCoder run, and a held-out composition probe.
