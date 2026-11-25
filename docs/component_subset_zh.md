@@ -47,3 +47,11 @@ conda run -n lego-library-learning python scripts/scan_component_splits.py
 | pt | 253,623 | 27,126 | 9,044 | 335 |
 
 各签名在不同 split 的支持数见[完整普查](../results/component_subset/split_census.json)，索引与目标清单一致。[BrickNet 官方数据说明](https://github.com/kulits/BrickNet/blob/master/DATA.md)
+
+## 超过三块的固定组件
+
+在两组各 80 个训练模型上，取消三砖上限，逐层扩展全部跨至少两个模型复现的连通诱导子图（包括环）。保留上述型号、接口、方向和角度档要求，忽略颜色。按节点的局部标签分组，对并列节点枚举排列，依全部内部接触去重。若某层没有跨模型复现的连通子图，更大者也不可能复现，因为任一更大连通图都能删去一块砖并保持连通。
+
+原随机组最大的复现结构为三砖双门轨。混合型号组在 4、6、8、10、12、13 块时分别有 303、637、822、422、39、4 种复现签名；14 块为零。13 块实例之一含 7 种零件、20 处接触，见模型 42892（全模 21 块）和 52393（17 块）。一个共享核心能贡献很多互相嵌套的签名，不能把签名数直接当作独立组件或可累加的压缩收益。结果仅限这两组训练模型。[计数和实例中的零件节点](../results/component_subset/larger_components.json)
+
+复现命令为 `conda run -n lego-library-learning python scripts/larger_components.py`。
