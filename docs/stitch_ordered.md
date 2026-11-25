@@ -36,3 +36,17 @@ Training search took 47.76 seconds on the local ARM64 CPU. All 80 training model
 | Fixed components | 17/158 | 442,406 | 2,942 | −489 |
 
 The common primitive baseline is 444,859 bytes. The full expanded Stitch library is generated locally at `data/bricknet/stitch_ordered/library.lego`. All 13 definitions occurred in shortened validation programs.
+
+## Where the held-out byte savings come from
+
+The table accounts for direct calls in the 135 validation programs retained in rewritten form. A contact template gets credit for its entire expansion, including the nested negative-zero yaw. Each family pays for its definitions once. These are contributions to the frozen encoding; retraining without a family could produce different calls.
+
+| Function family | Direct calls | Gross bytes saved | Definition bytes | Net bytes saved |
+|---|---:|---:|---:|---:|
+| Four yaw constants (fn_1, fn_7–9) | 2,920 | 45,977 | 175 | 45,802 |
+| Seven single-contact templates (fn_3–6, fn_10–12) | 1,877 | 44,574 | 577 | 43,997 |
+| Part declaration (fn_2) | 2,403 | 14,418 | 68 | 14,350 |
+| Statement sequence (fn_0) | 3,941 | −33,013 | 66 | −33,079 |
+| Total | 11,141 | 71,956 | 886 | 71,070 |
+
+For the three local families, multiply each literal expansion's byte difference by its direct call count. Attribute the remaining difference to sequence rendering, including nested calls and explicit returns. In primitive text, successive statements already cost only a newline separator. Stitch learns over explicit sequence nodes, so a sequence abstraction can reduce its native cost while adding bytes to the printed DSL.
