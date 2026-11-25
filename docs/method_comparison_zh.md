@@ -42,3 +42,11 @@ conda run -n lego-library-learning python scripts/unseen_pairs.py
 ```
 
 上游版本见 [SUBDUE 源码](https://github.com/holderlb/Subdue/tree/f33567dea2fa7e9595c27b807f16b120a7bdebb2) 和 [DreamCoder 源码](https://github.com/ellisk42/ec/tree/cb0e63f5c33cd2de360b791038b0f5272750270e)。
+
+## 成对安装的 oracle 诊断
+
+在同一批 158 个验证模型上，直接检查连接图得到 711 个符合现有 paired 接口条件的实例（可重叠），分布于 119 个模型。这是该探针的模型覆盖上限。84 个模型包含训练中从未直接相邻、但型号分别熟悉的新搭配；现有冻结规则在其中 72 个模型上实际调用于新搭配。统计调用时检查了每个被选中的实例。
+
+固定由训练数据拟合的七个规则及其 DSL 调用编码后，对每个验证图精确求解最大节省量的不重叠调用组合。按某个零件是否参加调用分支：要么排除包含它的所有候选，要么逐一选取其中一个并排除与之共享零件的候选。每个调用都包含三个零件声明，所以共享零件与声明冲突等价。冻结库成本照常扣除。贪心净省 30,363 字节，最优选择净省 30,802 字节（6.92%）；两者均使 115 个模型变短。最优改写逐字段、逐字节还原全部 158 个模型。这个上限仅适用于指定库、匹配器和计价方式；自动发现未知规则和更高层组件仍是开放问题。
+
+复现命令为 `conda run -n lego-library-learning python scripts/paired_oracle.py`。
