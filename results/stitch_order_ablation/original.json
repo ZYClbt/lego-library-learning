@@ -1,0 +1,67 @@
+[
+  {
+    "name": "fn_0",
+    "body": "(seq #2 (seq #1 #0))",
+    "arity": 3
+  },
+  {
+    "name": "fn_1",
+    "body": "(yaw -0.0)",
+    "arity": 0
+  },
+  {
+    "name": "fn_2",
+    "body": "(part #2 #1 (color #0))",
+    "arity": 3
+  },
+  {
+    "name": "fn_3",
+    "body": "(connect #2 #1 #0 2 'stud' fn_1)",
+    "arity": 3
+  },
+  {
+    "name": "fn_4",
+    "body": "(connect #2 #1 #0 0 'stud' fn_1)",
+    "arity": 3
+  },
+  {
+    "name": "fn_5",
+    "body": "(connect #2 #1 #0 1 'stud' fn_1)",
+    "arity": 3
+  },
+  {
+    "name": "fn_6",
+    "body": "(connect #2 #1 #0 3 'stud' fn_1)",
+    "arity": 3
+  },
+  {
+    "name": "fn_7",
+    "body": "(yaw -1.5707963267948966)",
+    "arity": 0
+  },
+  {
+    "name": "fn_8",
+    "body": "(yaw 1.5707963267948966)",
+    "arity": 0
+  },
+  {
+    "name": "fn_9",
+    "body": "(yaw -3.141592653589793)",
+    "arity": 0
+  },
+  {
+    "name": "fn_10",
+    "body": "(connect #2 #1 #0 4 'stud' fn_1)",
+    "arity": 3
+  },
+  {
+    "name": "fn_11",
+    "body": "(connect #2 #1 #0 5 'stud' fn_1)",
+    "arity": 3
+  },
+  {
+    "name": "fn_12",
+    "body": "(connect #2 #1 #0 6 'stud' fn_1)",
+    "arity": 3
+  }
+]

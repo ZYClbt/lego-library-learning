@@ -1,0 +1,56 @@
+{
+  "train": {
+    "text": {
+      "baseline": 252290,
+      "pre_metadata_program": 203988,
+      "verified": 80,
+      "shortened": 72,
+      "program": 204003,
+      "metadata": 10514,
+      "definitions": 886,
+      "net": 36887
+    },
+    "symbols": {
+      "baseline": 76149,
+      "pre_metadata_program": 50019,
+      "verified": 80,
+      "shortened": 80,
+      "program": 50019,
+      "metadata": 3978,
+      "definitions": 123,
+      "net": 22029
+    },
+    "paired_locality": {
+      "instances": 391,
+      "median_span": 21,
+      "contiguous": 10
+    }
+  },
+  "val": {
+    "text": {
+      "baseline": 444859,
+      "pre_metadata_program": 372903,
+      "verified": 158,
+      "shortened": 132,
+      "program": 373068,
+      "metadata": 15323,
+      "definitions": 886,
+      "net": 55582
+    },
+    "symbols": {
+      "baseline": 133068,
+      "pre_metadata_program": 90504,
+      "verified": 158,
+      "shortened": 158,
+      "program": 90504,
+      "metadata": 6773,
+      "definitions": 123,
+      "net": 35668
+    },
+    "paired_locality": {
+      "instances": 711,
+      "median_span": 22,
+      "contiguous": 32
+    }
+  }
+}
