@@ -17,3 +17,5 @@ __pycache__/
 /data/bricknet/paired_rules/
 
 /data/bricknet/stitch_ordered/
+
+/data/bricknet/component_subset*/graphs.npz

@@ -1,0 +1,63 @@
+{
+  "sft_total": 67185,
+  "eligible": 19831,
+  "distinct": 553048,
+  "support_ge_2": 97894,
+  "support_ge_6": 8646,
+  "pilot": {
+    "recurrent_pairs": 23,
+    "recurrent_triples": 1,
+    "library": 13,
+    "triple_functions": 1,
+    "definition_bytes": 2942,
+    "train": {
+      "baseline": 252290,
+      "net": 2320,
+      "covered": 28,
+      "triple_used": 2,
+      "verified": 80
+    },
+    "val": {
+      "baseline": 444859,
+      "net": -489,
+      "covered": 17,
+      "triple_used": 0,
+      "verified": 158
+    },
+    "matched_holdout": {
+      "baseline": 148535,
+      "net": -299,
+      "covered": 17,
+      "triple_used": 0,
+      "verified": 55
+    }
+  },
+  "enriched": {
+    "recurrent_pairs": 141,
+    "recurrent_triples": 190,
+    "library": 34,
+    "triple_functions": 14,
+    "definition_bytes": 7688,
+    "train": {
+      "baseline": 190822,
+      "net": 14721,
+      "covered": 80,
+      "triple_used": 65,
+      "verified": 80
+    },
+    "val": {
+      "baseline": 444859,
+      "net": -2630,
+      "covered": 35,
+      "triple_used": 2,
+      "verified": 158
+    },
+    "matched_holdout": {
+      "baseline": 148535,
+      "net": 5560,
+      "covered": 54,
+      "triple_used": 44,
+      "verified": 55
+    }
+  }
+}
