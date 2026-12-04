@@ -1,0 +1,8 @@
+{
+  "functions": 13,
+  "calls": 42,
+  "models": 11,
+  "verified": 80,
+  "net_bytes": 4106,
+  "distinct_mixed_signatures_used_in_two_models": {}
+}

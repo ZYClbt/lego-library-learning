@@ -1,0 +1,24 @@
+{
+  "verified": 80,
+  "functions": 13,
+  "mixed_signatures": 0,
+  "net_bytes": 132962,
+  "models": 80,
+  "baseline": 980563,
+  "calls": {
+    "fn_4": 809,
+    "fn_8": 476,
+    "fn_5": 795,
+    "fn_7": 617,
+    "fn_2": 1755,
+    "fn_1": 1852,
+    "fn_3": 1711,
+    "fn_0": 5426,
+    "fn_6": 789,
+    "fn_11": 228,
+    "fn_10": 254,
+    "fn_12": 11,
+    "fn_9": 5
+  },
+  "rewrite": "exact field substitution respecting keyword order, with whole-model primitive fallback"
+}

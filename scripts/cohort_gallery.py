@@ -80,7 +80,7 @@ def find_witness(key, labels, adj):
     return extend({})
 
 
-def discover(archive, rows, stems):
+def discover(archive, rows, stems, on_candidates=None):
     groups = defaultdict(dict)
     for row in rows:
         labels, adj = adjacency(get_graph(archive, row))
@@ -112,6 +112,8 @@ def discover(archive, rows, stems):
         (k for k, v in groups.items() if len(v) >= 2),
         key=lambda k: (-len(k[0]), -len(groups[k]), -len(set(k[0])), k),
     )
+    if on_candidates is not None:
+        on_candidates({k: groups[k] for k in ranked})
     # Show distinct part inventories and reuse contexts, including one widely shared example.
     picks = []
     for order in [

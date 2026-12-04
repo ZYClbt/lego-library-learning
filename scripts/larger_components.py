@@ -20,7 +20,7 @@ def adjacency(g):
     return g["part_ids"].tolist(), [{b: tuple(sorted(v)) for b, v in arm.items()} for arm in adj]
 
 
-def canonical(nodes, labels, adj):
+def canonical(nodes, labels, adj, return_order=False):
     # Incident port labels partition vertices invariantly. Enumerate ties for an exact canonical key.
     groups = defaultdict(list)
     for n in nodes:
@@ -34,14 +34,16 @@ def canonical(nodes, labels, adj):
         key = tuple(labels[n] for n in order), edges
         if best is None or key < best:
             best = key
-    return best
+            best_order = order
+    return (best, best_order) if return_order else best
 
 
-def survey(archive, rows, stems):
+def survey(archive, rows, stems, max_size=None, support_details=False):
     graphs = {r: adjacency(get_graph(archive,r)) for r in rows}
     frontier = {r:{(i,) for i in range(len(labels))} for r,(labels,_) in graphs.items()}
     summary = {}
-    for size in range(2, max(len(labels) for labels, _ in graphs.values()) + 1):
+    largest = max(len(labels) for labels, _ in graphs.values())
+    for size in range(2, min(largest, max_size or largest) + 1):
         groups = defaultdict(lambda: defaultdict(list))
         for r, parents in frontier.items():
             labels, adj = graphs[r]
@@ -68,6 +70,9 @@ def survey(archive, rows, stems):
                                  support=len(hits), witnesses={r:min(ns) for r,ns in sorted(hits.items())}))
         summary[size]=dict(recurrent=len(frequent), mixed=len(mixed), models=len(frontier),
                            examples=examples)
+        if support_details:
+            summary[size]["mixed_support_histogram"] = dict(sorted(Counter(map(len,mixed.values())).items()))
+            summary[size]["mixed_models"] = len({r for hits in mixed.values() for r in hits})
         print(size,len(frequent),len(mixed),len(frontier),flush=True)
         if not frequent:
             break

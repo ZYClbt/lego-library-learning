@@ -1,0 +1,6 @@
+Typed 80 complete programs with 2182 primitives
+Inducing a grammar from 80 frontiers
+Starting score -360427.892392272
+Local proposal round 1 eligible 5580 shortlisted ['(yaw yaw_value_-0.0)', '(yaw yaw_value_1.5707963267948966)']
+Proposed 2 fragments.
+DreamCoder induction exceeded 600 seconds

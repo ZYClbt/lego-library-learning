@@ -14,6 +14,7 @@ def main() -> None:
     parser.add_argument("--seconds", type=int, default=0)
     parser.add_argument("--local-candidates", action="store_true", help="Bound candidate proposals to recurring local expressions.")
     parser.add_argument("--output", help="Directory for the frozen library and split summaries")
+    parser.add_argument("--train-graphs", help="Use this cohort graph archive in place of pilot programs")
     args = parser.parse_args()
     # Import only the symbolic backend. Upstream's package initializer loads all domains.
     package = types.ModuleType("dreamcoder")
@@ -50,8 +51,25 @@ def main() -> None:
         return symbol(role + "_" + repr(ast.literal_eval(node)), tp), tp
 
     statement, sequence = baseType("statement"), baseType("sequence")
-    with open(os.path.join(pilot, "models.jsonl")) as source:
-        rows = [json.loads(line)["sft_row"] for line in source]
+    if args.train_graphs:
+        sys.setrecursionlimit(max(sys.getrecursionlimit(),20000))
+        from bricknet_dsl import DATA, encode
+        from component_subset import get_graph
+        import numpy as np
+        with np.load(args.train_graphs) as src:
+            archive = dict(src)
+        with open(os.path.join(DATA, "part_names.json")) as src:
+            stems = list(json.load(src))
+        texts = [encode(get_graph(archive,i),stems) for i in range(len(archive["node_ptr"])-1)]
+        programs = enumerate(texts)
+    else:
+        with open(os.path.join(pilot, "models.jsonl")) as source:
+            rows = [json.loads(line)["sft_row"] for line in source]
+        def pilot_programs():
+            for row in rows:
+                with open(os.path.join(pilot, "programs", f"sft_{row}.lego")) as source:
+                    yield row, source.read()
+        programs = pilot_programs()
     def make_program(text):
         statements = ast.parse(text).body
         tail = call("nil", [], sequence)
@@ -69,9 +87,8 @@ def main() -> None:
         return tail[0]
 
     frontiers = []
-    for row in rows:
-        with open(os.path.join(pilot, "programs", f"sft_{row}.lego")) as source:
-            program = make_program(source.read())
+    for row,text in programs:
+        program = make_program(text)
         task = Task(str(row), sequence, [])
         frontiers.append(Frontier([FrontierEntry(program, logPrior=0., logLikelihood=0.)], task))
     print(f"Typed {len(frontiers)} complete programs with {len(primitives)} primitives", flush=True)
@@ -91,7 +108,7 @@ def main() -> None:
     print("Inventions:", [str(p) for p in inventions], flush=True)
     if args.output:
         from dreamcoder_local import evaluate_library
-        evaluate_library(args.output, inventions, make_program)
+        evaluate_library(args.output, inventions, make_program, args.train_graphs)
 
 
 if __name__ == "__main__":

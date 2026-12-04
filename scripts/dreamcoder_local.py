@@ -65,7 +65,7 @@ def expression_tree(term, names, arity=0):
     return (name, *(expression_tree(f, names, arity) for f in fields)) if fields else name
 
 
-def evaluate_library(output: str, inventions: list, make_program) -> None:
+def evaluate_library(output: str, inventions: list, make_program, train_path=None) -> None:
     from dreamcoder.fragmentUtilities import RewriteFragments, defragment
     os.makedirs(output, exist_ok=True)
     names, workers, definitions = {}, [], []
@@ -90,7 +90,7 @@ def evaluate_library(output: str, inventions: list, make_program) -> None:
         val = [int(r["val_row"]) for r in csv.DictReader(source)]
     report = {}
     for split, rows in (("train", list(range(80))), ("val", val)):
-        graphs, _, texts = load_rows(split, rows, stems)
+        graphs, _, texts = load_rows(split, rows, stems, train_path)
         raw, encoded, coverage = 0, 0, 0
         for graph, original in zip(graphs, texts, strict=True):
             term = make_program(original)

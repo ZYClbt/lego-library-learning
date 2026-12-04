@@ -1,0 +1,4 @@
+Training completed in 669.41 seconds. All 13 functions were saved.
+stitch-core 0.1.25 raised an assertion in the subsequent native training-corpus rewrite:
+util_upper_bound <= original_pattern.utility_upper_bound
+score.json uses exact substitution of the saved closed field expressions.

@@ -1,4 +1,5 @@
 """Ordered Stitch baseline. Each training task is a complete primitive LEGO program."""
+import argparse
 import ast
 import csv
 import io
@@ -7,6 +8,7 @@ import lzma
 import os
 import re
 import time
+import sys
 from collections import Counter
 
 import numpy as np
@@ -98,8 +100,8 @@ def expand(tree, library: dict, bindings: tuple = ()):
     return tuple(expand(a, library, bindings) for a in tree)
 
 
-def load_rows(split: str, rows: list[int], stems: list[str]):
-    path = os.path.join(PILOT, "graphs.npz") if split == "train" else os.path.join(DATA, "val.npz.xz")
+def load_rows(split: str, rows: list[int], stems: list[str], train_path=None):
+    path = (train_path or os.path.join(PILOT, "graphs.npz")) if split == "train" else os.path.join(DATA, "val.npz.xz")
     with open(path, "rb") as raw:
         stream = io.BytesIO(lzma.decompress(raw.read())) if path.endswith(".xz") else raw
         with np.load(stream) as archive:
@@ -123,11 +125,17 @@ def load_rows(split: str, rows: list[int], stems: list[str]):
 
 def main() -> None:
     import stitch_core as stitch
-    os.makedirs(OUT, exist_ok=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--train-graphs", help="Alternative training cohort NPZ")
+    parser.add_argument("--output", default=OUT)
+    config = parser.parse_args()
+    if config.train_graphs:
+        sys.setrecursionlimit(max(sys.getrecursionlimit(),15000))
+    os.makedirs(config.output, exist_ok=True)
     with open(os.path.join(DATA, "part_names.json")) as source:
         stems = list(json.load(source))
     vocab = {s: i for i, s in enumerate(stems)}
-    train = load_rows("train", list(range(80)), stems)
+    train = load_rows("train", list(range(80)), stems, config.train_graphs)
     started = time.monotonic()
     result = stitch.compress(train[1], iterations=13, max_arity=3, threads=1,
                              no_curried_bodies=True, no_curried_metavars=True)
@@ -137,7 +145,7 @@ def main() -> None:
         args = ", ".join("arg" + str(i) for i in range(ab.arity))
         defs.append(f"def {ab.name}({args}):\n    return {render(parse(ab.body))}\n")
     definition_text = "".join(defs)
-    with open(os.path.join(OUT, "library.lego"), "w") as out:
+    with open(os.path.join(config.output, "library.lego"), "w") as out:
         out.write(definition_text)
     # Read the charged representation back; the native Stitch term is not a free lookup table.
     functions = ast.parse(definition_text).body

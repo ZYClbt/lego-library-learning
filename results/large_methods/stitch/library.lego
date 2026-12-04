@@ -1,0 +1,26 @@
+def fn_0():
+    return yaw(-0.0)
+def fn_1():
+    return yaw(1.5707963267948966)
+def fn_2():
+    return yaw(-3.141592653589793)
+def fn_3():
+    return yaw(-1.5707963267948966)
+def fn_4():
+    return color(71)
+def fn_5():
+    return color(15)
+def fn_6():
+    return color(0)
+def fn_7():
+    return color(72)
+def fn_8():
+    return color(4)
+def fn_9():
+    return rot((-1.5707963267948966, 0.0, 0.0))
+def fn_10():
+    return color(19)
+def fn_11():
+    return color(70)
+def fn_12():
+    return flip(True)

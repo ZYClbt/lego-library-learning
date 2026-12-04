@@ -11,3 +11,4 @@
 - [Three-method DSL comparison (Chinese)](method_comparison_zh.md) compares frozen Stitch, SUBDUE, and local-candidate DreamCoder libraries, documents the unrestricted DreamCoder memory limit, and includes a held-out composition probe.
 - [Stitch statement-order experiment (Chinese)](stitch_order_ablation_zh.md) tests structural discovery under breadth-first traversal and accounts for lossless ordering metadata.
 - [Fixed-component training subset (Chinese)](component_subset_zh.md) documents full-split support checks, size-matched 80-model cohorts, and conditional versus natural-distribution validation.
+- [Shared structures in larger models](large_model_recovery.md) compares the component census with executable functions recovered on 80 larger training designs.
