@@ -55,3 +55,18 @@ conda run -n lego-library-learning python scripts/scan_component_splits.py
 原随机组最大的复现结构为三砖双门轨。混合型号组在 4、6、8、10、12、13 块时分别有 303、637、822、422、39、4 种复现签名；14 块为零。13 块实例之一含 7 种零件、20 处接触，见模型 42892（全模 21 块）和 52393（17 块）。一个共享核心能贡献很多互相嵌套的签名，不能把签名数直接当作独立组件或可累加的压缩收益。结果仅限这两组训练模型。[计数和实例中的零件节点](../results/component_subset/larger_components.json)
 
 复现命令为 `conda run -n lego-library-learning python scripts/larger_components.py`。
+
+## 两组 80 个模型的组件图集
+
+[小模型全图](../results/cohort_gallery/small_80.png)沿用上面的混合型号组。[较大模型全图](../results/cohort_gallery/large_80.png)从 SFT 中 7,308 个 60–120 块、至少 80% 接触为 stud/hole 的模型里选取。按原来的 11 个三砖目标依次选样，每个目标最多分配 8 个，种子为 966，模型零件清单去重，剩余名额按打乱的顺序补足。最终 80 个较大模型有 60–100 块，中位数 76；小组中位数 18。两组均刻意寻找包含重复结构的设计。
+
+图中每个字母代表本组的一个固定组件。候选从每块砖出发，按两种相反的接口顺序广度优先扩展，保留 3–16 块、至少两种型号的连通前缀，再按零件型号和内部全部接触（含端口、方向及 0.1 度角度档）判等，忽略颜色。因此候选统计是下界。对选中展示的组件另行在全部 80 个图上做精确匹配，得到支持模型数。不同组件可以重叠。颜色透视标出每个匹配模型的一处实例；不连通的图分量并排展示。图像仅展示由连接图解码得到的一种姿态。
+
+较大组找到 70 种 16 块的复现签名。图中 A（16 块、25 个内部接触）见于 3 个模型，C（16 块、18 个内部接触）见于另 2 个模型。16 是本轮搜索上限。两组的选样及可能存在的近似变体限制了对完整 SFT 的推断。[行号、砖数、签名计数与匹配节点](../results/cohort_gallery/cohorts.json)
+
+从项目根目录复现；渲染使用 BrickNet、Pillow、Numba、Matplotlib 及 BrickNet 官方 GLB 零件网格。
+
+```bash
+python scripts/cohort_gallery.py
+python scripts/render_cohort_gallery.py /path/to/extracted/glb
+```
