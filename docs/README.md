@@ -14,3 +14,4 @@
 - [Shared structures in larger models](large_model_recovery.md) compares the component census with executable functions recovered on 80 larger training designs.
 - [Inducing graph composition rules](induced_graph_rules.md) tests automatic discovery of repeated child types on a common center.
 - [Nested component functions](nested_components.md) tests composition of 42 frozen components and links to the [catalogue of all 75 brick-level rules](graph_rule_catalogue_zh.md).
+- [Iterative component learning](iterative_components.md) follows the frozen component library through a third layer and tests its stopping condition and transfer.

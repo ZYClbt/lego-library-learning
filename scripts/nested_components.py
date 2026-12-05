@@ -119,7 +119,7 @@ def instances(t, parts, contacts):
     return list(results.values())
 
 
-def scan(graph, row, stems, templates):
+def index_components(graph, stems, templates):
     lines = lines_for(graph, stems)
     parts = []
     contacts = defaultdict(list)
@@ -131,6 +131,10 @@ def scan(graph, row, stems, templates):
             a, pa, b, pb, kind = args
             contacts[int(a[1:]), int(b[1:])].append((pa, pb, kind, kw, i))
     units = [u for t in templates for u in instances(t, parts, contacts)]
+    return lines, units, contacts
+
+
+def combinations_of_units(units, contacts, row):
     by_node = defaultdict(list)
     for i, u in enumerate(units):
         for j, n in enumerate(u.nodes):
@@ -188,10 +192,15 @@ def scan(graph, row, stems, templates):
             alignment(order) for order in itertools.permutations(ids)
         )
         hits.append((topo, values, row, tuple(units[i] for i in order), edge_slots))
-    return lines, units, hits
+    return hits
 
 
-def learn(hits, templates):
+def scan(graph, row, stems, templates):
+    lines, units, contacts = index_components(graph, stems, templates)
+    return lines, units, combinations_of_units(units, contacts, row)
+
+
+def learn(hits, templates, *, interfaces=None, prefix="h"):
     groups = defaultdict(list)
     for h in hits:
         groups[h[0]].append(h)
@@ -210,12 +219,16 @@ def learn(hits, templates):
                 exprs.append(("param", parameter))
                 if parameter == i:
                     params.append(i)
-        name = "h" + str(len(rules)).zfill(3)
+        name = prefix + str(len(rules)).zfill(3)
         names, edges = topo
         child_args = [
             [
                 f"u{i}_{p}"
-                for p in range(len(templates[c].stems) + len(templates[c].parameters))
+                for p in range(
+                    interfaces[c][0]
+                    if interfaces is not None
+                    else len(templates[c].stems) + len(templates[c].parameters)
+                )
             ]
             for i, c in enumerate(names)
         ]
@@ -233,6 +246,9 @@ def learn(hits, templates):
         ]
         for j, (a, ai, b, bi) in enumerate(edges):
             p, q, y = fields[j * 3 : j * 3 + 3]
+            if interfaces is not None:
+                ai = interfaces[names[a]][1][ai]
+                bi = interfaces[names[b]][1][bi]
             body.append(
                 f"    connect({child_args[a][ai]}, {p}, {child_args[b][bi]}, {q}, 'stud', yaw={y})"
             )
