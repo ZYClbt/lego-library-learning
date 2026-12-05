@@ -1,0 +1,20 @@
+def r026(n0, n1, n2, v0, v1, v3, v4, v5, v6, v7, v8, v9, v10, v12, v14, v15):
+    part(n0, v0, color=v3)
+    part(n1, v1, color=v4)
+    part(n2, v1, color=v5)
+    connect(n0, v6, n1, v7, 'stud', yaw=v8)
+    connect(n0, v9, n1, v10, 'stud', yaw=v8)
+    connect(n0, v12, n2, v7, 'stud', yaw=v14)
+    connect(n0, v15, n2, v10, 'stud', yaw=v14)
+def r038(n0, n1, n2, v0, v1, v3, v4, v5, v6, v7, v8, v9, v10, v11):
+    part(n0, v0, color=v3)
+    part(n1, v1, color=v4)
+    part(n2, v1, color=v5)
+    connect(n0, v6, n1, v7, 'stud', yaw=v8)
+    connect(n0, v9, n2, v10, 'stud', yaw=v11)
+def r046(n0, n1, n2, v0, v1, v3, v4, v5, v6, v7, v8, v9, v10, v11):
+    part(n0, v0, color=v3)
+    part(n1, v1, color=v4)
+    part(n2, v0, color=v5)
+    connect(n0, v6, n1, v7, 'stud', yaw=v8)
+    connect(n2, v9, n1, v10, 'stud', yaw=v11)
