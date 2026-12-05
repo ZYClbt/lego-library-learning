@@ -11,7 +11,15 @@ import numpy as np
 from bricknet_dsl import DATA, interpret
 from component_subset import arrays, get_graph
 from evaluate_library import Template
-from nested_components import Unit, combinations_of_units, index_components, learn
+from nested_components import (
+    Unit,
+    combinations_of_units,
+    index_components,
+    learn,
+    recurring_groups,
+    field_bindings,
+    definition_lines,
+)
 
 OUT = "results/iterative_components"
 
@@ -105,6 +113,37 @@ def incremental_bytes(hits, rules, models):
                 used[row].update(nodes)
         net[name] = value
     return net
+
+
+def construct_representatives(hits, admitted, models, templates, interfaces, depth):
+    # Every observed training hit satisfies bindings fitted from these same hits.
+    # Aggregate full cross-model support before deciding equivalence.
+    groups = recurring_groups(hits)
+    best = {}
+    for i, (topo, items) in enumerate(groups):
+        fp = frozenset(
+            (row, tuple(sorted(n for c in children for n in c.nodes)))
+            for _, _, row, children, _ in items
+        )
+        if fp in admitted:
+            continue
+        name = f"L{depth}_{i:03}"
+        exprs, params = field_bindings(items)
+        rule = (name, exprs, params, "")
+        length = sum(
+            len(line.encode())
+            for line in definition_lines(topo, *rule[:3], templates, interfaces)
+        )
+        gross = incremental_bytes(items, {topo: rule}, models)[name]
+        rank = (length - gross, length, name)
+        if fp not in best or rank < best[fp][0]:
+            best[fp] = (rank, topo, rule)
+    selected = {}
+    for _, topo, rule in sorted(best.values()):
+        body = "".join(definition_lines(topo, *rule[:3], templates, interfaces))
+        selected[topo] = (*rule[:3], body)
+    admitted.update(best)
+    return selected, len(groups)
 
 
 def apply(models, rules, witnesses, env, vocab):
@@ -210,27 +249,30 @@ def main():
         while split == "train" or depth <= len(levels) + 1:
             hits = scan(models, frontier)
             if split == "train":
-                learned = learn(
-                    hits,
-                    ts,
-                    interfaces=interfaces,
-                    prefix="h" if depth == 2 else f"L{depth}_",
-                )
-                candidates = evidence(hits, learned)
-                gains = incremental_bytes(hits, learned, models)
-                selected = {}
-                for topo, rule in sorted(
-                    learned.items(),
-                    key=lambda item: (-gains[item[1][0]], len(item[1][3]), item[1][0]),
-                ):
-                    fp = footprint(candidates[topo])
-                    if depth > 2 and fp in admitted:
-                        continue
-                    selected[topo] = rule
-                    admitted.add(fp)
+                if depth == 2:
+                    selected = learn(hits, ts, interfaces=interfaces)
+                    gains = incremental_bytes(hits, selected, models)
+                    selected = dict(
+                        sorted(
+                            selected.items(),
+                            key=lambda item: (
+                                -gains[item[1][0]],
+                                len(item[1][3]),
+                                item[1][0],
+                            ),
+                        )
+                    )
+                    admitted.update(
+                        footprint(v) for v in evidence(hits, selected).values()
+                    )
+                    recurring = len(selected)
+                else:
+                    selected, recurring = construct_representatives(
+                        hits, admitted, models, ts, interfaces, depth
+                    )
                 if not selected:
                     result[str(depth)] = dict(
-                        candidate_calls=len(hits), recurring=len(learned), selected=0
+                        candidate_calls=len(hits), recurring=recurring, selected=0
                     )
                     break
                 levels.append(selected)
@@ -251,7 +293,7 @@ def main():
                     hits, selected, models
                 )
                 result[str(depth)].update(
-                    recurring=len(learned), candidate_calls=len(hits)
+                    recurring=recurring, candidate_calls=len(hits)
                 )
             print(
                 split, depth, len(selected), score["models"], score["calls"], flush=True

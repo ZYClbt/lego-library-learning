@@ -200,59 +200,65 @@ def scan(graph, row, stems, templates):
     return lines, units, combinations_of_units(units, contacts, row)
 
 
-def learn(hits, templates, *, interfaces=None, prefix="h"):
+def recurring_groups(hits):
     groups = defaultdict(list)
-    for h in hits:
-        groups[h[0]].append(h)
-    rules = {}
-    for topo, items in sorted(groups.items()):
-        if len({h[2] for h in items}) < 2:
-            continue
-        params = []
-        exprs = []
-        seen = {}
-        for i, col in enumerate(zip(*(h[1] for h in items))):
-            if len(set(col)) == 1:
-                exprs.append(("literal", col[0]))
-            else:
-                parameter = seen.setdefault(("yaw" if i % 3 == 2 else "port", col), i)
-                exprs.append(("param", parameter))
-                if parameter == i:
-                    params.append(i)
-        name = prefix + str(len(rules)).zfill(3)
-        names, edges = topo
-        child_args = [
-            [
-                f"u{i}_{p}"
-                for p in range(
-                    interfaces[c][0]
-                    if interfaces is not None
-                    else len(templates[c].stems) + len(templates[c].parameters)
-                )
-            ]
-            for i, c in enumerate(names)
-        ]
-        args = sum(child_args, []) + [f"v{i}" for i in params]
-        body = [f"def {name}({', '.join(args)}):"]
-        for c, a in zip(names, child_args):
-            body.append(f"    {c}({', '.join(a)})")
-        fields = [
-            repr(v)
-            if tag == "literal" and isinstance(v, int)
-            else v
-            if tag == "literal"
-            else f"v{v}"
-            for tag, v in exprs
-        ]
-        for j, (a, ai, b, bi) in enumerate(edges):
-            p, q, y = fields[j * 3 : j * 3 + 3]
-            if interfaces is not None:
-                ai = interfaces[names[a]][1][ai]
-                bi = interfaces[names[b]][1][bi]
-            body.append(
-                f"    connect({child_args[a][ai]}, {p}, {child_args[b][bi]}, {q}, 'stud', yaw={y})"
+    for hit in hits:
+        groups[hit[0]].append(hit)
+    return [
+        (topo, items)
+        for topo, items in sorted(groups.items())
+        if len({h[2] for h in items}) >= 2
+    ]
+
+
+def field_bindings(items):
+    params, exprs, seen = [], [], {}
+    for i, col in enumerate(zip(*(h[1] for h in items))):
+        if len(set(col)) == 1:
+            exprs.append(("literal", col[0]))
+        else:
+            parameter = seen.setdefault(("yaw" if i % 3 == 2 else "port", col), i)
+            exprs.append(("param", parameter))
+            if parameter == i:
+                params.append(i)
+    return exprs, params
+
+
+def definition_lines(topo, name, exprs, params, templates, interfaces):
+    names, edges = topo
+    child_args = [
+        [
+            f"u{i}_{p}"
+            for p in range(
+                interfaces[c][0]
+                if interfaces is not None
+                else len(templates[c].stems) + len(templates[c].parameters)
             )
-        rules[topo] = (name, exprs, params, "\n".join(body) + "\n")
+        ]
+        for i, c in enumerate(names)
+    ]
+    args = sum(child_args, []) + [f"v{i}" for i in params]
+    yield f"def {name}({', '.join(args)}):\n"
+    for c, a in zip(names, child_args):
+        yield f"    {c}({', '.join(a)})\n"
+    fields = [str(v) if tag == "literal" else f"v{v}" for tag, v in exprs]
+    for j, (a, ai, b, bi) in enumerate(edges):
+        p, q, y = fields[j * 3 : j * 3 + 3]
+        if interfaces is not None:
+            ai = interfaces[names[a]][1][ai]
+            bi = interfaces[names[b]][1][bi]
+        yield f"    connect({child_args[a][ai]}, {p}, {child_args[b][bi]}, {q}, 'stud', yaw={y})\n"
+
+
+def learn(hits, templates, *, interfaces=None, prefix="h"):
+    rules = {}
+    for i, (topo, items) in enumerate(recurring_groups(hits)):
+        name = prefix + str(i).zfill(3)
+        exprs, params = field_bindings(items)
+        body = "".join(
+            definition_lines(topo, name, exprs, params, templates, interfaces)
+        )
+        rules[topo] = (name, exprs, params, body)
     return rules
 
 
