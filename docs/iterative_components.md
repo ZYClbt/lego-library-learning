@@ -34,3 +34,19 @@ Run from the project root after preparing the larger cohort and its second-layer
 ```bash
 python scripts/iterative_components.py
 ```
+
+## Visualizing L3_054
+
+![Five first-layer children assembled into L3_054](../results/iterative_components/L3_054_layers.png)
+
+![Three training and two additional SFT placements](../results/iterative_components/L3_054_models.png)
+
+The assembly figure uses training row 9076. Colors consistently identify the five first-layer functions. The vertical purple line represents a direct call to g673. The arrows show function composition; each panel is fitted independently. In the five-model figure, the top row uses the recorded BrickNet color codes and official LDraw base RGB values. The lower row makes the rest of the build translucent and draws the 42 matched bricks in component colors. Both figures use decoded part poses and official meshes. All five placements were checked against the exact parts, colors, and internal contacts produced by the frozen function.
+
+With the poses aligned on the same g02 brick and transform entries rounded to three decimals, rows 34127 and 39767 share all 70 part-type/pose pairs; adding color distinguishes 13 of them. Rows 58653 and 53692 share 59 of 60 part-type/pose pairs. The remaining brick has the same type (98138) at a different position. This limits what the two supplementary matches show about transfer across design families.
+
+To render the two figures, supply the official GLB directory and [LDraw color table](https://library.ldraw.org/library/official/LDConfig.ldr):
+
+```bash
+python scripts/render_iterative_example.py /path/to/extracted/glb /path/to/LDConfig.ldr
+```

@@ -13,21 +13,12 @@ from PIL import Image, ImageDraw, ImageFont
 
 from cohort_gallery import DATA, DEST
 
-parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument(
-    "mesh_dir", help="Directory containing the extracted BrickNet .glb files"
-)
-parser.add_argument(
-    "--nested-example",
-    action="store_true",
-    help="Render the two frozen components of h015",
-)
-args = parser.parse_args()
+mesh_dir = None
 
 
 @lru_cache(None)
 def mesh(stem):
-    b = open(os.path.join(args.mesh_dir, stem + ".glb"), "rb").read()
+    b = open(os.path.join(mesh_dir, stem + ".glb"), "rb").read()
     n = struct.unpack_from("<I", b, 12)[0]
     j = json.loads(b[20 : 20 + n])
     offset = 28 + n
@@ -97,8 +88,10 @@ forward = [
 projection = np.stack([right, np.cross(forward, right), forward]).T
 
 
-def render(graph, highlighted, color, size, isolated=False):
-    mats = decode_graph(graph)
+def render(
+    graph, highlighted, color, size, isolated=False, *, transforms=None, view=projection
+):
+    mats = decode_graph(graph) if transforms is None else transforms
     triangles, colors, ids, selected = [], [], [], []
     offset = 0
     for component in graph.components:
@@ -107,9 +100,7 @@ def render(graph, highlighted, color, size, isolated=False):
             if isolated and i not in highlighted:
                 continue
             m = mats[i]
-            tri = (
-                mesh(catalog[graph.part_ids[i]]) @ m[:3, :3].T + m[:3, 3]
-            ) @ projection
+            tri = (mesh(catalog[graph.part_ids[i]]) @ m[:3, :3].T + m[:3, 3]) @ view
             pieces.append((i, tri))
         if not pieces:
             continue
@@ -291,10 +282,23 @@ def nested_example():
     canvas.save(os.path.join(OUT, "h015.png"))
 
 
-if args.nested_example:
-    nested_example()
-else:
-    with open(os.path.join(DEST, "cohorts.json")) as src:
-        result = json.load(src)
-    for cohort in ("small", "large"):
-        gallery(cohort, result[cohort])
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "mesh_dir", help="Directory containing the extracted BrickNet .glb files"
+    )
+    parser.add_argument(
+        "--nested-example",
+        action="store_true",
+        help="Render the two frozen components of h015",
+    )
+    args = parser.parse_args()
+
+    mesh_dir = args.mesh_dir
+    if args.nested_example:
+        nested_example()
+    else:
+        with open(os.path.join(DEST, "cohorts.json")) as src:
+            result = json.load(src)
+        for cohort in ("small", "large"):
+            gallery(cohort, result[cohort])
