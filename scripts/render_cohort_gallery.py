@@ -17,6 +17,11 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument(
     "mesh_dir", help="Directory containing the extracted BrickNet .glb files"
 )
+parser.add_argument(
+    "--nested-example",
+    action="store_true",
+    help="Render the two frozen components of h015",
+)
 args = parser.parse_args()
 
 
@@ -116,6 +121,8 @@ def render(graph, highlighted, color, size, isolated=False):
             normal *= np.where(normal[:, 2:] < 0, -1, 1)
             shade = 0.56 + 0.44 * np.maximum(0, normal @ [-0.38, -0.72, 0.57])
             base = color if i in highlighted else (175, 186, 194)
+            if isinstance(base, dict):
+                base = base[i]
             triangles.append(tri)
             colors.append(shade[:, None] * base)
             ids.extend([i] * len(tri))
@@ -230,7 +237,64 @@ def gallery(name, data):
     print(name, "rendered", flush=True)
 
 
-with open(os.path.join(DEST, "cohorts.json")) as src:
-    result = json.load(src)
-for cohort in ("small", "large"):
-    gallery(cohort, result[cohort])
+def nested_example():
+    import tempfile
+    from component_subset import arrays, get_graph
+    from nested_components import OUT
+
+    with open(os.path.join(OUT, "witnesses.json")) as src:
+        report = json.load(src)
+    rows = [21606, 3000]
+    full = arrays("sft")
+    raw = [get_graph(full, r) for r in rows]
+    with tempfile.TemporaryFile() as subset:
+        np.savez(
+            subset,
+            node_ptr=np.r_[0, np.cumsum([len(g["part_ids"]) for g in raw])],
+            edge_ptr=np.r_[0, np.cumsum([len(g["edge_idx"]) for g in raw])],
+            **{k: np.concatenate([g[k] for g in raw]) for k in raw[0]},
+        )
+        subset.seek(0)
+        graphs = load_graphs(subset)
+    canvas = Image.new("RGB", (1120, 330), "#fafafa")
+    draw = ImageDraw.Draw(canvas)
+    for i, (graph, split, row) in enumerate(
+        zip(graphs, ["train", "additional_sft"], rows)
+    ):
+        nodes = report[split]["examples"]["h015"][str(row)]["nodes"]
+        palette = {n: COLORS[j] for j, child in enumerate(nodes) for n in child}
+        if i == 0:
+            for j, child in enumerate(nodes):
+                canvas.paste(
+                    render(graph, child, COLORS[j], 260, True), (280 * j + 10, 38)
+                )
+                draw.text(
+                    (280 * j + 10, 8),
+                    ["g788  /  16 bricks", "g944  /  8 bricks"][j],
+                    font=font(20, True),
+                    fill=COLORS[j],
+                )
+        x = 570 + 280 * i
+        canvas.paste(render(graph, palette, palette, 260, False), (x, 38))
+        draw.text(
+            (x, 8),
+            ("Train" if i == 0 else "Additional SFT") + f"  /  #{row}",
+            font=font(20, True),
+            fill="#243644",
+        )
+    draw.text(
+        (10, 303),
+        "Teal and orange: the two nested calls. Gray: the rest of each build. Each view is scaled independently.",
+        font=font(16),
+        fill="#344955",
+    )
+    canvas.save(os.path.join(OUT, "h015.png"))
+
+
+if args.nested_example:
+    nested_example()
+else:
+    with open(os.path.join(DEST, "cohorts.json")) as src:
+        result = json.load(src)
+    for cohort in ("small", "large"):
+        gallery(cohort, result[cohort])
