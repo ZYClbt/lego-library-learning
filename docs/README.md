@@ -1,9 +1,16 @@
 # Project documents
 
+## Current study
+
+- [Main experimental report (Chinese)](method_results_zh.md) asks whether two-brick components transfer and whether hierarchy improves on the same frozen first layer.
 - [Final proposal, TA feedback, and updates](9.66_final_proposal.md) includes the BrickBench-Runs pilot plan. The [original proposal PDF](9.66_final_proposal.pdf) is also available.
+- [Original LEGO project description](ta_lego_proposal.md) from the TA-endorsed project list.
+
+## Supplementary experiments and background
+
+- [Full method comparison (Chinese)](method_comparison_full_zh.md) preserves the original benchmarks, ablations, and diagnostics.
 - [Data source review (Chinese)](lego_data_sources_zh.md) compares BrickNet, LDraw OMR, and MEPNet and discusses how BrickGPT could contribute candidate structures.
 - [Literature and research plan (Chinese)](lego_research_plan_zh.md) covers related work, baseline models, and possible experiments. The final proposal makes the human study optional.
-- [Original LEGO project description](ta_lego_proposal.md) from the TA-endorsed project list.
 - [Construction language design](dsl_design.md) connects the pilot motifs to related work and a proposed DSL experiment.
 - [Illustrated pilot report (Chinese, PDF)](bricknet_pilot_report_zh.pdf) summarizes held-out component reuse, compression costs, and reconstruction.
 - [Ordered Stitch baseline](stitch_ordered.md) documents the Conda environment, encoding and comparison.
@@ -16,4 +23,3 @@
 - [Nested component functions](nested_components.md) tests composition of 42 frozen components and links to the [catalogue of all 75 brick-level rules](graph_rule_catalogue_zh.md).
 - [Iterative component learning](iterative_components.md) follows the frozen component library through a third layer and tests its stopping condition and transfer.
 - [Rotation-aware core sharing](rotated_core.md) aligns two children of L3_054 and compares exact reconstruction costs.
-- [Method comparison across both model sizes (Chinese)](method_results_zh.md) reports frozen compression, coverage, reconstruction and the structures each learner recovered.
