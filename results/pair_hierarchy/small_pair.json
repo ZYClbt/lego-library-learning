@@ -1,0 +1,213 @@
+{
+  "catalogue": {
+    "P1_007": {
+      "children": [
+        "brick_3023b",
+        "brick_3023b"
+      ],
+      "bricks": 2,
+      "support": 5,
+      "example_row": 4,
+      "example_nodes": [
+        10,
+        12
+      ]
+    },
+    "P1_000": {
+      "children": [
+        "brick_2654a",
+        "brick_4032a"
+      ],
+      "bricks": 2,
+      "support": 2,
+      "example_row": 22,
+      "example_nodes": [
+        13,
+        6
+      ]
+    },
+    "P1_017": {
+      "children": [
+        "brick_4032a",
+        "brick_6143"
+      ],
+      "bricks": 2,
+      "support": 2,
+      "example_row": 46,
+      "example_nodes": [
+        6,
+        8
+      ]
+    },
+    "P1_014": {
+      "children": [
+        "brick_3623",
+        "brick_3623"
+      ],
+      "bricks": 2,
+      "support": 2,
+      "example_row": 34,
+      "example_nodes": [
+        23,
+        22
+      ]
+    },
+    "P1_003": {
+      "children": [
+        "brick_3021",
+        "brick_3023b"
+      ],
+      "bricks": 2,
+      "support": 2,
+      "example_row": 37,
+      "example_nodes": [
+        4,
+        10
+      ]
+    },
+    "P1_019": {
+      "children": [
+        "brick_6141",
+        "brick_6141"
+      ],
+      "bricks": 2,
+      "support": 2,
+      "example_row": 5,
+      "example_nodes": [
+        23,
+        21
+      ]
+    },
+    "P1_018": {
+      "children": [
+        "brick_4532",
+        "brick_4533"
+      ],
+      "bricks": 2,
+      "support": 2,
+      "example_row": 38,
+      "example_nodes": [
+        13,
+        26
+      ]
+    },
+    "P1_016": {
+      "children": [
+        "brick_4032a",
+        "brick_4032a"
+      ],
+      "bricks": 2,
+      "support": 2,
+      "example_row": 27,
+      "example_nodes": [
+        10,
+        9
+      ]
+    },
+    "P1_006": {
+      "children": [
+        "brick_3022",
+        "brick_85984"
+      ],
+      "bricks": 2,
+      "support": 2,
+      "example_row": 8,
+      "example_nodes": [
+        15,
+        13
+      ]
+    }
+  },
+  "train": {
+    "levels": [
+      {
+        "depth": 1,
+        "candidates": 1558,
+        "occurrences": 1727,
+        "functions": 9,
+        "calls": 31,
+        "models": 18
+      },
+      {
+        "depth": 2,
+        "candidates": 301,
+        "occurrences": 305,
+        "functions": 0,
+        "calls": 0,
+        "models": 0
+      }
+    ],
+    "scores": [
+      {
+        "baseline": 252290,
+        "functions": 0,
+        "library_bytes": 0,
+        "covered": 0,
+        "calls": 0,
+        "net_bytes": 0,
+        "verified": 80,
+        "calls_by_function": {}
+      },
+      {
+        "baseline": 252290,
+        "functions": 9,
+        "library_bytes": 2138,
+        "covered": 18,
+        "calls": 31,
+        "net_bytes": 1527,
+        "verified": 80,
+        "calls_by_function": {
+          "P1_006": 2,
+          "P1_007": 6,
+          "P1_019": 5,
+          "P1_000": 3,
+          "P1_016": 2,
+          "P1_014": 3,
+          "P1_003": 3,
+          "P1_018": 4,
+          "P1_017": 3
+        }
+      }
+    ]
+  },
+  "heldout": {
+    "levels": [
+      {
+        "depth": 1,
+        "candidates": 2800,
+        "occurrences": 3243,
+        "functions": 9,
+        "calls": 23,
+        "models": 15
+      }
+    ],
+    "scores": [
+      {
+        "baseline": 444859,
+        "functions": 0,
+        "library_bytes": 0,
+        "covered": 0,
+        "calls": 0,
+        "net_bytes": 0,
+        "verified": 158,
+        "calls_by_function": {}
+      },
+      {
+        "baseline": 444859,
+        "functions": 9,
+        "library_bytes": 2138,
+        "covered": 15,
+        "calls": 23,
+        "net_bytes": 46,
+        "verified": 158,
+        "calls_by_function": {
+          "P1_000": 1,
+          "P1_019": 9,
+          "P1_007": 9,
+          "P1_016": 1,
+          "P1_014": 3
+        }
+      }
+    ]
+  }
+}

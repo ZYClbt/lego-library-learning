@@ -1,0 +1,50 @@
+def P1_007(u0_0, u0_1, u1_0, u1_1):
+    part(u0_0, '3023b', color=u0_1)
+    part(u1_0, '3023b', color=u1_1)
+    connect(u0_0, 4, u1_0, 1, 'stud', yaw=-0.0)
+    connect(u0_0, 5, u1_0, 2, 'stud', yaw=-0.0)
+def P1_000(u0_0, u0_1, u1_0, u1_1):
+    part(u0_0, '2654a', color=u0_1)
+    part(u1_0, '4032a', color=u1_1)
+    connect(u0_0, 4, u1_0, 1, 'stud', yaw=-0.0)
+    connect(u0_0, 5, u1_0, 2, 'stud', yaw=-0.0)
+    connect(u0_0, 6, u1_0, 3, 'stud', yaw=-0.0)
+    connect(u0_0, 7, u1_0, 4, 'stud', yaw=-0.0)
+def P1_017(u0_0, u0_1, u1_0, u1_1):
+    part(u0_0, '4032a', color=u0_1)
+    part(u1_0, '6143', color=u1_1)
+    connect(u1_0, 6, u0_0, 1, 'stud', yaw=-0.0)
+    connect(u1_0, 7, u0_0, 2, 'stud', yaw=-0.0)
+    connect(u1_0, 8, u0_0, 3, 'stud', yaw=-0.0)
+    connect(u1_0, 9, u0_0, 4, 'stud', yaw=-0.0)
+def P1_014(u0_0, u0_1, u1_0, u1_1):
+    part(u0_0, '3623', color=u0_1)
+    part(u1_0, '3623', color=u1_1)
+    connect(u0_0, 7, u1_0, 2, 'stud', yaw=-0.0)
+    connect(u0_0, 8, u1_0, 3, 'stud', yaw=-0.0)
+    connect(u0_0, 9, u1_0, 4, 'stud', yaw=-0.0)
+def P1_003(u0_0, u0_1, u1_0, u1_1):
+    part(u0_0, '3021', color=u0_1)
+    part(u1_0, '3023b', color=u1_1)
+    connect(u1_0, 4, u0_0, 0, 'stud', yaw=1.5707963267948966)
+    connect(u1_0, 5, u0_0, 1, 'stud', yaw=1.5707963267948966)
+def P1_019(u0_0, u0_1, u1_0, u1_1):
+    part(u0_0, '6141', color=u0_1)
+    part(u1_0, '6141', color=u1_1)
+    connect(u0_0, 1, u1_0, 0, 'stud', yaw=-0.0)
+def P1_018(u0_0, u0_1, u1_0, u1_1):
+    part(u0_0, '4532', color=u0_1)
+    part(u1_0, '4533', color=u1_1)
+    connect(u1_0, 0, u0_0, 0, 'hinge', yaw=1.5707963267948966)
+def P1_016(u0_0, u0_1, u1_0, u1_1):
+    part(u0_0, '4032a', color=u0_1)
+    part(u1_0, '4032a', color=u1_1)
+    connect(u0_0, 6, u1_0, 1, 'stud', yaw=-0.0)
+    connect(u0_0, 7, u1_0, 2, 'stud', yaw=-0.0)
+    connect(u0_0, 8, u1_0, 3, 'stud', yaw=-0.0)
+    connect(u0_0, 9, u1_0, 4, 'stud', yaw=-0.0)
+def P1_006(u0_0, u0_1, u1_0, u1_1):
+    part(u0_0, '3022', color=u0_1)
+    part(u1_0, '85984', color=u1_1)
+    connect(u0_0, 7, u1_0, 1, 'stud', yaw=1.5707963267948966)
+    connect(u0_0, 8, u1_0, 0, 'stud', yaw=1.5707963267948966)
