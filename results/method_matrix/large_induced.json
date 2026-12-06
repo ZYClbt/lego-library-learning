@@ -1,0 +1,44 @@
+{
+  "forward": {
+    "functions": 5,
+    "library_bytes": 1432,
+    "paired": 0,
+    "train": {
+      "calls": 2074,
+      "covered": 80,
+      "verified": 80,
+      "net_bytes": 120754
+    },
+    "heldout": {
+      "calls": 2053,
+      "covered": 80,
+      "verified": 80,
+      "net_bytes": 168671
+    },
+    "heldout_net_by_bricks": {
+      "2": 168671
+    }
+  },
+  "packed": {
+    "functions": 75,
+    "library_bytes": 28402,
+    "paired": 3,
+    "train": {
+      "calls": 1481,
+      "covered": 80,
+      "verified": 80,
+      "net_bytes": 200631
+    },
+    "heldout": {
+      "calls": 1506,
+      "covered": 80,
+      "verified": 80,
+      "net_bytes": 203485
+    },
+    "heldout_net_by_bricks": {
+      "2": 46932,
+      "3": 89710,
+      "4": 66843
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "fixed": {
+    "covered": 60,
+    "calls": 246,
+    "net_bytes": -3332,
+    "verified": 80
+  },
+  "paired": {
+    "covered": 80,
+    "calls": 517,
+    "net_bytes": 81300,
+    "verified": 80
+  },
+  "combined": {
+    "covered": 80,
+    "calls": 712,
+    "net_bytes": 73269,
+    "verified": 80
+  },
+  "subdue": {
+    "covered": 3,
+    "calls": 5,
+    "net_bytes": -2614,
+    "verified": 80
+  }
+}

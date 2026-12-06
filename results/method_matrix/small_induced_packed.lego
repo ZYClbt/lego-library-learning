@@ -1,0 +1,27 @@
+def r000(n0, n1, v0, v1, v2, v3, v4, v5, v6):
+    part(n0, v0, color=v2)
+    part(n1, v1, color=v3)
+    connect(n0, v4, n1, v5, 'stud', yaw=v6)
+def r001(n0, n1, v0, v2, v3, v6):
+    part(n0, v0, color=v2)
+    part(n1, v0, color=v3)
+    connect(n0, 1, n1, 0, 'stud', yaw=v6)
+def r002(n0, n1, v0, v1, v2, v3, v4, v5, v6, v7, v8):
+    part(n0, v0, color=v2)
+    part(n1, v1, color=v3)
+    connect(n0, v4, n1, v5, 'stud', yaw=v6)
+    connect(n0, v7, n1, v8, 'stud', yaw=v6)
+def r003(n0, n1, v0, v2, v3, v4, v6, v7, v10, v13):
+    part(n0, v0, color=v2)
+    part(n1, '4032a', color=v3)
+    connect(n0, v4, n1, 1, 'stud', yaw=v6)
+    connect(n0, v7, n1, 2, 'stud', yaw=v6)
+    connect(n0, v10, n1, 3, 'stud', yaw=v6)
+    connect(n0, v13, n1, 4, 'stud', yaw=v6)
+def r004(n0, n1, v0, v2, v3, v4, v7, v10, v13):
+    part(n0, v0, color=v2)
+    part(n1, '4032a', color=v3)
+    connect(n0, v4, n1, 1, 'stud', yaw=-0.0)
+    connect(n0, v7, n1, 2, 'stud', yaw=-0.0)
+    connect(n0, v10, n1, 3, 'stud', yaw=-0.0)
+    connect(n0, v13, n1, 4, 'stud', yaw=-0.0)

@@ -1,0 +1,46 @@
+{
+  "train": {
+    "prefix": {
+      "baseline": 252290,
+      "functions": 0,
+      "library_bytes": 0,
+      "covered": 0,
+      "calls": 0,
+      "net_bytes": 0,
+      "verified": 80,
+      "calls_by_function": {}
+    },
+    "hierarchy": {
+      "baseline": 252290,
+      "functions": 0,
+      "library_bytes": 0,
+      "covered": 0,
+      "calls": 0,
+      "net_bytes": 0,
+      "verified": 80,
+      "calls_by_function": {}
+    }
+  },
+  "heldout": {
+    "prefix": {
+      "baseline": 444859,
+      "functions": 0,
+      "library_bytes": 0,
+      "covered": 0,
+      "calls": 0,
+      "net_bytes": 0,
+      "verified": 158,
+      "calls_by_function": {}
+    },
+    "hierarchy": {
+      "baseline": 444859,
+      "functions": 0,
+      "library_bytes": 0,
+      "covered": 0,
+      "calls": 0,
+      "net_bytes": 0,
+      "verified": 158,
+      "calls_by_function": {}
+    }
+  }
+}

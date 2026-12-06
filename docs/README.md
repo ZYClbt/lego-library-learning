@@ -16,3 +16,4 @@
 - [Nested component functions](nested_components.md) tests composition of 42 frozen components and links to the [catalogue of all 75 brick-level rules](graph_rule_catalogue_zh.md).
 - [Iterative component learning](iterative_components.md) follows the frozen component library through a third layer and tests its stopping condition and transfer.
 - [Rotation-aware core sharing](rotated_core.md) aligns two children of L3_054 and compares exact reconstruction costs.
+- [Method comparison across both model sizes (Chinese)](method_results_zh.md) reports frozen compression, coverage, reconstruction and the structures each learner recovered.

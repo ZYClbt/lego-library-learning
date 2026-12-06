@@ -10,13 +10,11 @@ from large_structure_methods import ARCHIVE, OUT
 from stitch_ordered import expand, load_rows, parse, program_text, read_text, sexpr
 
 
-def main():
+def score(graphs, terms, texts, stems):
     sys.setrecursionlimit(max(sys.getrecursionlimit(), 15000))
     directory = os.path.join(OUT, "stitch")
     with open(os.path.join(directory, "library.lego")) as src:
         definitions = src.read()
-    with open(os.path.join(DATA, "part_names.json")) as src:
-        stems = list(json.load(src))
     vocab = {s: i for i, s in enumerate(stems)}
     library = {}
     for fn in ast.parse(definitions).body:
@@ -25,7 +23,6 @@ def main():
         library[fn.name] = (0, body)
     lookup = {body: name for name, (_, body) in library.items()}
     assert len(lookup) == len(library)
-    graphs, terms, texts = load_rows("train", list(range(80)), stems, ARCHIVE)
     counts = Counter()
     net, shortened, baseline = -len(definitions.encode()), 0, 0
     for g, term, raw in zip(graphs, terms, texts, strict=True):
@@ -82,7 +79,15 @@ def main():
         calls=counts,
         rewrite="exact field substitution respecting keyword order, with whole-model primitive fallback",
     )
-    with open(os.path.join(directory, "score.json"), "w") as out:
+    return summary
+
+
+def main():
+    sys.setrecursionlimit(max(sys.getrecursionlimit(), 15000))
+    with open(os.path.join(DATA, "part_names.json")) as src:
+        stems = list(json.load(src))
+    summary = score(*load_rows("train", list(range(80)), stems, ARCHIVE), stems)
+    with open(os.path.join(OUT, "stitch", "score.json"), "w") as out:
         json.dump(summary, out, indent=2)
     print(summary)
 

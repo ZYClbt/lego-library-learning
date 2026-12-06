@@ -27,8 +27,8 @@ def save(name, obj):
         json.dump(obj, f, indent=2)
 
 
-def run(mode, upstream):
-    with np.load(ARCHIVE) as data:
+def run(mode, upstream, archive_path=ARCHIVE):
+    with np.load(archive_path) as data:
         archive = dict(data)
     graphs = [get_graph(archive, i) for i in range(len(archive["node_ptr"]) - 1)]
     with open(os.path.join(DATA, "part_names.json")) as f:
@@ -137,7 +137,7 @@ def run(mode, upstream):
                 Counter(len(k[0]) for k, v in keys.items() if len(v) >= 2)
             ),
         )
-        if name == "graph_prefix":
+        if name == "graph_prefix" and archive_path == ARCHIVE:
             with open("results/cohort_gallery/cohorts.json") as src:
                 original = json.load(src)["large"]
             per_function = {}
@@ -175,20 +175,21 @@ def run(mode, upstream):
     if mode == "graph-prefix":
         # Charge definitions, literal values, positional slots, and calls using the same selector as fixed motifs.
         def select(proposals):
-            with open("results/cohort_gallery/cohorts.json") as src:
-                source_rows = json.load(src)["large"]["rows"]
-            contexts = Counter(
-                tuple(sorted(source_rows[r] for r in hits))
-                for key, hits in proposals.items()
-                if len(key[0]) == 16
-            )
-            save(
-                "sixteen_candidate_contexts",
-                [
-                    dict(model_rows=rows, signatures=count)
-                    for rows, count in contexts.most_common()
-                ],
-            )
+            if archive_path == ARCHIVE:
+                with open("results/cohort_gallery/cohorts.json") as src:
+                    source_rows = json.load(src)["large"]["rows"]
+                contexts = Counter(
+                    tuple(sorted(source_rows[r] for r in hits))
+                    for key, hits in proposals.items()
+                    if len(key[0]) == 16
+                )
+                save(
+                    "sixteen_candidate_contexts",
+                    [
+                        dict(model_rows=rows, signatures=count)
+                        for rows, count in contexts.most_common()
+                    ],
+                )
             macros = []
             for key, witnesses in sorted(proposals.items()):
                 matches = []
@@ -324,6 +325,9 @@ if __name__ == "__main__":
         choices=["fixed-paired", "subdue", "graph-prefix", "exact", "transfer"],
     )
     parser.add_argument("--upstream", help="Pinned SUBDUE src directory")
+    parser.add_argument("--archive", default=ARCHIVE)
+    parser.add_argument("--output", default=OUT)
     args = parser.parse_args()
+    OUT = args.output
     os.makedirs(OUT, exist_ok=True)
-    run(args.method, args.upstream)
+    run(args.method, args.upstream, args.archive)
