@@ -18,7 +18,9 @@ The current model totals come from the saved [historical](../three_experiments/l
 
 **zlib.** Each whole primitive stream, including its empty-library and graph-count headers, is big-endian bit-packed with final zero padding and compressed independently with a fresh zlib level-6 context. The byte count includes zlib framing. Within-cohort dictionary adaptation is part of this storage baseline. [Readback results](zlib.json)
 
-**DreamCoder.** Server runs use the original symbolic Python backend at cb0e63f5c33cd2de360b791038b0f5272750270e, with the application alarm disabled. The default enumerator and the historical local-proposal variant run separately on the same complete training programs.
+**DreamCoder.** Server runs use the original symbolic Python backend at cb0e63f5c33cd2de360b791038b0f5272750270e, with the application alarm disabled. The default enumerator and the historical local-proposal variant run separately on the same complete training programs. Slurm granted four and two hours respectively through backfill.
+
+The upstream Python default enumerates and retains canonical three-hole fragments before filtering by cross-program support. In the first training program alone, 66 parts and 156 contacts give 912 positional literal occurrences. Substituting any three creates a distinct nontrivial whole-program candidate. Each canonical copy contains at least 1,356 new Application objects. The 126,009,520 candidates at 48 shallow bytes per Application require at least 7.46 TiB, exceeding the physical RAM on node008. This is a code-derived lower bound on the default's materialization step, not measured RSS. [Upstream enumerator and canonical visitor](https://github.com/ellisk42/ec/blob/cb0e63f5c33cd2de360b791038b0f5272750270e/dreamcoder/fragmentUtilities.py)
 
 ## Reproduce
 
@@ -40,6 +42,7 @@ git clone https://github.com/holderlb/Subdue.git .cache/upstream/subdue
 git -C .cache/upstream/subdue checkout f33567dea2fa7e9595c27b807f16b120a7bdebb2
 git clone https://github.com/ellisk42/ec.git .cache/upstream/dreamcoder
 git -C .cache/upstream/dreamcoder checkout cb0e63f5c33cd2de360b791038b0f5272750270e
+python experiments/server_baselines/proposal_bound.py .cache/upstream/dreamcoder
 sbatch --nodelist=node008 --job-name=lego-subdue --time=02:00:00 experiments/server_baselines/search.sbatch subdue
 sbatch --nodelist=node008 --job-name=lego-dreamcoder --time=2-00:00:00 --time-min=04:00:00 experiments/server_baselines/search.sbatch dreamcoder
 sbatch --nodelist=node008 --job-name=lego-dc-local --time=2-00:00:00 --time-min=02:00:00 experiments/server_baselines/search.sbatch dreamcoder-local
