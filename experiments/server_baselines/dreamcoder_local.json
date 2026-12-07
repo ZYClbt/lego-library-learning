@@ -1,0 +1,64 @@
+{
+  "selected_native_indices": [],
+  "training_subsets": [
+    {
+      "indices": [],
+      "bits": 1167402
+    },
+    {
+      "indices": [
+        0
+      ],
+      "bits": 1170675
+    },
+    {
+      "indices": [
+        1
+      ],
+      "bits": 1173030
+    },
+    {
+      "indices": [
+        0,
+        1
+      ],
+      "bits": 1177155
+    }
+  ],
+  "all_frozen": {
+    "historical": {
+      "total": 1335725,
+      "uncompressed_bits": 1335725,
+      "library_bits_before_compression": 36,
+      "verified": 80,
+      "contact_calls": 1039,
+      "models_with_contact_calls": 75
+    },
+    "fresh": {
+      "total": 1422967,
+      "uncompressed_bits": 1422967,
+      "library_bits_before_compression": 36,
+      "verified": 80,
+      "contact_calls": 1161,
+      "models_with_contact_calls": 76
+    }
+  },
+  "train_bit_selected": {
+    "historical": {
+      "total": 1325823,
+      "uncompressed_bits": 1325823,
+      "library_bits_before_compression": 5,
+      "verified": 80,
+      "contact_calls": 0,
+      "models_with_contact_calls": 0
+    },
+    "fresh": {
+      "total": 1413869,
+      "uncompressed_bits": 1413869,
+      "library_bits_before_compression": 5,
+      "verified": 80,
+      "contact_calls": 0,
+      "models_with_contact_calls": 0
+    }
+  }
+}

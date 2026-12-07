@@ -1,6 +1,7 @@
 """Decode frozen DreamCoder field and one-contact functions under the binary DSL."""
 import argparse
 import ast
+from collections import Counter
 from functools import partial
 import itertools
 import struct
@@ -113,7 +114,7 @@ def arguments(stream, n, library, template, assignment):
     return (*out[:5], struct.unpack(">d", out[5])[0], out[6], struct.unpack(">ddd", out[7]))
 
 
-def record_edge(stream, library, n, edge):
+def record_edge(stream, library, n, edge, on_call=None):
     templates = library["connect"]
     index, selected = 0, None
     if edge is not None and templates:
@@ -134,11 +135,23 @@ def record_edge(stream, library, n, edge):
     if not templates or not stream.code(int(selected is not None), 1):
         return literal_edge(stream, library, n, edge)
     index = stream.code(index, w.width(len(templates)))
+    if on_call is not None:
+        on_call()
     return arguments(stream, n, library, templates[index], selected or {})
 
 
 def score(split: str, macros: list) -> dict:
-    return measure(split, record_header(macros), partial(field_graph, edge_codec=record_edge))
+    calls = Counter()
+
+    def body(stream, library, graph, row):
+        def count_call():
+            calls[row] += 1
+
+        codec = partial(record_edge, on_call=count_call if isinstance(stream, w.Writer) else None)
+        return field_graph(stream, library, graph, row, edge_codec=codec)
+
+    metrics = measure(split, record_header(macros), body)
+    return dict(metrics, contact_calls=calls.total(), models_with_contact_calls=len(calls))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,4 @@
+def dc0():
+    return yaw(-0.0)
+def dc1(arg0, arg1, arg2):
+    return connect(arg2, arg1, arg0, 2, 'stud', dc0)

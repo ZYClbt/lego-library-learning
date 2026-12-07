@@ -7,6 +7,7 @@ The training set, historical holdout and fresh holdout contain 80 BrickNet desig
 | Primitive DSL | 1,325,820 | 1,413,866 | 0.00% | 0.00% |
 | Current construction and composition library | 1,160,874 | 1,242,290 | 12.44% | 12.14% |
 | Stitch, all 13 original frozen field macros | 867,182 | 924,057 | 34.59% | 34.64% |
+| DreamCoder, all two frozen local-proposal inventions | 1,335,725 | 1,422,967 | −0.75% | −0.64% |
 | SUBDUE, all 1,465 discovered exact patterns | 1,479,400 | 1,568,760 | −11.58% | −10.96% |
 | zlib level 6 on the packed primitive stream | 778,328 | 850,464 | 41.29% | 39.85% |
 
@@ -20,7 +21,7 @@ The current model totals come from the saved [historical](../three_experiments/l
 
 **Binary scoring of program macros.** Stitch and DreamCoder share a field and contact grammar. The header encodes four field-dictionary sizes and the number of contact templates, including zero counts. Each contact template encodes its eight field roles as typed constants or argument indices. Each contact pays a reference/escape flag when such templates exist; a call sends its template index and each distinct unbound argument once. Nested field inventions are expanded into the charged contact definition, which allows the same decoder to score a training-selected subset. The full-library result pays for all frozen inventions. For DreamCoder's optional bit selection, compare every subset on the 80 training graphs, then freeze the minimum and evaluate both held-out cohorts.
 
-**DreamCoder.** Server runs use the original symbolic Python backend at cb0e63f5c33cd2de360b791038b0f5272750270e, with the application alarm disabled. The default enumerator and the historical local-proposal variant run separately on the same complete training programs. Slurm granted four and two hours respectively through backfill. The default run (452957) was cancelled by request after 14 min 55 s and had no frozen library. Slurm recorded a peak of 21,128,180 KiB (20.15 GiB). The local run (452966) continued independently.
+**DreamCoder.** Server runs use the original symbolic Python backend at cb0e63f5c33cd2de360b791038b0f5272750270e, with the application alarm disabled. The default enumerator and the historical local-proposal variant run separately on the same complete training programs. Slurm granted four and two hours respectively through backfill. The default run (452957) was cancelled by request after 14 min 55 s and had no frozen library. Slurm recorded a peak of 21,128,180 KiB (20.15 GiB). The local run (452966) completed in 32 min 46 s with exit code 0 and peak RSS 11.11 GiB. It selected two inventions, a negative-zero yaw field and a one-contact template that fixes the destination port to 2, the connector to stud and the yaw to negative zero. Under the binary codec the contact template was called 1,039 times in 75 historical designs and 1,161 times in 76 fresh designs. The full library and escape tags made the streams 9,905 and 9,101 bits longer than the primitives. Training-bit selection chose the empty subset; each held-out stream then paid three more bits than the primitive header. As a separate measurement, the old text protocol saved 57,008 UTF-8 bytes on the historical cohort with the very same library. [Frozen inventions](dreamcoder_local.lego) · [Binary results](dreamcoder_local.json) · [Native text evaluation](dreamcoder_local_text.json)
 
 The upstream Python default enumerates and retains canonical three-hole fragments before filtering by cross-program support. In the first training program alone, 66 parts and 156 contacts give 912 positional literal occurrences. Substituting any three creates a distinct nontrivial whole-program candidate. Each canonical copy contains at least 1,356 new Application objects. The 126,009,520 candidates at 48 shallow bytes per Application require at least 7.46 TiB, exceeding the physical RAM on node008. This is a code-derived lower bound on the default's materialization step, not measured RSS. [Upstream enumerator and canonical visitor](https://github.com/ellisk42/ec/blob/cb0e63f5c33cd2de360b791038b0f5272750270e/dreamcoder/fragmentUtilities.py)
 
@@ -33,10 +34,11 @@ python experiments/server_baselines/cohorts.py
 python experiments/server_baselines/streams.py
 python experiments/server_baselines/field_macros.py
 python experiments/server_baselines/subdue_bits.py
+python experiments/server_baselines/dreamcoder_bits.py experiments/server_baselines/dreamcoder_local.lego
 python scripts/reproduce_current.py report
 ```
 
-The repository contains the frozen Stitch and SUBDUE dictionaries used for scoring. To repeat discovery on this cluster, create the two source checkouts and submit the jobs from the project root.
+The repository contains the frozen Stitch, local DreamCoder and SUBDUE dictionaries used for scoring. To repeat discovery on this cluster, create the two source checkouts and submit the jobs from the project root.
 
 ```bash
 mkdir -p .cache/upstream
@@ -50,4 +52,4 @@ sbatch --nodelist=node008 --job-name=lego-dreamcoder --time=2-00:00:00 --time-mi
 sbatch --nodelist=node008 --job-name=lego-dc-local --time=2-00:00:00 --time-min=02:00:00 experiments/server_baselines/search.sbatch dreamcoder-local
 ```
 
-Each job reserves 128 GiB and one CPU. On the server, the active Python interpreter used an already installed frozendict via a private import path. Job logs and temporary cohort files are in `.cache/lego/benchmark/`.
+Each job requests 128 GiB and one CPU core. Each Python process has a 128 GiB virtual address-space limit. On the server, the active Python interpreter used an already installed frozendict via a private import path. Job logs and temporary cohort files are in `.cache/lego/benchmark/`.
