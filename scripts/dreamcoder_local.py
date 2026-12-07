@@ -65,6 +65,31 @@ def expression_tree(term, names, arity=0):
     return (name, *(expression_tree(f, names, arity) for f in fields)) if fields else name
 
 
+def evaluation_inputs(stems, train_path):
+    import numpy as np
+    from component_subset import arrays, get_graph, lines_for
+    from large_structure_methods import ARCHIVE
+
+    train_count = 80
+    if train_path:
+        with np.load(train_path) as source:
+            train_count = len(source["node_ptr"]) - 1
+    graphs, _, texts = load_rows("train", list(range(train_count)), stems, train_path)
+    yield "train", graphs, texts
+
+    if train_path and os.path.realpath(train_path) == os.path.realpath(ARCHIVE):
+        with open("results/induced_graph_rules/summary.json") as source:
+            rows = json.load(source)["heldout_rows"]
+        archive = arrays("sft")
+        graphs = [get_graph(archive, row) for row in rows]
+        yield "val", graphs, ["".join(line + "\n" for line in lines_for(g, stems)) for g in graphs]
+    else:
+        with open(os.path.join(RESULTS, "models.csv")) as source:
+            rows = [int(r["val_row"]) for r in csv.DictReader(source)]
+        graphs, _, texts = load_rows("val", rows, stems)
+        yield "val", graphs, texts
+
+
 def evaluate_library(output: str, inventions: list, make_program, train_path=None) -> None:
     from dreamcoder.fragmentUtilities import RewriteFragments, defragment
     os.makedirs(output, exist_ok=True)
@@ -86,11 +111,8 @@ def evaluate_library(output: str, inventions: list, make_program, train_path=Non
     with open(os.path.join(DATA, "part_names.json")) as source:
         stems = list(json.load(source))
     vocab = {stem: i for i, stem in enumerate(stems)}
-    with open(os.path.join(RESULTS, "models.csv")) as source:
-        val = [int(r["val_row"]) for r in csv.DictReader(source)]
     report = {}
-    for split, rows in (("train", list(range(80))), ("val", val)):
-        graphs, _, texts = load_rows(split, rows, stems, train_path)
+    for split, graphs, texts in evaluation_inputs(stems, train_path):
         raw, encoded, coverage = 0, 0, 0
         for graph, original in zip(graphs, texts, strict=True):
             term = make_program(original)
@@ -107,7 +129,7 @@ def evaluate_library(output: str, inventions: list, make_program, train_path=Non
             raw += n
             encoded += min(m, n)
             coverage += m < n
-        report[split] = dict(verified=len(rows), baseline=raw, programs=encoded, library=len(library.encode()),
+        report[split] = dict(verified=len(graphs), baseline=raw, programs=encoded, library=len(library.encode()),
                              shortened=coverage, net=raw-encoded-len(library.encode()))
         print(split, report[split], flush=True)
     with open(os.path.join(output, "summary.json"), "w") as target:
