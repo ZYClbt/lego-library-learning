@@ -98,7 +98,7 @@ def contact_payload(stream, dictionary, a, b, edge=None):
     return a, p, b, q, kind, yaw, flip, rot
 
 
-def grouped_contacts(stream, dictionary, node_count, residual_count, edges):
+def grouped_contacts(stream, dictionary, node_count, residual_count, edges, *, payload=contact_payload):
     """The first free slot anchors a pair. Later slots are implicit runs or gamma-coded gaps."""
     writing = isinstance(stream, w.Writer)
     groups = defaultdict(list)
@@ -124,5 +124,5 @@ def grouped_contacts(stream, dictionary, node_count, residual_count, edges):
             edge = edges[slot] if writing else None
             reverse = mixed and j and stream.code(int(writing and edge[0] != a), 1)
             assert restored[slot] is None
-            restored[slot] = contact_payload(stream, dictionary, b if reverse else a, a if reverse else b, edge)
+            restored[slot] = payload(stream, dictionary, b if reverse else a, a if reverse else b, edge)
     return restored
