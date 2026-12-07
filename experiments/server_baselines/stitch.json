@@ -1,15 +1,15 @@
 {
   "all_frozen": {
     "historical": {
-      "total": 867181,
-      "uncompressed_bits": 867181,
-      "library_bits_before_compression": 349,
+      "total": 867182,
+      "uncompressed_bits": 867182,
+      "library_bits_before_compression": 350,
       "verified": 80
     },
     "fresh": {
-      "total": 924056,
-      "uncompressed_bits": 924056,
-      "library_bits_before_compression": 349,
+      "total": 924057,
+      "uncompressed_bits": 924057,
+      "library_bits_before_compression": 350,
       "verified": 80
     },
     "definitions": {
@@ -38,15 +38,15 @@
   },
   "train_bit_selected": {
     "historical": {
-      "total": 839160,
-      "uncompressed_bits": 839160,
-      "library_bits_before_compression": 269,
+      "total": 839161,
+      "uncompressed_bits": 839161,
+      "library_bits_before_compression": 270,
       "verified": 80
     },
     "fresh": {
-      "total": 894316,
-      "uncompressed_bits": 894316,
-      "library_bits_before_compression": 269,
+      "total": 894317,
+      "uncompressed_bits": 894317,
+      "library_bits_before_compression": 270,
       "verified": 80
     },
     "definitions": {

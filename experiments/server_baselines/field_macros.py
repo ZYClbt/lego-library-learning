@@ -7,7 +7,7 @@ from collections import Counter
 from functools import lru_cache
 
 from cohorts import graphs
-from streams import empty_header, measure, primitive_graph, save, w
+from streams import measure, save, w
 
 FIELDS = ("color", "yaw", "flip", "rot")
 ZERO_ROT = bytes(24)
@@ -59,27 +59,30 @@ def make_header(selected):
     return header
 
 
-def field_graph(stream, library, graph, row):
+def literal_edge(stream, library, n, edge=None):
+    a, p, b, q, kind, yaw, flip, rot = edge or (0, 0, 0, 0, 0, 0., False, (0.,)*3)
+    a = stream.code(a, w.width(n))
+    p = w.gamma(stream, p)
+    b = stream.code(b, w.width(n))
+    q = w.gamma(stream, q)
+    kind = stream.code(kind, 3)
+    yaw, = struct.unpack(">d", field_value(stream, library, "yaw", struct.pack(">d", yaw)))
+    flip = field_value(stream, library, "flip", flip)
+    rot = struct.unpack(">ddd", field_value(stream, library, "rot", struct.pack(">ddd", *rot)))
+    return a, p, b, q, kind, yaw, flip, rot
+
+
+def field_graph(stream, library, graph, row, edge_codec=literal_edge):
     nodes, edges = graph
     n = w.gamma(stream, len(nodes))
     edge_count = w.gamma(stream, len(edges))
-    restored_nodes, restored_edges = [], []
+    restored_nodes = []
     for i in range(n):
         stem, color = nodes[i] if nodes else (0, 0)
         assert stream.code(0, 1) == 0
         restored_nodes.append((w.typed(stream, "stem", stem), field_value(stream, library, "color", color)))
-    for i in range(edge_count):
-        a, p, b, q, kind, yaw, flip, rot = edges[i] if edges else (0, 0, 0, 0, 0, 0., False, (0.,)*3)
-        a = stream.code(a, w.width(n))
-        p = w.gamma(stream, p)
-        b = stream.code(b, w.width(n))
-        q = w.gamma(stream, q)
-        kind = stream.code(kind, 3)
-        yaw, = struct.unpack(">d", field_value(stream, library, "yaw", struct.pack(">d", yaw)))
-        flip = field_value(stream, library, "flip", flip)
-        rot = struct.unpack(">ddd", field_value(stream, library, "rot", struct.pack(">ddd", *rot)))
-        restored_edges.append((a, p, b, q, kind, yaw, flip, rot))
-    return restored_nodes, restored_edges
+    return restored_nodes, [edge_codec(stream, library, n, edges[i] if edges else None)
+                            for i in range(edge_count)]
 
 
 def candidates(path: str) -> dict:
@@ -130,12 +133,16 @@ def score(name: str, path: str) -> None:
     chosen = training_selection(entries)
     result = {}
     for mode, library in [("all_frozen", entries), ("train_bit_selected", chosen)]:
-        if any(library.values()):
-            header, body = make_header(library), field_graph
-        else:
-            header = empty_header
-            body = lambda stream, lib, graph, row: primitive_graph(stream, graph)
-        result[mode] = {split: measure(split, header, body) for split in ("historical", "fresh")}
+        field_header = make_header(library)
+
+        def header(stream):
+            decoded = field_header(stream)
+            # Same field/record grammar as DreamCoder, with zero one-contact templates.
+            count = w.gamma(stream, 0)
+            assert count == 0
+            return decoded
+
+        result[mode] = {split: measure(split, header, field_graph) for split in ("historical", "fresh")}
         result[mode]["definitions"] = {field: [x.hex() if isinstance(x, bytes) else x for x in vs]
                                        for field, vs in library.items()}
     save(name, result)
