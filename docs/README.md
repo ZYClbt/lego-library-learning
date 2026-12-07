@@ -23,3 +23,5 @@
 - [Nested component functions](nested_components.md) tests composition of 42 frozen components and links to the [catalogue of all 75 brick-level rules](graph_rule_catalogue_zh.md).
 - [Iterative component learning](iterative_components.md) follows the frozen component library through a third layer and tests its stopping condition and transfer.
 - [Rotation-aware core sharing](rotated_core.md) aligns two children of L3_054 and compares exact reconstruction costs.
+
+- [Interactive atlas of all 75 graph rules (Chinese)](graph_rule_atlas.html) shows type constraints, directed contacts, frozen held-out calls and examples. [Single-image overview](graph_rule_atlas.png).
