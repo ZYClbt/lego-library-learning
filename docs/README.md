@@ -25,3 +25,4 @@
 - [Rotation-aware core sharing](rotated_core.md) aligns two children of L3_054 and compares exact reconstruction costs.
 
 - [Interactive atlas of all 75 graph rules (Chinese)](graph_rule_atlas.html) shows type constraints, directed contacts, frozen held-out calls and examples. [Single-image overview](graph_rule_atlas.png).
+- [Nine two-brick rules illustrated with held-out builds (Chinese)](two_brick_rules_zh.md) shows the interacting parts and local port numbers.
