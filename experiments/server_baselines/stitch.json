@@ -1,14 +1,14 @@
 {
   "all_frozen": {
     "historical": {
-      "total": 869343,
-      "uncompressed_bits": 869343,
+      "total": 867181,
+      "uncompressed_bits": 867181,
       "library_bits_before_compression": 349,
       "verified": 80
     },
     "fresh": {
-      "total": 926242,
-      "uncompressed_bits": 926242,
+      "total": 924056,
+      "uncompressed_bits": 924056,
       "library_bits_before_compression": 349,
       "verified": 80
     },

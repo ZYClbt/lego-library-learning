@@ -1,11 +1,13 @@
 """Charge and decode the actual typed field inventions of the frozen Stitch library."""
+import argparse
 import ast
 import itertools
 import struct
 from collections import Counter
+from functools import lru_cache
 
 from cohorts import graphs
-from streams import measure, save, w
+from streams import empty_header, measure, primitive_graph, save, w
 
 FIELDS = ("color", "yaw", "flip", "rot")
 ZERO_ROT = bytes(24)
@@ -29,9 +31,17 @@ def empty(field: str):
     return {"color": 0, "flip": False, "yaw": bytes(8), "rot": ZERO_ROT}[field]
 
 
+@lru_cache(None)
+def literal_length(field, value):
+    stream = w.Writer()
+    literal(stream, field, value)
+    return len(stream.data)
+
+
 def field_value(stream, library, field, value):
     entries = library[field]
-    if entries and stream.code(int(value in entries), 1):
+    reference = value in entries and w.width(len(entries)) <= literal_length(field, value)
+    if entries and stream.code(int(reference), 1):
         ordinal = entries.index(value) if isinstance(stream, w.Writer) else 0
         return entries[stream.code(ordinal, w.width(len(entries)))]
     return literal(stream, field, value)
@@ -100,18 +110,14 @@ def training_selection(entries: dict) -> dict:
             counts["rot"][struct.pack(">ddd", *rot)] += 1
     selected = {}
     for field, values in entries.items():
-        lengths = {}
-        for value in counts[field].keys() | set(values):
-            stream = w.Writer()
-            literal(stream, field, value)
-            lengths[value] = len(stream.data)
+        lengths = {value: literal_length(field, value) for value in counts[field].keys() | set(values)}
 
         def cost(subset):
             # A populated field dictionary adds one escape/reference flag at every occurrence.
             total = w.bits(len(subset)) + sum(lengths[v] for v in subset)
             if subset:
                 total += sum(counts[field].values())
-                total += sum(counts[field][v] * (w.width(len(subset)) - lengths[v]) for v in subset)
+                total += sum(counts[field][v] * min(0, w.width(len(subset)) - lengths[v]) for v in subset)
             return total
 
         subsets = itertools.chain.from_iterable(itertools.combinations(values, n) for n in range(len(values)+1))
@@ -124,12 +130,20 @@ def score(name: str, path: str) -> None:
     chosen = training_selection(entries)
     result = {}
     for mode, library in [("all_frozen", entries), ("train_bit_selected", chosen)]:
-        result[mode] = {split: measure(split, make_header(library), field_graph)
-                        for split in ("historical", "fresh")}
+        if any(library.values()):
+            header, body = make_header(library), field_graph
+        else:
+            header = empty_header
+            body = lambda stream, lib, graph, row: primitive_graph(stream, graph)
+        result[mode] = {split: measure(split, header, body) for split in ("historical", "fresh")}
         result[mode]["definitions"] = {field: [x.hex() if isinstance(x, bytes) else x for x in vs]
                                        for field, vs in library.items()}
     save(name, result)
 
 
 if __name__ == "__main__":
-    score("stitch", LIBRARY)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--library", default=LIBRARY)
+    parser.add_argument("--name", default="stitch")
+    args = parser.parse_args()
+    score(args.name, args.library)
