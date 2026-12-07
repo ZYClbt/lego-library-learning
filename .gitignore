@@ -19,3 +19,7 @@ __pycache__/
 /data/bricknet/stitch_ordered/
 
 /data/bricknet/component_subset*/graphs.npz
+
+# Machine-local environments, compiled selectors and per-run graph caches
+/.cache/
+/.venv/

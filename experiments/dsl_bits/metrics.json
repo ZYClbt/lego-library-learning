@@ -1,0 +1,259 @@
+{
+  "0_all": {
+    "raw": 1167399,
+    "total": 1004284,
+    "net": 163115,
+    "lib": 9081,
+    "rules": 44,
+    "helpers": 11,
+    "calls": 1316,
+    "target_calls": 7,
+    "target_models": 6,
+    "endpoint_helper_calls": 432,
+    "r046_calls": 31,
+    "verified": 80
+  },
+  "0_forbid_pair": {
+    "raw": 1167399,
+    "total": 1004289,
+    "net": 163110,
+    "lib": 9081,
+    "rules": 44,
+    "helpers": 11,
+    "calls": 1317,
+    "target_calls": 0,
+    "target_models": 0,
+    "endpoint_helper_calls": 425,
+    "r046_calls": 30,
+    "verified": 80
+  },
+  "0_python_frozen": {
+    "raw": 1167399,
+    "total": 1012123,
+    "net": 155276,
+    "lib": 6674,
+    "rules": 36,
+    "helpers": 6,
+    "calls": 1314,
+    "target_calls": 0,
+    "target_models": 0,
+    "endpoint_helper_calls": 0,
+    "r046_calls": 0,
+    "verified": 80
+  },
+  "0_disable_pair": {
+    "raw": 1167399,
+    "total": 1004289,
+    "net": 163110,
+    "lib": 9081,
+    "rules": 44,
+    "helpers": 11,
+    "calls": 1317,
+    "target_calls": 0,
+    "target_models": 0,
+    "endpoint_helper_calls": 425,
+    "r046_calls": 30,
+    "verified": 80
+  },
+  "0_geometry": {
+    "calls": 77,
+    "models": 42,
+    "rules": {
+      "r055": 6,
+      "r120": 4,
+      "r143": 2,
+      "r135": 10,
+      "r148": 13,
+      "r142": 3,
+      "r038": 32,
+      "r046": 7
+    },
+    "examples": [
+      {
+        "row": 34127,
+        "rule": "r055",
+        "nodes": [
+          13,
+          12,
+          25,
+          26
+        ],
+        "base": "11212",
+        "ports": [
+          1,
+          7
+        ],
+        "children": [
+          "6541",
+          "6541"
+        ]
+      },
+      {
+        "row": 34127,
+        "rule": "r055",
+        "nodes": [
+          14,
+          48,
+          10,
+          11
+        ],
+        "base": "11212",
+        "ports": [
+          1,
+          7
+        ],
+        "children": [
+          "6541",
+          "6541"
+        ]
+      },
+      {
+        "row": 9076,
+        "rule": "r055",
+        "nodes": [
+          13,
+          12,
+          25,
+          26
+        ],
+        "base": "11212",
+        "ports": [
+          1,
+          7
+        ],
+        "children": [
+          "6541",
+          "6541"
+        ]
+      }
+    ]
+  },
+  "1_all": {
+    "raw": 1325820,
+    "total": 1162639,
+    "net": 163181,
+    "lib": 9081,
+    "rules": 44,
+    "helpers": 11,
+    "calls": 1292,
+    "target_calls": 6,
+    "target_models": 6,
+    "endpoint_helper_calls": 375,
+    "r046_calls": 34,
+    "verified": 80
+  },
+  "1_forbid_pair": {
+    "raw": 1325820,
+    "total": 1162650,
+    "net": 163170,
+    "lib": 9081,
+    "rules": 44,
+    "helpers": 11,
+    "calls": 1293,
+    "target_calls": 0,
+    "target_models": 0,
+    "endpoint_helper_calls": 369,
+    "r046_calls": 33,
+    "verified": 80
+  },
+  "1_python_frozen": {
+    "raw": 1325820,
+    "total": 1167119,
+    "net": 158701,
+    "lib": 6674,
+    "rules": 36,
+    "helpers": 6,
+    "calls": 1306,
+    "target_calls": 0,
+    "target_models": 0,
+    "endpoint_helper_calls": 0,
+    "r046_calls": 0,
+    "verified": 80
+  },
+  "1_disable_pair": {
+    "raw": 1325820,
+    "total": 1162650,
+    "net": 163170,
+    "lib": 9081,
+    "rules": 44,
+    "helpers": 11,
+    "calls": 1293,
+    "target_calls": 0,
+    "target_models": 0,
+    "endpoint_helper_calls": 369,
+    "r046_calls": 33,
+    "verified": 80
+  },
+  "1_geometry": {
+    "calls": 58,
+    "models": 34,
+    "rules": {
+      "r143": 2,
+      "r120": 2,
+      "r135": 3,
+      "r148": 7,
+      "r142": 5,
+      "r038": 33,
+      "r046": 6
+    },
+    "examples": [
+      {
+        "row": 55785,
+        "rule": "r143",
+        "nodes": [
+          12,
+          18,
+          60,
+          13
+        ],
+        "base": "3666",
+        "ports": [
+          5,
+          10
+        ],
+        "children": [
+          "4070",
+          "4070"
+        ]
+      },
+      {
+        "row": 55785,
+        "rule": "r143",
+        "nodes": [
+          12,
+          18,
+          60,
+          13
+        ],
+        "base": "3666",
+        "ports": [
+          5,
+          10
+        ],
+        "children": [
+          "4070",
+          "4070"
+        ]
+      },
+      {
+        "row": 37654,
+        "rule": "r120",
+        "nodes": [
+          0,
+          7,
+          13,
+          14
+        ],
+        "base": "3710",
+        "ports": [
+          3,
+          6
+        ],
+        "children": [
+          "6141",
+          "6141"
+        ]
+      }
+    ]
+  }
+}

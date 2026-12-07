@@ -1,0 +1,20 @@
+{
+  "train_bytes_net": 214783,
+  "train_target": 0,
+  "heldout_target": 0,
+  "heldout_bytes_net": 212121,
+  "dsl": {
+    "raw": 1325820,
+    "total": 1166774,
+    "net": 159046,
+    "lib": 7646,
+    "rules": 38,
+    "helpers": 7,
+    "calls": 1306,
+    "target_calls": 0,
+    "target_models": 0,
+    "endpoint_helper_calls": 0,
+    "r046_calls": 0,
+    "verified": 80
+  }
+}

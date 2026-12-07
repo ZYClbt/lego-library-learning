@@ -1,2 +1,4 @@
 numpy==1.23.5
 stitch-core==0.1.25
+
+bricknet==0.1.1

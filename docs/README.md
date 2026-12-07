@@ -1,8 +1,13 @@
 # Project documents
 
-## Current study
+## Start here
 
-- [Main experimental report (Chinese)](method_results_zh.md) asks whether two-brick components transfer and whether hierarchy improves on the same frozen first layer.
+- [Project handoff (Chinese)](project_handoff_zh.md) covers the current model, three evaluation cohorts, evidence, server commands and next experiments.
+- [Reproduction entry point](../scripts/reproduce_current.py) checks saved results or reruns the current study.
+
+## Proposal and earlier study
+
+- [Earlier fixed-component report (Chinese)](method_results_zh.md) asks whether two-brick components transfer and whether hierarchy improves on the same frozen first layer.
 - [Final proposal, TA feedback, and updates](9.66_final_proposal.md) includes the BrickBench-Runs pilot plan. The [original proposal PDF](9.66_final_proposal.pdf) is also available.
 - [Original LEGO project description](ta_lego_proposal.md) from the TA-endorsed project list.
 
