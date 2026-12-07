@@ -276,6 +276,24 @@ def run(size, seed):
                 ] + units
             frontier = {row[0] for row in selected}
             depth += 1
+        # Check each offered instance, including all candidates for the final rewrite.
+        for assembly in assemblies:
+            for unit in assembly.model.units:
+                nodes = set(unit.nodes)
+                internal = [
+                    (a, b, slot)
+                    for a, b, _, _, _, _, slot in assembly.edges
+                    if a in nodes and b in nodes
+                ]
+                assert len(nodes) >= 2 and set(unit.slots) == nodes | {
+                    slot for _, _, slot in internal
+                }
+                reached = {unit.nodes[0]}
+                for _ in nodes:
+                    for a, b, _ in internal:
+                        if a in reached or b in reached:
+                            reached.update((a, b))
+                assert reached == nodes
         models = {i: a.model for i, a in enumerate(assemblies)}
         libraries = [prefix] + ["".join(sources[: i + 2]) for i in range(len(frozen))]
         scores = [score_units(models, lib, vocab) for lib in libraries]
