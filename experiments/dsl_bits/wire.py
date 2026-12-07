@@ -72,3 +72,14 @@ def construct(s,definition=None):
 def catalog_setup(n):
     global CATALOG_BITS
     CATALOG_BITS=width(n)
+
+def primitive_edge(s,n,datum=None):
+    a,p,b,q,k,y,flip,rot=datum or (0,0,0,0,0,0.,False,(0.,0.,0.))
+    a=s.code(a,width(n));p=gamma(s,p);b=s.code(b,width(n));q=gamma(s,q)
+    k=s.code(k,3);y=real(s,y);flip=s.code(int(flip),1)
+    rot=tuple(real(s,z) for z in rot) if s.code(int(struct.pack('>ddd',*rot)!=bytes(24)),1) else (0.,0.,0.)
+    return a,p,b,q,k,y,flip,rot
+def graph_fields(g):
+    nodes=list(zip(map(int,g['part_ids']),map(int,g['colors'])))
+    edges=[(*map(int,t),int(k),float(y),bool(f),tuple(map(float,rot))) for t,k,y,f,rot in zip(g['edge_idx'],g['edge_kind'],g['edge_yaw'],g['edge_flip'],g['edge_rot'])]
+    return nodes,edges

@@ -1,0 +1,70 @@
+{
+  "all_frozen": {
+    "historical": {
+      "total": 869343,
+      "uncompressed_bits": 869343,
+      "library_bits_before_compression": 349,
+      "verified": 80
+    },
+    "fresh": {
+      "total": 926242,
+      "uncompressed_bits": 926242,
+      "library_bits_before_compression": 349,
+      "verified": 80
+    },
+    "definitions": {
+      "color": [
+        71,
+        15,
+        0,
+        72,
+        4,
+        19,
+        70
+      ],
+      "yaw": [
+        "8000000000000000",
+        "3ff921fb54442d18",
+        "c00921fb54442d18",
+        "bff921fb54442d18"
+      ],
+      "flip": [
+        true
+      ],
+      "rot": [
+        "bff921fb54442d1800000000000000000000000000000000"
+      ]
+    }
+  },
+  "train_bit_selected": {
+    "historical": {
+      "total": 839160,
+      "uncompressed_bits": 839160,
+      "library_bits_before_compression": 269,
+      "verified": 80
+    },
+    "fresh": {
+      "total": 894316,
+      "uncompressed_bits": 894316,
+      "library_bits_before_compression": 269,
+      "verified": 80
+    },
+    "definitions": {
+      "color": [
+        71,
+        15,
+        72,
+        4,
+        19,
+        70
+      ],
+      "yaw": [
+        "3ff921fb54442d18",
+        "c00921fb54442d18",
+        "bff921fb54442d18"
+      ],
+      "flip": [],
+      "rot": []
+    }
+  }
+}

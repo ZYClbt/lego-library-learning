@@ -6,6 +6,7 @@ sys.path.insert(0,str(previous))
 source=previous/'elastic.py'
 exec(compile(source.read_text().replace('folder = Path(__file__).resolve().parent','folder = previous').split('train,test=datasets')[0],str(source),'exec'))
 import wire as w
+from wire import graph_fields, primitive_edge
 import functools,struct
 w.catalog_setup(len(stems))
 target=nested(json.loads((previous/'target_probe.json').read_text())['pattern'])
@@ -19,17 +20,6 @@ def fields(r):
     return n,edges,defs
 def length(fn,*args):
     s=w.Writer();fn(s,*args);return len(s.data)
-def primitive_edge(s,n,datum=None):
-    a,p,b,q,k,y,flip,rot=datum or (0,0,0,0,0,0.,False,(0.,0.,0.))
-    a=s.code(a,w.width(n));p=w.gamma(s,p);b=s.code(b,w.width(n));q=w.gamma(s,q)
-    k=s.code(k,3);y=w.real(s,y);flip=s.code(int(flip),1)
-    rot=tuple(w.real(s,z) for z in rot) if s.code(int(struct.pack('>ddd',*rot)!=bytes(24)),1) else (0.,0.,0.)
-    return a,p,b,q,k,y,flip,rot
-def graph_fields(g):
-    nodes=list(zip(map(int,g['part_ids']),map(int,g['colors'])))
-    edges=[(*map(int,t),int(k),float(y),bool(f),tuple(map(float,rot))) for t,k,y,f,rot in zip(g['edge_idx'],g['edge_kind'],g['edge_yaw'],g['edge_flip'],g['edge_rot'])]
-    return nodes,edges
-
 def eligible(rule):
     n,edges,fs=rule;groups=defaultdict(list)
     for j,edge in enumerate(edges):
