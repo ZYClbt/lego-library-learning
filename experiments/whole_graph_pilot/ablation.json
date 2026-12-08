@@ -1,0 +1,84 @@
+{
+  "port_run": {
+    "historical": {
+      "verified": 80,
+      "baseline_bits": 789720,
+      "extended_bits": 755090,
+      "extension_bits": 10517,
+      "body_savings": 45147,
+      "net_bits": 34630,
+      "calls": [
+        628
+      ],
+      "supported": [
+        76
+      ],
+      "nonprompt_supported": [
+        76
+      ],
+      "sha256": "37efde9c75de660f3035d3e05aea28f37d96842d485c7cc892036f5e3ddf1dba"
+    },
+    "fresh": {
+      "verified": 80,
+      "baseline_bits": 854985,
+      "extended_bits": 790577,
+      "extension_bits": 10517,
+      "body_savings": 74925,
+      "net_bits": 64408,
+      "calls": [
+        790
+      ],
+      "supported": [
+        79
+      ],
+      "nonprompt_supported": [
+        79
+      ],
+      "sha256": "b45e22e89cbd5147c7602d8fc69490b8c6ac69cfb9210e662a98dc0c09065cf8"
+    }
+  },
+  "copy_path": {
+    "historical": {
+      "verified": 80,
+      "baseline_bits": 789720,
+      "extended_bits": 774971,
+      "extension_bits": 10525,
+      "body_savings": 25274,
+      "net_bits": 14749,
+      "calls": [
+        316,
+        128
+      ],
+      "supported": [
+        79,
+        62
+      ],
+      "nonprompt_supported": [
+        79,
+        62
+      ],
+      "sha256": "c8ec7c84b4fb5d248ddf8da03bf252d3bf2d3bd21ac9fcfae611f73e7ae2ca47"
+    },
+    "fresh": {
+      "verified": 80,
+      "baseline_bits": 854985,
+      "extended_bits": 832250,
+      "extension_bits": 10525,
+      "body_savings": 33260,
+      "net_bits": 22735,
+      "calls": [
+        297,
+        87
+      ],
+      "supported": [
+        78,
+        53
+      ],
+      "nonprompt_supported": [
+        78,
+        53
+      ],
+      "sha256": "9d40d40f4d4e0a122942d8d8e0812ea491c68958442d6737e5e81276312a2c1e"
+    }
+  }
+}

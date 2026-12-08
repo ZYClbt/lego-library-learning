@@ -59,11 +59,15 @@ def local_call(stream, dictionary, rules, helpers, first, hint, record, nodes, e
     return members
 
 
-def graph_codec(stream, dictionary, rules, helpers, definitions, graph=None, calls=(), roots=()):
+def graph_codec(stream, dictionary, rules, helpers, definitions, graph=None, calls=(), roots=(), *, deferred_nodes=(), deferred_edges=()):
     source_nodes, source_edges = graph or ([], [])
     n = w.gamma(stream, len(source_nodes))
     e = w.gamma(stream, len(source_edges))
     nodes, edges = [None]*n, [None]*e
+    for i in deferred_nodes:
+        nodes[i] = ()
+    for i in deferred_edges:
+        edges[i] = ()
     by_node = {min(record[3].nodes): record for record in calls}
     scheduled, joints, extra = {}, {}, set()
     if rules and stream.code(int(bool(calls or roots)), 1):
