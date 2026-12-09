@@ -2,7 +2,6 @@
 import os
 import sys
 from collections import defaultdict
-from itertools import product
 
 from language import HERE, RULES, SHAPES
 sys.path.insert(0, os.path.join(HERE,'../whole_graph_pilot'))

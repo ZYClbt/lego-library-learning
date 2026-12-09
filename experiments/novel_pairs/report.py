@@ -1,8 +1,6 @@
 """Create the transfer summary, exact examples and presentation figure from verified metrics."""
-import csv
 import json
 import os
-import textwrap
 
 import matplotlib
 matplotlib.use('Agg')
