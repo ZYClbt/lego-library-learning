@@ -1,0 +1,9014 @@
+{
+  "novel": {
+    "verified": 14,
+    "ordinary": 173870,
+    "core": 169484,
+    "complete": 177240,
+    "sha256": "b30a4ae3ae78965596c0b1b4de57fb517c8f3db29fd3fca94d9389bc03736487",
+    "rows": [
+      {
+        "row": 45575,
+        "ordinary": 12298,
+        "core": 11053,
+        "complete": 9775
+      },
+      {
+        "row": 56171,
+        "ordinary": 22149,
+        "core": 18733,
+        "complete": 18734
+      },
+      {
+        "row": 65415,
+        "ordinary": 9102,
+        "core": 8450,
+        "complete": 8451
+      },
+      {
+        "row": 10425,
+        "ordinary": 6871,
+        "core": 6576,
+        "complete": 6577
+      },
+      {
+        "row": 51183,
+        "ordinary": 6170,
+        "core": 5871,
+        "complete": 5778
+      },
+      {
+        "row": 26521,
+        "ordinary": 4843,
+        "core": 4538,
+        "complete": 4502
+      },
+      {
+        "row": 63015,
+        "ordinary": 3647,
+        "core": 3513,
+        "complete": 3514
+      },
+      {
+        "row": 841,
+        "ordinary": 8392,
+        "core": 7636,
+        "complete": 7428
+      },
+      {
+        "row": 14887,
+        "ordinary": 10576,
+        "core": 9539,
+        "complete": 9413
+      },
+      {
+        "row": 31815,
+        "ordinary": 6753,
+        "core": 6198,
+        "complete": 5654
+      },
+      {
+        "row": 40155,
+        "ordinary": 19784,
+        "core": 16706,
+        "complete": 16653
+      },
+      {
+        "row": 66822,
+        "ordinary": 8022,
+        "core": 7283,
+        "complete": 6921
+      },
+      {
+        "row": 16140,
+        "ordinary": 10843,
+        "core": 10474,
+        "complete": 10475
+      },
+      {
+        "row": 17556,
+        "ordinary": 11226,
+        "core": 10360,
+        "complete": 10286
+      }
+    ],
+    "targets": [
+      {
+        "target_removal_bits": 74,
+        "kind": "novel",
+        "row": 45575,
+        "target": [
+          7,
+          66
+        ],
+        "types": [
+          6374,
+          14299
+        ],
+        "slots": [
+          20,
+          86
+        ],
+        "training_design_support": 0,
+        "bricks": 68,
+        "contacts": 168,
+        "distinct_parts": 22,
+        "type_names": [
+          "3666",
+          "99206"
+        ],
+        "covered": [
+          20,
+          86
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 2,
+            "nodes": [
+              7,
+              66
+            ],
+            "slots": [
+              20,
+              86
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            7,
+            6
+          ],
+          [
+            8,
+            7
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 56171,
+        "target": [
+          28,
+          29
+        ],
+        "types": [
+          2718,
+          9421
+        ],
+        "slots": [
+          23,
+          134
+        ],
+        "training_design_support": 0,
+        "bricks": 71,
+        "contacts": 279,
+        "distinct_parts": 12,
+        "type_names": [
+          "27925",
+          "60474"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            23,
+            1
+          ],
+          [
+            21,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 65415,
+        "target": [
+          10,
+          40
+        ],
+        "types": [
+          3774,
+          4898
+        ],
+        "slots": [
+          75
+        ],
+        "training_design_support": 0,
+        "bricks": 89,
+        "contacts": 185,
+        "distinct_parts": 17,
+        "type_names": [
+          "3022",
+          "3070b"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            5,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 10425,
+        "target": [
+          13,
+          19
+        ],
+        "types": [
+          7396,
+          13953
+        ],
+        "slots": [
+          90
+        ],
+        "training_design_support": 0,
+        "bricks": 65,
+        "contacts": 132,
+        "distinct_parts": 10,
+        "type_names": [
+          "41539",
+          "98138"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            168,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 42,
+        "kind": "novel",
+        "row": 51183,
+        "target": [
+          33,
+          35
+        ],
+        "types": [
+          2109,
+          7944
+        ],
+        "slots": [
+          23,
+          117
+        ],
+        "training_design_support": 0,
+        "bricks": 62,
+        "contacts": 127,
+        "distinct_parts": 23,
+        "type_names": [
+          "2450",
+          "43723"
+        ],
+        "covered": [
+          23,
+          117
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "copy",
+            "rule": 0,
+            "nodes": [
+              33,
+              35
+            ],
+            "reference": [
+              6,
+              7
+            ],
+            "slots": [
+              117,
+              23
+            ]
+          }
+        ],
+        "core_hit": false,
+        "ports": [
+          [
+            13,
+            1
+          ],
+          [
+            12,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 26521,
+        "target": [
+          17,
+          24
+        ],
+        "types": [
+          3762,
+          7528
+        ],
+        "slots": [
+          93,
+          99
+        ],
+        "training_design_support": 0,
+        "bricks": 68,
+        "contacts": 103,
+        "distinct_parts": 23,
+        "type_names": [
+          "3021",
+          "41769"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            8,
+            3
+          ],
+          [
+            9,
+            4
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 63015,
+        "target": [
+          26,
+          27
+        ],
+        "types": [
+          4655,
+          12370
+        ],
+        "slots": [
+          35
+        ],
+        "training_design_support": 0,
+        "bricks": 66,
+        "contacts": 77,
+        "distinct_parts": 17,
+        "type_names": [
+          "3069b",
+          "87087"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 841,
+        "target": [
+          19,
+          21
+        ],
+        "types": [
+          3908,
+          4655
+        ],
+        "slots": [
+          64,
+          120
+        ],
+        "training_design_support": 0,
+        "bricks": 66,
+        "contacts": 194,
+        "distinct_parts": 22,
+        "type_names": [
+          "3034",
+          "3069b"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            35,
+            0
+          ],
+          [
+            33,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 14887,
+        "target": [
+          0,
+          81
+        ],
+        "types": [
+          3898,
+          7293
+        ],
+        "slots": [
+          56
+        ],
+        "training_design_support": 0,
+        "bricks": 96,
+        "contacts": 248,
+        "distinct_parts": 24,
+        "type_names": [
+          "3031",
+          "4070"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            4,
+            13
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 11,
+        "kind": "novel",
+        "row": 31815,
+        "target": [
+          2,
+          58
+        ],
+        "types": [
+          200,
+          4898
+        ],
+        "slots": [
+          72
+        ],
+        "training_design_support": 0,
+        "bricks": 94,
+        "contacts": 118,
+        "distinct_parts": 13,
+        "type_names": [
+          "11211",
+          "3070b"
+        ],
+        "covered": [
+          72
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "copy",
+            "rule": 0,
+            "nodes": [
+              58,
+              2
+            ],
+            "reference": [
+              54,
+              17
+            ],
+            "slots": [
+              72
+            ]
+          }
+        ],
+        "core_hit": false,
+        "ports": [
+          [
+            9,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 40155,
+        "target": [
+          34,
+          85
+        ],
+        "types": [
+          2146,
+          3297
+        ],
+        "slots": [
+          271,
+          302,
+          408,
+          417
+        ],
+        "training_design_support": 0,
+        "bricks": 90,
+        "contacts": 508,
+        "distinct_parts": 13,
+        "type_names": [
+          "2456",
+          "3006"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            46,
+            1
+          ],
+          [
+            45,
+            0
+          ],
+          [
+            47,
+            2
+          ],
+          [
+            48,
+            3
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 66822,
+        "target": [
+          19,
+          45
+        ],
+        "types": [
+          7137,
+          12370
+        ],
+        "slots": [
+          8
+        ],
+        "training_design_support": 0,
+        "bricks": 93,
+        "contacts": 176,
+        "distinct_parts": 18,
+        "type_names": [
+          "3958",
+          "87087"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            3,
+            5
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 16140,
+        "target": [
+          55,
+          62
+        ],
+        "types": [
+          6437,
+          7396
+        ],
+        "slots": [
+          87,
+          194
+        ],
+        "training_design_support": 0,
+        "bricks": 75,
+        "contacts": 200,
+        "distinct_parts": 10,
+        "type_names": [
+          "3700",
+          "41539"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            175,
+            6
+          ],
+          [
+            174,
+            5
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 17556,
+        "target": [
+          17,
+          27
+        ],
+        "types": [
+          2146,
+          7396
+        ],
+        "slots": [
+          3,
+          14,
+          24,
+          26,
+          47,
+          59,
+          68,
+          69,
+          84,
+          115,
+          207,
+          229
+        ],
+        "training_design_support": 0,
+        "bricks": 65,
+        "contacts": 249,
+        "distinct_parts": 9,
+        "type_names": [
+          "2456",
+          "41539"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            156,
+            5
+          ],
+          [
+            166,
+            8
+          ],
+          [
+            158,
+            9
+          ],
+          [
+            154,
+            1
+          ],
+          [
+            157,
+            7
+          ],
+          [
+            167,
+            10
+          ],
+          [
+            159,
+            11
+          ],
+          [
+            155,
+            3
+          ],
+          [
+            165,
+            6
+          ],
+          [
+            163,
+            2
+          ],
+          [
+            162,
+            0
+          ],
+          [
+            164,
+            4
+          ]
+        ]
+      }
+    ]
+  },
+  "familiar": {
+    "verified": 14,
+    "ordinary": 153930,
+    "core": 148102,
+    "complete": 154129,
+    "sha256": "23f3f0edaab45df19d46de6d4655a1d63dfeaa4530ad7de3aef10e3d36f6e938",
+    "rows": [
+      {
+        "row": 4442,
+        "ordinary": 15942,
+        "core": 12336,
+        "complete": 12337
+      },
+      {
+        "row": 64980,
+        "ordinary": 11433,
+        "core": 10106,
+        "complete": 10107
+      },
+      {
+        "row": 39103,
+        "ordinary": 4828,
+        "core": 4777,
+        "complete": 4673
+      },
+      {
+        "row": 31432,
+        "ordinary": 4505,
+        "core": 3596,
+        "complete": 3534
+      },
+      {
+        "row": 32280,
+        "ordinary": 11120,
+        "core": 9759,
+        "complete": 8779
+      },
+      {
+        "row": 7642,
+        "ordinary": 13119,
+        "core": 11600,
+        "complete": 10294
+      },
+      {
+        "row": 8879,
+        "ordinary": 4078,
+        "core": 3520,
+        "complete": 2893
+      },
+      {
+        "row": 2095,
+        "ordinary": 5291,
+        "core": 4750,
+        "complete": 4690
+      },
+      {
+        "row": 3000,
+        "ordinary": 5413,
+        "core": 4444,
+        "complete": 4354
+      },
+      {
+        "row": 18279,
+        "ordinary": 11248,
+        "core": 9811,
+        "complete": 9812
+      },
+      {
+        "row": 44085,
+        "ordinary": 9296,
+        "core": 8790,
+        "complete": 8539
+      },
+      {
+        "row": 65941,
+        "ordinary": 3113,
+        "core": 2825,
+        "complete": 2824
+      },
+      {
+        "row": 37964,
+        "ordinary": 8911,
+        "core": 8420,
+        "complete": 8418
+      },
+      {
+        "row": 18230,
+        "ordinary": 12439,
+        "core": 10814,
+        "complete": 9796
+      }
+    ],
+    "targets": [
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 4442,
+        "target": [
+          48,
+          49
+        ],
+        "types": [
+          3757,
+          12938
+        ],
+        "slots": [
+          37,
+          156
+        ],
+        "training_design_support": 1,
+        "bricks": 72,
+        "contacts": 210,
+        "distinct_parts": 23,
+        "type_names": [
+          "3020",
+          "93273"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            12,
+            1
+          ],
+          [
+            11,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 64980,
+        "target": [
+          9,
+          39
+        ],
+        "types": [
+          1613,
+          3794
+        ],
+        "slots": [
+          20,
+          90
+        ],
+        "training_design_support": 2,
+        "bricks": 79,
+        "contacts": 231,
+        "distinct_parts": 25,
+        "type_names": [
+          "22885",
+          "3023b"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            10,
+            1
+          ],
+          [
+            8,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 39103,
+        "target": [
+          73,
+          75
+        ],
+        "types": [
+          3798,
+          9696
+        ],
+        "slots": [
+          82
+        ],
+        "training_design_support": 6,
+        "bricks": 97,
+        "contacts": 96,
+        "distinct_parts": 5,
+        "type_names": [
+          "3024",
+          "6141"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 31432,
+        "target": [
+          34,
+          46
+        ],
+        "types": [
+          3798,
+          6374
+        ],
+        "slots": [
+          26
+        ],
+        "training_design_support": 8,
+        "bricks": 66,
+        "contacts": 109,
+        "distinct_parts": 15,
+        "type_names": [
+          "3024",
+          "3666"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            1,
+            7
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 32280,
+        "target": [
+          41,
+          45
+        ],
+        "types": [
+          3757,
+          8102
+        ],
+        "slots": [
+          6,
+          83
+        ],
+        "training_design_support": 2,
+        "bricks": 83,
+        "contacts": 244,
+        "distinct_parts": 17,
+        "type_names": [
+          "3020",
+          "44728"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            12,
+            7
+          ],
+          [
+            13,
+            5
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 7642,
+        "target": [
+          23,
+          26
+        ],
+        "types": [
+          3757,
+          14300
+        ],
+        "slots": [
+          60,
+          136
+        ],
+        "training_design_support": 3,
+        "bricks": 96,
+        "contacts": 288,
+        "distinct_parts": 17,
+        "type_names": [
+          "3020",
+          "99207"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            14,
+            5
+          ],
+          [
+            12,
+            6
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 15,
+        "kind": "familiar",
+        "row": 8879,
+        "target": [
+          21,
+          23
+        ],
+        "types": [
+          3757,
+          9020
+        ],
+        "slots": [
+          20
+        ],
+        "training_design_support": 2,
+        "bricks": 64,
+        "contacts": 96,
+        "distinct_parts": 5,
+        "type_names": [
+          "3020",
+          "54200"
+        ],
+        "covered": [
+          20
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "copy",
+            "rule": 0,
+            "nodes": [
+              21,
+              23
+            ],
+            "reference": [
+              1,
+              4
+            ],
+            "slots": [
+              20
+            ]
+          }
+        ],
+        "core_hit": false,
+        "ports": [
+          [
+            16,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 2095,
+        "target": [
+          7,
+          8
+        ],
+        "types": [
+          6450,
+          7309
+        ],
+        "slots": [
+          99
+        ],
+        "training_design_support": 1,
+        "bricks": 69,
+        "contacts": 123,
+        "distinct_parts": 21,
+        "type_names": [
+          "3710",
+          "4085c"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            13,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 3000,
+        "target": [
+          15,
+          26
+        ],
+        "types": [
+          3798,
+          5676
+        ],
+        "slots": [
+          74
+        ],
+        "training_design_support": 7,
+        "bricks": 79,
+        "contacts": 126,
+        "distinct_parts": 15,
+        "type_names": [
+          "3024",
+          "3460"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            28,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 18279,
+        "target": [
+          55,
+          58
+        ],
+        "types": [
+          5760,
+          6580
+        ],
+        "slots": [
+          191
+        ],
+        "training_design_support": 1,
+        "bricks": 75,
+        "contacts": 211,
+        "distinct_parts": 24,
+        "type_names": [
+          "35366",
+          "3794a"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            5,
+            8
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 138,
+        "kind": "familiar",
+        "row": 44085,
+        "target": [
+          14,
+          62
+        ],
+        "types": [
+          5676,
+          6450
+        ],
+        "slots": [
+          7,
+          33,
+          121,
+          143
+        ],
+        "training_design_support": 4,
+        "bricks": 95,
+        "contacts": 192,
+        "distinct_parts": 16,
+        "type_names": [
+          "3460",
+          "3710"
+        ],
+        "covered": [
+          7,
+          33,
+          121,
+          143
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 18,
+            "nodes": [
+              93,
+              62,
+              14
+            ],
+            "slots": [
+              166,
+              74,
+              68,
+              96,
+              7,
+              121,
+              33,
+              143
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            23,
+            6
+          ],
+          [
+            25,
+            4
+          ],
+          [
+            24,
+            5
+          ],
+          [
+            26,
+            3
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 65941,
+        "target": [
+          5,
+          17
+        ],
+        "types": [
+          3794,
+          3798
+        ],
+        "slots": [
+          34
+        ],
+        "training_design_support": 15,
+        "bricks": 69,
+        "contacts": 75,
+        "distinct_parts": 4,
+        "type_names": [
+          "3023b",
+          "3024"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 37964,
+        "target": [
+          38,
+          48
+        ],
+        "types": [
+          3774,
+          7396
+        ],
+        "slots": [
+          45,
+          69,
+          131,
+          158
+        ],
+        "training_design_support": 1,
+        "bricks": 80,
+        "contacts": 175,
+        "distinct_parts": 17,
+        "type_names": [
+          "3022",
+          "41539"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            150,
+            0
+          ],
+          [
+            159,
+            3
+          ],
+          [
+            151,
+            1
+          ],
+          [
+            158,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 62,
+        "kind": "familiar",
+        "row": 18230,
+        "target": [
+          11,
+          27
+        ],
+        "types": [
+          1613,
+          3898
+        ],
+        "slots": [
+          79,
+          299,
+          300,
+          308
+        ],
+        "training_design_support": 1,
+        "bricks": 69,
+        "contacts": 312,
+        "distinct_parts": 7,
+        "type_names": [
+          "22885",
+          "3031"
+        ],
+        "covered": [
+          79,
+          299,
+          300,
+          308
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 16,
+            "nodes": [
+              11,
+              27,
+              33
+            ],
+            "slots": [
+              299,
+              79,
+              308,
+              300,
+              298,
+              269
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            8,
+            10
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            9,
+            13
+          ]
+        ]
+      }
+    ]
+  },
+  "within": {
+    "verified": 80,
+    "ordinary": 781122,
+    "core": 712764,
+    "complete": 692656,
+    "sha256": "8d59078daa64eeb265e0d585c338ffbc5baee8bf1a0a3770cebf0ec81d792cda",
+    "rows": [
+      {
+        "row": 47364,
+        "ordinary": 9706,
+        "core": 9297,
+        "complete": 8681
+      },
+      {
+        "row": 53765,
+        "ordinary": 12921,
+        "core": 12033,
+        "complete": 11827
+      },
+      {
+        "row": 36578,
+        "ordinary": 6963,
+        "core": 6413,
+        "complete": 6152
+      },
+      {
+        "row": 56220,
+        "ordinary": 12634,
+        "core": 10981,
+        "complete": 10844
+      },
+      {
+        "row": 15850,
+        "ordinary": 12361,
+        "core": 10290,
+        "complete": 10291
+      },
+      {
+        "row": 43810,
+        "ordinary": 19142,
+        "core": 16822,
+        "complete": 16292
+      },
+      {
+        "row": 43543,
+        "ordinary": 6133,
+        "core": 5319,
+        "complete": 5273
+      },
+      {
+        "row": 44121,
+        "ordinary": 13675,
+        "core": 11490,
+        "complete": 10977
+      },
+      {
+        "row": 19025,
+        "ordinary": 7231,
+        "core": 6470,
+        "complete": 6409
+      },
+      {
+        "row": 27090,
+        "ordinary": 9924,
+        "core": 9176,
+        "complete": 8939
+      },
+      {
+        "row": 45639,
+        "ordinary": 6505,
+        "core": 6243,
+        "complete": 5994
+      },
+      {
+        "row": 1812,
+        "ordinary": 10679,
+        "core": 9439,
+        "complete": 9224
+      },
+      {
+        "row": 12372,
+        "ordinary": 12615,
+        "core": 10708,
+        "complete": 10709
+      },
+      {
+        "row": 21241,
+        "ordinary": 6231,
+        "core": 5663,
+        "complete": 5498
+      },
+      {
+        "row": 27108,
+        "ordinary": 12279,
+        "core": 10981,
+        "complete": 10571
+      },
+      {
+        "row": 9645,
+        "ordinary": 14688,
+        "core": 12602,
+        "complete": 12603
+      },
+      {
+        "row": 10063,
+        "ordinary": 5296,
+        "core": 4989,
+        "complete": 4509
+      },
+      {
+        "row": 23042,
+        "ordinary": 6342,
+        "core": 5878,
+        "complete": 5769
+      },
+      {
+        "row": 21016,
+        "ordinary": 9513,
+        "core": 8520,
+        "complete": 8257
+      },
+      {
+        "row": 35752,
+        "ordinary": 12134,
+        "core": 11274,
+        "complete": 10124
+      },
+      {
+        "row": 30132,
+        "ordinary": 4600,
+        "core": 4334,
+        "complete": 4335
+      },
+      {
+        "row": 10689,
+        "ordinary": 10828,
+        "core": 10048,
+        "complete": 9674
+      },
+      {
+        "row": 9565,
+        "ordinary": 9387,
+        "core": 8370,
+        "complete": 7550
+      },
+      {
+        "row": 31005,
+        "ordinary": 4813,
+        "core": 4617,
+        "complete": 4480
+      },
+      {
+        "row": 35870,
+        "ordinary": 6908,
+        "core": 6413,
+        "complete": 5149
+      },
+      {
+        "row": 28074,
+        "ordinary": 4434,
+        "core": 3819,
+        "complete": 3697
+      },
+      {
+        "row": 44665,
+        "ordinary": 6605,
+        "core": 6177,
+        "complete": 5969
+      },
+      {
+        "row": 7277,
+        "ordinary": 8973,
+        "core": 8364,
+        "complete": 8365
+      },
+      {
+        "row": 51489,
+        "ordinary": 9297,
+        "core": 8271,
+        "complete": 8196
+      },
+      {
+        "row": 36610,
+        "ordinary": 5020,
+        "core": 4673,
+        "complete": 4465
+      },
+      {
+        "row": 19242,
+        "ordinary": 7164,
+        "core": 6106,
+        "complete": 5854
+      },
+      {
+        "row": 26967,
+        "ordinary": 7990,
+        "core": 7495,
+        "complete": 7436
+      },
+      {
+        "row": 42311,
+        "ordinary": 8634,
+        "core": 7514,
+        "complete": 7498
+      },
+      {
+        "row": 48574,
+        "ordinary": 6300,
+        "core": 5956,
+        "complete": 5946
+      },
+      {
+        "row": 63613,
+        "ordinary": 8148,
+        "core": 7423,
+        "complete": 7060
+      },
+      {
+        "row": 25957,
+        "ordinary": 9143,
+        "core": 7964,
+        "complete": 7729
+      },
+      {
+        "row": 58909,
+        "ordinary": 11734,
+        "core": 10560,
+        "complete": 9064
+      },
+      {
+        "row": 11552,
+        "ordinary": 22968,
+        "core": 18821,
+        "complete": 18569
+      },
+      {
+        "row": 22297,
+        "ordinary": 19164,
+        "core": 16565,
+        "complete": 15262
+      },
+      {
+        "row": 40308,
+        "ordinary": 6597,
+        "core": 6001,
+        "complete": 5882
+      },
+      {
+        "row": 25613,
+        "ordinary": 8384,
+        "core": 7183,
+        "complete": 6121
+      },
+      {
+        "row": 36226,
+        "ordinary": 10731,
+        "core": 9559,
+        "complete": 9345
+      },
+      {
+        "row": 17194,
+        "ordinary": 12106,
+        "core": 10450,
+        "complete": 9538
+      },
+      {
+        "row": 413,
+        "ordinary": 7743,
+        "core": 6636,
+        "complete": 6510
+      },
+      {
+        "row": 52711,
+        "ordinary": 9998,
+        "core": 9095,
+        "complete": 8826
+      },
+      {
+        "row": 42132,
+        "ordinary": 5404,
+        "core": 4920,
+        "complete": 4698
+      },
+      {
+        "row": 57794,
+        "ordinary": 6585,
+        "core": 6012,
+        "complete": 6010
+      },
+      {
+        "row": 62777,
+        "ordinary": 5903,
+        "core": 5233,
+        "complete": 5107
+      },
+      {
+        "row": 51078,
+        "ordinary": 10048,
+        "core": 9216,
+        "complete": 9217
+      },
+      {
+        "row": 40386,
+        "ordinary": 4035,
+        "core": 3763,
+        "complete": 3475
+      },
+      {
+        "row": 13338,
+        "ordinary": 4729,
+        "core": 4367,
+        "complete": 4330
+      },
+      {
+        "row": 26092,
+        "ordinary": 17012,
+        "core": 13975,
+        "complete": 13976
+      },
+      {
+        "row": 31516,
+        "ordinary": 4258,
+        "core": 4014,
+        "complete": 3943
+      },
+      {
+        "row": 52744,
+        "ordinary": 9409,
+        "core": 8067,
+        "complete": 7791
+      },
+      {
+        "row": 29275,
+        "ordinary": 13200,
+        "core": 12385,
+        "complete": 12375
+      },
+      {
+        "row": 29210,
+        "ordinary": 6211,
+        "core": 5754,
+        "complete": 5660
+      },
+      {
+        "row": 43618,
+        "ordinary": 9712,
+        "core": 9061,
+        "complete": 9034
+      },
+      {
+        "row": 51902,
+        "ordinary": 6426,
+        "core": 6069,
+        "complete": 5713
+      },
+      {
+        "row": 62923,
+        "ordinary": 9472,
+        "core": 8997,
+        "complete": 8867
+      },
+      {
+        "row": 55232,
+        "ordinary": 8436,
+        "core": 7525,
+        "complete": 7526
+      },
+      {
+        "row": 48834,
+        "ordinary": 5973,
+        "core": 5623,
+        "complete": 5277
+      },
+      {
+        "row": 47685,
+        "ordinary": 7965,
+        "core": 7355,
+        "complete": 6373
+      },
+      {
+        "row": 45633,
+        "ordinary": 7803,
+        "core": 7207,
+        "complete": 6883
+      },
+      {
+        "row": 16962,
+        "ordinary": 19011,
+        "core": 17106,
+        "complete": 10637
+      },
+      {
+        "row": 48853,
+        "ordinary": 7881,
+        "core": 6697,
+        "complete": 6444
+      },
+      {
+        "row": 43033,
+        "ordinary": 3440,
+        "core": 3158,
+        "complete": 3072
+      },
+      {
+        "row": 30991,
+        "ordinary": 7972,
+        "core": 7504,
+        "complete": 7483
+      },
+      {
+        "row": 64601,
+        "ordinary": 8765,
+        "core": 8110,
+        "complete": 8000
+      },
+      {
+        "row": 28991,
+        "ordinary": 23452,
+        "core": 20014,
+        "complete": 17323
+      },
+      {
+        "row": 18761,
+        "ordinary": 9865,
+        "core": 9018,
+        "complete": 9019
+      },
+      {
+        "row": 37660,
+        "ordinary": 7419,
+        "core": 6851,
+        "complete": 6852
+      },
+      {
+        "row": 6637,
+        "ordinary": 7377,
+        "core": 6682,
+        "complete": 6662
+      },
+      {
+        "row": 29398,
+        "ordinary": 8697,
+        "core": 7982,
+        "complete": 7774
+      },
+      {
+        "row": 63099,
+        "ordinary": 9279,
+        "core": 8191,
+        "complete": 7614
+      },
+      {
+        "row": 34966,
+        "ordinary": 12814,
+        "core": 11439,
+        "complete": 10307
+      },
+      {
+        "row": 15344,
+        "ordinary": 9430,
+        "core": 8805,
+        "complete": 8806
+      },
+      {
+        "row": 925,
+        "ordinary": 8333,
+        "core": 7465,
+        "complete": 7461
+      },
+      {
+        "row": 2147,
+        "ordinary": 5479,
+        "core": 4793,
+        "complete": 4702
+      },
+      {
+        "row": 57914,
+        "ordinary": 15342,
+        "core": 14151,
+        "complete": 14029
+      },
+      {
+        "row": 56039,
+        "ordinary": 6144,
+        "core": 5693,
+        "complete": 5668
+      }
+    ],
+    "targets": [
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 47364,
+        "target": [
+          14,
+          19
+        ],
+        "types": [
+          2878,
+          3794
+        ],
+        "slots": [
+          36
+        ],
+        "training_design_support": 0,
+        "bricks": 70,
+        "contacts": 94,
+        "distinct_parts": 10,
+        "type_names": [
+          "29120",
+          "3023b"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 47364,
+        "target": [
+          42,
+          46
+        ],
+        "types": [
+          5933,
+          6450
+        ],
+        "slots": [
+          2
+        ],
+        "training_design_support": 5,
+        "bricks": 70,
+        "contacts": 94,
+        "distinct_parts": 10,
+        "type_names": [
+          "3623",
+          "3710"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            13,
+            3
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 53765,
+        "target": [
+          7,
+          36
+        ],
+        "types": [
+          6379,
+          6942
+        ],
+        "slots": [
+          15,
+          61,
+          70,
+          133
+        ],
+        "training_design_support": 0,
+        "bricks": 73,
+        "contacts": 302,
+        "distinct_parts": 15,
+        "type_names": [
+          "3675",
+          "3832"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            29,
+            4
+          ],
+          [
+            31,
+            5
+          ],
+          [
+            32,
+            2
+          ],
+          [
+            30,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 53765,
+        "target": [
+          6,
+          41
+        ],
+        "types": [
+          6374,
+          7824
+        ],
+        "slots": [
+          34,
+          167,
+          210
+        ],
+        "training_design_support": 1,
+        "bricks": 73,
+        "contacts": 302,
+        "distinct_parts": 15,
+        "type_names": [
+          "3666",
+          "4286"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            20,
+            2
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 36578,
+        "target": [
+          5,
+          12
+        ],
+        "types": [
+          3774,
+          8107
+        ],
+        "slots": [
+          88,
+          102
+        ],
+        "training_design_support": 0,
+        "bricks": 63,
+        "contacts": 162,
+        "distinct_parts": 25,
+        "type_names": [
+          "3022",
+          "4477"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            7,
+            10
+          ],
+          [
+            5,
+            9
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 74,
+        "kind": "familiar",
+        "row": 36578,
+        "target": [
+          41,
+          42
+        ],
+        "types": [
+          200,
+          3762
+        ],
+        "slots": [
+          56,
+          97
+        ],
+        "training_design_support": 2,
+        "bricks": 63,
+        "contacts": 162,
+        "distinct_parts": 25,
+        "type_names": [
+          "11211",
+          "3021"
+        ],
+        "covered": [
+          56,
+          97
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 109,
+            "nodes": [
+              41,
+              42,
+              43,
+              47
+            ],
+            "slots": [
+              56,
+              97,
+              139,
+              5,
+              160,
+              62
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 56220,
+        "target": [
+          10,
+          19
+        ],
+        "types": [
+          5676,
+          14330
+        ],
+        "slots": [
+          157,
+          199
+        ],
+        "training_design_support": 0,
+        "bricks": 96,
+        "contacts": 229,
+        "distinct_parts": 23,
+        "type_names": [
+          "3460",
+          "99781"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            9,
+            13
+          ],
+          [
+            8,
+            14
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 98,
+        "kind": "familiar",
+        "row": 56220,
+        "target": [
+          0,
+          2
+        ],
+        "types": [
+          1852,
+          5676
+        ],
+        "slots": [
+          122,
+          195
+        ],
+        "training_design_support": 1,
+        "bricks": 96,
+        "contacts": 229,
+        "distinct_parts": 23,
+        "type_names": [
+          "2412b",
+          "3460"
+        ],
+        "covered": [
+          122,
+          195
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 100,
+            "nodes": [
+              0,
+              3,
+              2,
+              7
+            ],
+            "slots": [
+              155,
+              147,
+              122,
+              195,
+              108,
+              10
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            26,
+            0
+          ],
+          [
+            27,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 15850,
+        "target": [
+          72,
+          80
+        ],
+        "types": [
+          4197,
+          9960
+        ],
+        "slots": [
+          119
+        ],
+        "training_design_support": 0,
+        "bricks": 85,
+        "contacts": 161,
+        "distinct_parts": 26,
+        "type_names": [
+          "30414",
+          "63864"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            15,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 15850,
+        "target": [
+          4,
+          46
+        ],
+        "types": [
+          3757,
+          7293
+        ],
+        "slots": [
+          142
+        ],
+        "training_design_support": 6,
+        "bricks": 85,
+        "contacts": 161,
+        "distinct_parts": 26,
+        "type_names": [
+          "3020",
+          "4070"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 43810,
+        "target": [
+          71,
+          73
+        ],
+        "types": [
+          8107,
+          9696
+        ],
+        "slots": [
+          6
+        ],
+        "training_design_support": 0,
+        "bricks": 86,
+        "contacts": 182,
+        "distinct_parts": 20,
+        "type_names": [
+          "4477",
+          "6141"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            30,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 43810,
+        "target": [
+          6,
+          19
+        ],
+        "types": [
+          3794,
+          6581
+        ],
+        "slots": [
+          38
+        ],
+        "training_design_support": 2,
+        "bricks": 86,
+        "contacts": 182,
+        "distinct_parts": 20,
+        "type_names": [
+          "3023b",
+          "3794b"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            5,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 43543,
+        "target": [
+          7,
+          13
+        ],
+        "types": [
+          6359,
+          6531
+        ],
+        "slots": [
+          43,
+          125
+        ],
+        "training_design_support": 0,
+        "bricks": 70,
+        "contacts": 155,
+        "distinct_parts": 23,
+        "type_names": [
+          "3660b",
+          "3747b"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            3
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 39,
+        "kind": "familiar",
+        "row": 43543,
+        "target": [
+          18,
+          19
+        ],
+        "types": [
+          3794,
+          6450
+        ],
+        "slots": [
+          123,
+          128
+        ],
+        "training_design_support": 16,
+        "bricks": 70,
+        "contacts": 155,
+        "distinct_parts": 23,
+        "type_names": [
+          "3023b",
+          "3710"
+        ],
+        "covered": [
+          123,
+          128
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 32,
+            "nodes": [
+              19,
+              18,
+              17
+            ],
+            "slots": [
+              123,
+              128,
+              84,
+              88
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            11,
+            1
+          ],
+          [
+            12,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 44121,
+        "target": [
+          6,
+          51
+        ],
+        "types": [
+          7137,
+          8528
+        ],
+        "slots": [
+          140
+        ],
+        "training_design_support": 0,
+        "bricks": 96,
+        "contacts": 336,
+        "distinct_parts": 21,
+        "type_names": [
+          "3958",
+          "47905"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            5,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 44121,
+        "target": [
+          12,
+          79
+        ],
+        "types": [
+          2146,
+          6450
+        ],
+        "slots": [
+          21
+        ],
+        "training_design_support": 2,
+        "bricks": 96,
+        "contacts": 336,
+        "distinct_parts": 21,
+        "type_names": [
+          "2456",
+          "3710"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            19,
+            6
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 19025,
+        "target": [
+          17,
+          29
+        ],
+        "types": [
+          6582,
+          7303
+        ],
+        "slots": [
+          155
+        ],
+        "training_design_support": 0,
+        "bricks": 77,
+        "contacts": 166,
+        "distinct_parts": 28,
+        "type_names": [
+          "3795",
+          "4081b"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            3,
+            7
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 19025,
+        "target": [
+          59,
+          60
+        ],
+        "types": [
+          6374,
+          9020
+        ],
+        "slots": [
+          119
+        ],
+        "training_design_support": 2,
+        "bricks": 77,
+        "contacts": 166,
+        "distinct_parts": 28,
+        "type_names": [
+          "3666",
+          "54200"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            17,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 27090,
+        "target": [
+          0,
+          61
+        ],
+        "types": [
+          2098,
+          3798
+        ],
+        "slots": [
+          197
+        ],
+        "training_design_support": 0,
+        "bricks": 85,
+        "contacts": 232,
+        "distinct_parts": 16,
+        "type_names": [
+          "2445",
+          "3024"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            1,
+            25
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 12,
+        "kind": "familiar",
+        "row": 27090,
+        "target": [
+          76,
+          80
+        ],
+        "types": [
+          3798,
+          9696
+        ],
+        "slots": [
+          60
+        ],
+        "training_design_support": 6,
+        "bricks": 85,
+        "contacts": 232,
+        "distinct_parts": 16,
+        "type_names": [
+          "3024",
+          "6141"
+        ],
+        "covered": [
+          60
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "copy",
+            "rule": 1,
+            "nodes": [
+              79,
+              80,
+              76
+            ],
+            "reference": [
+              73,
+              74,
+              75
+            ],
+            "slots": [
+              152,
+              60
+            ]
+          }
+        ],
+        "core_hit": false,
+        "ports": [
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 15,
+        "kind": "novel",
+        "row": 45639,
+        "target": [
+          68,
+          69
+        ],
+        "types": [
+          1852,
+          10132
+        ],
+        "slots": [
+          30
+        ],
+        "training_design_support": 0,
+        "bricks": 74,
+        "contacts": 148,
+        "distinct_parts": 16,
+        "type_names": [
+          "2412b",
+          "6541"
+        ],
+        "covered": [
+          30
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "copy",
+            "rule": 0,
+            "nodes": [
+              69,
+              68
+            ],
+            "reference": [
+              67,
+              66
+            ],
+            "slots": [
+              30
+            ]
+          }
+        ],
+        "core_hit": false,
+        "ports": [
+          [
+            5,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 13,
+        "kind": "familiar",
+        "row": 45639,
+        "target": [
+          33,
+          45
+        ],
+        "types": [
+          4363,
+          6359
+        ],
+        "slots": [
+          22
+        ],
+        "training_design_support": 1,
+        "bricks": 74,
+        "contacts": 148,
+        "distinct_parts": 16,
+        "type_names": [
+          "3068b",
+          "3660b"
+        ],
+        "covered": [
+          22
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 142,
+            "nodes": [
+              30,
+              33,
+              34,
+              45
+            ],
+            "slots": [
+              121,
+              1,
+              22
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            6,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 74,
+        "kind": "novel",
+        "row": 1812,
+        "target": [
+          45,
+          46
+        ],
+        "types": [
+          3297,
+          14200
+        ],
+        "slots": [
+          63,
+          113
+        ],
+        "training_design_support": 0,
+        "bricks": 66,
+        "contacts": 241,
+        "distinct_parts": 11,
+        "type_names": [
+          "3006",
+          "98283"
+        ],
+        "covered": [
+          63,
+          113
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 109,
+            "nodes": [
+              46,
+              45,
+              52,
+              58
+            ],
+            "slots": [
+              113,
+              63,
+              146,
+              68,
+              143,
+              91
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            5,
+            17
+          ],
+          [
+            4,
+            16
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 44,
+        "kind": "familiar",
+        "row": 1812,
+        "target": [
+          49,
+          61
+        ],
+        "types": [
+          2946,
+          14200
+        ],
+        "slots": [
+          104,
+          232
+        ],
+        "training_design_support": 1,
+        "bricks": 66,
+        "contacts": 241,
+        "distinct_parts": 11,
+        "type_names": [
+          "3001",
+          "98283"
+        ],
+        "covered": [
+          104,
+          232
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 25,
+            "nodes": [
+              49,
+              57,
+              61
+            ],
+            "slots": [
+              47,
+              32,
+              232,
+              104
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            15,
+            1
+          ],
+          [
+            13,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 11,
+        "kind": "novel",
+        "row": 12372,
+        "target": [
+          54,
+          55
+        ],
+        "types": [
+          9695,
+          12370
+        ],
+        "slots": [
+          59
+        ],
+        "training_design_support": 0,
+        "bricks": 63,
+        "contacts": 130,
+        "distinct_parts": 23,
+        "type_names": [
+          "61409b",
+          "87087"
+        ],
+        "covered": [
+          59
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 142,
+            "nodes": [
+              53,
+              54,
+              52,
+              55
+            ],
+            "slots": [
+              108,
+              105,
+              59
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 12372,
+        "target": [
+          22,
+          48
+        ],
+        "types": [
+          1852,
+          6450
+        ],
+        "slots": [
+          12
+        ],
+        "training_design_support": 3,
+        "bricks": 63,
+        "contacts": 130,
+        "distinct_parts": 23,
+        "type_names": [
+          "2412b",
+          "3710"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            10,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 21241,
+        "target": [
+          8,
+          9
+        ],
+        "types": [
+          3190,
+          3774
+        ],
+        "slots": [
+          67
+        ],
+        "training_design_support": 0,
+        "bricks": 82,
+        "contacts": 130,
+        "distinct_parts": 11,
+        "type_names": [
+          "3005",
+          "3022"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 54,
+        "kind": "familiar",
+        "row": 21241,
+        "target": [
+          23,
+          24
+        ],
+        "types": [
+          3762,
+          7293
+        ],
+        "slots": [
+          28
+        ],
+        "training_design_support": 1,
+        "bricks": 82,
+        "contacts": 130,
+        "distinct_parts": 11,
+        "type_names": [
+          "3021",
+          "4070"
+        ],
+        "covered": [
+          28
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 103,
+            "nodes": [
+              24,
+              25,
+              23,
+              35
+            ],
+            "slots": [
+              63,
+              100,
+              28,
+              90
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            12,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 27108,
+        "target": [
+          6,
+          11
+        ],
+        "types": [
+          3899,
+          10257
+        ],
+        "slots": [
+          33,
+          80,
+          107,
+          212,
+          243,
+          254
+        ],
+        "training_design_support": 0,
+        "bricks": 77,
+        "contacts": 289,
+        "distinct_parts": 16,
+        "type_names": [
+          "3032",
+          "6636"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            62,
+            10
+          ],
+          [
+            50,
+            7
+          ],
+          [
+            54,
+            8
+          ],
+          [
+            58,
+            9
+          ],
+          [
+            42,
+            5
+          ],
+          [
+            46,
+            6
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 57,
+        "kind": "familiar",
+        "row": 27108,
+        "target": [
+          67,
+          68
+        ],
+        "types": [
+          3794,
+          4655
+        ],
+        "slots": [
+          137,
+          172
+        ],
+        "training_design_support": 18,
+        "bricks": 77,
+        "contacts": 289,
+        "distinct_parts": 16,
+        "type_names": [
+          "3023b",
+          "3069b"
+        ],
+        "covered": [
+          137,
+          172
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 31,
+            "nodes": [
+              66,
+              67,
+              68
+            ],
+            "slots": [
+              115,
+              119,
+              172,
+              137
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            5,
+            2
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 9645,
+        "target": [
+          33,
+          35
+        ],
+        "types": [
+          3317,
+          7812
+        ],
+        "slots": [
+          106
+        ],
+        "training_design_support": 0,
+        "bricks": 70,
+        "contacts": 143,
+        "distinct_parts": 17,
+        "type_names": [
+          "3008",
+          "4274"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            2,
+            9
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 177,
+        "kind": "familiar",
+        "row": 9645,
+        "target": [
+          62,
+          66
+        ],
+        "types": [
+          1923,
+          8102
+        ],
+        "slots": [
+          1,
+          35
+        ],
+        "training_design_support": 1,
+        "bricks": 70,
+        "contacts": 143,
+        "distinct_parts": 17,
+        "type_names": [
+          "2431",
+          "44728"
+        ],
+        "covered": [
+          1,
+          35
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 26,
+            "nodes": [
+              66,
+              62,
+              65
+            ],
+            "slots": [
+              35,
+              1,
+              32,
+              81
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            10,
+            4
+          ],
+          [
+            8,
+            3
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 13,
+        "kind": "novel",
+        "row": 10063,
+        "target": [
+          3,
+          15
+        ],
+        "types": [
+          4178,
+          10376
+        ],
+        "slots": [
+          76
+        ],
+        "training_design_support": 0,
+        "bricks": 65,
+        "contacts": 116,
+        "distinct_parts": 9,
+        "type_names": [
+          "3040b",
+          "67329"
+        ],
+        "covered": [
+          76
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "copy",
+            "rule": 0,
+            "nodes": [
+              3,
+              15
+            ],
+            "reference": [
+              0,
+              16
+            ],
+            "slots": [
+              76
+            ]
+          }
+        ],
+        "core_hit": false,
+        "ports": [
+          [
+            12,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 10063,
+        "target": [
+          0,
+          4
+        ],
+        "types": [
+          3010,
+          10376
+        ],
+        "slots": [
+          1
+        ],
+        "training_design_support": 1,
+        "bricks": 65,
+        "contacts": 116,
+        "distinct_parts": 9,
+        "type_names": [
+          "3003",
+          "67329"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            17,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 7,
+        "kind": "novel",
+        "row": 23042,
+        "target": [
+          43,
+          53
+        ],
+        "types": [
+          3190,
+          9020
+        ],
+        "slots": [
+          94
+        ],
+        "training_design_support": 0,
+        "bricks": 62,
+        "contacts": 164,
+        "distinct_parts": 24,
+        "type_names": [
+          "3005",
+          "54200"
+        ],
+        "covered": [
+          94
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "copy",
+            "rule": 0,
+            "nodes": [
+              43,
+              53
+            ],
+            "reference": [
+              42,
+              52
+            ],
+            "slots": [
+              94
+            ]
+          }
+        ],
+        "core_hit": false,
+        "ports": [
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 23042,
+        "target": [
+          0,
+          12
+        ],
+        "types": [
+          3757,
+          10132
+        ],
+        "slots": [
+          68
+        ],
+        "training_design_support": 1,
+        "bricks": 62,
+        "contacts": 164,
+        "distinct_parts": 24,
+        "type_names": [
+          "3020",
+          "6541"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            18,
+            4
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 306,
+        "kind": "novel",
+        "row": 21016,
+        "target": [
+          4,
+          10
+        ],
+        "types": [
+          3774,
+          13131
+        ],
+        "slots": [
+          79,
+          87
+        ],
+        "training_design_support": 0,
+        "bricks": 88,
+        "contacts": 134,
+        "distinct_parts": 17,
+        "type_names": [
+          "3022",
+          "96910"
+        ],
+        "covered": [
+          79,
+          87
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 100,
+            "nodes": [
+              10,
+              6,
+              4,
+              11
+            ],
+            "slots": [
+              21,
+              37,
+              79,
+              87,
+              55,
+              57
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 71,
+        "kind": "familiar",
+        "row": 21016,
+        "target": [
+          12,
+          13
+        ],
+        "types": [
+          3794,
+          14330
+        ],
+        "slots": [
+          27,
+          82
+        ],
+        "training_design_support": 1,
+        "bricks": 88,
+        "contacts": 134,
+        "distinct_parts": 17,
+        "type_names": [
+          "3023b",
+          "99781"
+        ],
+        "covered": [
+          27,
+          82
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 2,
+            "nodes": [
+              12,
+              13
+            ],
+            "slots": [
+              27,
+              82
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            3
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 12,
+        "kind": "novel",
+        "row": 35752,
+        "target": [
+          72,
+          73
+        ],
+        "types": [
+          4249,
+          7943
+        ],
+        "slots": [
+          36,
+          76
+        ],
+        "training_design_support": 0,
+        "bricks": 96,
+        "contacts": 305,
+        "distinct_parts": 18,
+        "type_names": [
+          "30503",
+          "43722"
+        ],
+        "covered": [
+          36,
+          76
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 2,
+            "nodes": [
+              72,
+              73
+            ],
+            "slots": [
+              36,
+              76
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            19,
+            2
+          ],
+          [
+            22,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 72,
+        "kind": "familiar",
+        "row": 35752,
+        "target": [
+          48,
+          49
+        ],
+        "types": [
+          7258,
+          7944
+        ],
+        "slots": [
+          60,
+          141
+        ],
+        "training_design_support": 1,
+        "bricks": 96,
+        "contacts": 305,
+        "distinct_parts": 18,
+        "type_names": [
+          "4032a",
+          "43723"
+        ],
+        "covered": [
+          60,
+          141
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 96,
+            "nodes": [
+              49,
+              50,
+              48,
+              51
+            ],
+            "slots": [
+              202,
+              279,
+              60,
+              141,
+              298,
+              115
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            8,
+            1
+          ],
+          [
+            9,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 30132,
+        "target": [
+          14,
+          33
+        ],
+        "types": [
+          3010,
+          5901
+        ],
+        "slots": [
+          25
+        ],
+        "training_design_support": 0,
+        "bricks": 70,
+        "contacts": 101,
+        "distinct_parts": 16,
+        "type_names": [
+          "3003",
+          "3622"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            9,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 30132,
+        "target": [
+          40,
+          45
+        ],
+        "types": [
+          4305,
+          9696
+        ],
+        "slots": [
+          49
+        ],
+        "training_design_support": 4,
+        "bricks": 70,
+        "contacts": 101,
+        "distinct_parts": 16,
+        "type_names": [
+          "3062b",
+          "6141"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 10689,
+        "target": [
+          63,
+          64
+        ],
+        "types": [
+          3073,
+          7136
+        ],
+        "slots": [
+          222
+        ],
+        "training_design_support": 0,
+        "bricks": 69,
+        "contacts": 265,
+        "distinct_parts": 17,
+        "type_names": [
+          "3004",
+          "3957b"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            4,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 43,
+        "kind": "familiar",
+        "row": 10689,
+        "target": [
+          48,
+          53
+        ],
+        "types": [
+          3190,
+          5901
+        ],
+        "slots": [
+          181
+        ],
+        "training_design_support": 2,
+        "bricks": 69,
+        "contacts": 265,
+        "distinct_parts": 17,
+        "type_names": [
+          "3005",
+          "3622"
+        ],
+        "covered": [
+          181
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 135,
+            "nodes": [
+              48,
+              53,
+              52,
+              54
+            ],
+            "slots": [
+              181,
+              218,
+              95,
+              23
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            7,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 9565,
+        "target": [
+          9,
+          15
+        ],
+        "types": [
+          3385,
+          3762
+        ],
+        "slots": [
+          84,
+          125
+        ],
+        "training_design_support": 0,
+        "bricks": 67,
+        "contacts": 197,
+        "distinct_parts": 16,
+        "type_names": [
+          "3009",
+          "3021"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            18,
+            0
+          ],
+          [
+            19,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 97,
+        "kind": "familiar",
+        "row": 9565,
+        "target": [
+          48,
+          59
+        ],
+        "types": [
+          3385,
+          3794
+        ],
+        "slots": [
+          85,
+          101
+        ],
+        "training_design_support": 1,
+        "bricks": 67,
+        "contacts": 197,
+        "distinct_parts": 16,
+        "type_names": [
+          "3009",
+          "3023b"
+        ],
+        "covered": [
+          85,
+          101
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 100,
+            "nodes": [
+              59,
+              63,
+              48,
+              65
+            ],
+            "slots": [
+              5,
+              190,
+              85,
+              101,
+              57,
+              87
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            20,
+            2
+          ],
+          [
+            21,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 15,
+        "kind": "novel",
+        "row": 31005,
+        "target": [
+          28,
+          35
+        ],
+        "types": [
+          278,
+          3757
+        ],
+        "slots": [
+          47
+        ],
+        "training_design_support": 0,
+        "bricks": 64,
+        "contacts": 82,
+        "distinct_parts": 8,
+        "type_names": [
+          "11477",
+          "3020"
+        ],
+        "covered": [
+          47
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 125,
+            "nodes": [
+              35,
+              28,
+              27,
+              33
+            ],
+            "slots": [
+              47,
+              15,
+              19
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            14,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 5,
+        "kind": "familiar",
+        "row": 31005,
+        "target": [
+          3,
+          10
+        ],
+        "types": [
+          200,
+          278
+        ],
+        "slots": [
+          50
+        ],
+        "training_design_support": 1,
+        "bricks": 64,
+        "contacts": 82,
+        "distinct_parts": 8,
+        "type_names": [
+          "11211",
+          "11477"
+        ],
+        "covered": [
+          50
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 38,
+            "nodes": [
+              10,
+              3,
+              4
+            ],
+            "slots": [
+              50,
+              7
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            6,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 35870,
+        "target": [
+          40,
+          41
+        ],
+        "types": [
+          8828,
+          9589
+        ],
+        "slots": [
+          54
+        ],
+        "training_design_support": 0,
+        "bricks": 64,
+        "contacts": 113,
+        "distinct_parts": 14,
+        "type_names": [
+          "50950",
+          "6091"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 35870,
+        "target": [
+          26,
+          30
+        ],
+        "types": [
+          201,
+          1852
+        ],
+        "slots": [
+          93
+        ],
+        "training_design_support": 1,
+        "bricks": 64,
+        "contacts": 113,
+        "distinct_parts": 14,
+        "type_names": [
+          "11212",
+          "2412b"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            20,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 28074,
+        "target": [
+          4,
+          7
+        ],
+        "types": [
+          3794,
+          8528
+        ],
+        "slots": [
+          47
+        ],
+        "training_design_support": 0,
+        "bricks": 68,
+        "contacts": 102,
+        "distinct_parts": 12,
+        "type_names": [
+          "3023b",
+          "47905"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            5,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 28074,
+        "target": [
+          51,
+          62
+        ],
+        "types": [
+          1923,
+          12370
+        ],
+        "slots": [
+          43
+        ],
+        "training_design_support": 1,
+        "bricks": 68,
+        "contacts": 102,
+        "distinct_parts": 12,
+        "type_names": [
+          "2431",
+          "87087"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            2,
+            6
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 44665,
+        "target": [
+          41,
+          56
+        ],
+        "types": [
+          1870,
+          2458
+        ],
+        "slots": [
+          1
+        ],
+        "training_design_support": 0,
+        "bricks": 82,
+        "contacts": 151,
+        "distinct_parts": 19,
+        "type_names": [
+          "2420",
+          "26047"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            9,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 44665,
+        "target": [
+          9,
+          19
+        ],
+        "types": [
+          3798,
+          6422
+        ],
+        "slots": [
+          150
+        ],
+        "training_design_support": 2,
+        "bricks": 82,
+        "contacts": 151,
+        "distinct_parts": 19,
+        "type_names": [
+          "3024",
+          "36841"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 7277,
+        "target": [
+          24,
+          25
+        ],
+        "types": [
+          9020,
+          9429
+        ],
+        "slots": [
+          29
+        ],
+        "training_design_support": 0,
+        "bricks": 82,
+        "contacts": 103,
+        "distinct_parts": 26,
+        "type_names": [
+          "54200",
+          "60478"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            5,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 7277,
+        "target": [
+          17,
+          19
+        ],
+        "types": [
+          3794,
+          4898
+        ],
+        "slots": [
+          71
+        ],
+        "training_design_support": 1,
+        "bricks": 82,
+        "contacts": 103,
+        "distinct_parts": 26,
+        "type_names": [
+          "3023b",
+          "3070b"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 51489,
+        "target": [
+          43,
+          47
+        ],
+        "types": [
+          2098,
+          9696
+        ],
+        "slots": [
+          51
+        ],
+        "training_design_support": 0,
+        "bricks": 74,
+        "contacts": 204,
+        "distinct_parts": 21,
+        "type_names": [
+          "2445",
+          "6141"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            49,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 25,
+        "kind": "familiar",
+        "row": 51489,
+        "target": [
+          60,
+          61
+        ],
+        "types": [
+          3798,
+          9020
+        ],
+        "slots": [
+          17
+        ],
+        "training_design_support": 6,
+        "bricks": 74,
+        "contacts": 204,
+        "distinct_parts": 21,
+        "type_names": [
+          "3024",
+          "54200"
+        ],
+        "covered": [
+          17
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "copy",
+            "rule": 0,
+            "nodes": [
+              61,
+              60
+            ],
+            "reference": [
+              58,
+              57
+            ],
+            "slots": [
+              17
+            ]
+          }
+        ],
+        "core_hit": false,
+        "ports": [
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 36610,
+        "target": [
+          37,
+          51
+        ],
+        "types": [
+          5933,
+          10257
+        ],
+        "slots": [
+          48
+        ],
+        "training_design_support": 0,
+        "bricks": 72,
+        "contacts": 116,
+        "distinct_parts": 13,
+        "type_names": [
+          "3623",
+          "6636"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            7,
+            9
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 36610,
+        "target": [
+          10,
+          23
+        ],
+        "types": [
+          3798,
+          6582
+        ],
+        "slots": [
+          73
+        ],
+        "training_design_support": 2,
+        "bricks": 72,
+        "contacts": 116,
+        "distinct_parts": 13,
+        "type_names": [
+          "3024",
+          "3795"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            19,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 49,
+        "kind": "novel",
+        "row": 19242,
+        "target": [
+          25,
+          42
+        ],
+        "types": [
+          3774,
+          8102
+        ],
+        "slots": [
+          1,
+          94
+        ],
+        "training_design_support": 0,
+        "bricks": 65,
+        "contacts": 167,
+        "distinct_parts": 19,
+        "type_names": [
+          "3022",
+          "44728"
+        ],
+        "covered": [
+          1,
+          94
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 29,
+            "nodes": [
+              25,
+              42,
+              20
+            ],
+            "slots": [
+              94,
+              1,
+              125,
+              144
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            8,
+            6
+          ],
+          [
+            7,
+            5
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 34,
+        "kind": "familiar",
+        "row": 19242,
+        "target": [
+          51,
+          54
+        ],
+        "types": [
+          3757,
+          12938
+        ],
+        "slots": [
+          11,
+          32
+        ],
+        "training_design_support": 1,
+        "bricks": 65,
+        "contacts": 167,
+        "distinct_parts": 19,
+        "type_names": [
+          "3020",
+          "93273"
+        ],
+        "covered": [
+          11,
+          32
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "copy",
+            "rule": 0,
+            "nodes": [
+              51,
+              54
+            ],
+            "reference": [
+              8,
+              6
+            ],
+            "slots": [
+              11,
+              32
+            ]
+          }
+        ],
+        "core_hit": false,
+        "ports": [
+          [
+            13,
+            1
+          ],
+          [
+            14,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 15,
+        "kind": "novel",
+        "row": 26967,
+        "target": [
+          62,
+          65
+        ],
+        "types": [
+          8407,
+          8528
+        ],
+        "slots": [
+          87
+        ],
+        "training_design_support": 0,
+        "bricks": 86,
+        "contacts": 128,
+        "distinct_parts": 29,
+        "type_names": [
+          "4740",
+          "47905"
+        ],
+        "covered": [
+          87
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 38,
+            "nodes": [
+              62,
+              63,
+              65
+            ],
+            "slots": [
+              46,
+              87
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            4,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 26967,
+        "target": [
+          11,
+          12
+        ],
+        "types": [
+          3774,
+          7293
+        ],
+        "slots": [
+          10
+        ],
+        "training_design_support": 6,
+        "bricks": 86,
+        "contacts": 128,
+        "distinct_parts": 29,
+        "type_names": [
+          "3022",
+          "4070"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            7,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 42311,
+        "target": [
+          39,
+          41
+        ],
+        "types": [
+          3936,
+          7943
+        ],
+        "slots": [
+          29,
+          103,
+          186,
+          205
+        ],
+        "training_design_support": 0,
+        "bricks": 63,
+        "contacts": 210,
+        "distinct_parts": 18,
+        "type_names": [
+          "3036",
+          "43722"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            96,
+            2
+          ],
+          [
+            95,
+            1
+          ],
+          [
+            91,
+            0
+          ],
+          [
+            97,
+            3
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 42311,
+        "target": [
+          6,
+          7
+        ],
+        "types": [
+          5676,
+          6374
+        ],
+        "slots": [
+          91,
+          93,
+          178,
+          197
+        ],
+        "training_design_support": 1,
+        "bricks": 63,
+        "contacts": 210,
+        "distinct_parts": 18,
+        "type_names": [
+          "3460",
+          "3666"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            20,
+            9
+          ],
+          [
+            21,
+            10
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            19,
+            8
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 48574,
+        "target": [
+          6,
+          43
+        ],
+        "types": [
+          3904,
+          4655
+        ],
+        "slots": [
+          24,
+          122
+        ],
+        "training_design_support": 0,
+        "bricks": 63,
+        "contacts": 126,
+        "distinct_parts": 13,
+        "type_names": [
+          "3033",
+          "3069b"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            126,
+            2
+          ],
+          [
+            127,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 48574,
+        "target": [
+          6,
+          14
+        ],
+        "types": [
+          3073,
+          3904
+        ],
+        "slots": [
+          31,
+          59
+        ],
+        "training_design_support": 1,
+        "bricks": 63,
+        "contacts": 126,
+        "distinct_parts": 13,
+        "type_names": [
+          "3004",
+          "3033"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            141,
+            2
+          ],
+          [
+            135,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 63613,
+        "target": [
+          43,
+          51
+        ],
+        "types": [
+          7529,
+          9696
+        ],
+        "slots": [
+          146
+        ],
+        "training_design_support": 0,
+        "bricks": 68,
+        "contacts": 187,
+        "distinct_parts": 20,
+        "type_names": [
+          "41770",
+          "6141"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            8,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 63613,
+        "target": [
+          31,
+          32
+        ],
+        "types": [
+          3757,
+          9020
+        ],
+        "slots": [
+          93
+        ],
+        "training_design_support": 2,
+        "bricks": 68,
+        "contacts": 187,
+        "distinct_parts": 20,
+        "type_names": [
+          "3020",
+          "54200"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            14,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 25957,
+        "target": [
+          18,
+          22
+        ],
+        "types": [
+          1870,
+          2356
+        ],
+        "slots": [
+          121
+        ],
+        "training_design_support": 0,
+        "bricks": 97,
+        "contacts": 179,
+        "distinct_parts": 21,
+        "type_names": [
+          "2420",
+          "2555"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            8,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 10,
+        "kind": "familiar",
+        "row": 25957,
+        "target": [
+          24,
+          25
+        ],
+        "types": [
+          3798,
+          9020
+        ],
+        "slots": [
+          164
+        ],
+        "training_design_support": 6,
+        "bricks": 97,
+        "contacts": 179,
+        "distinct_parts": 21,
+        "type_names": [
+          "3024",
+          "54200"
+        ],
+        "covered": [
+          164
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "copy",
+            "rule": 0,
+            "nodes": [
+              24,
+              25
+            ],
+            "reference": [
+              15,
+              16
+            ],
+            "slots": [
+              164
+            ]
+          }
+        ],
+        "core_hit": false,
+        "ports": [
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 58909,
+        "target": [
+          25,
+          40
+        ],
+        "types": [
+          3010,
+          6942
+        ],
+        "slots": [
+          29,
+          85,
+          108,
+          249
+        ],
+        "training_design_support": 0,
+        "bricks": 69,
+        "contacts": 259,
+        "distinct_parts": 7,
+        "type_names": [
+          "3003",
+          "3832"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            29,
+            2
+          ],
+          [
+            32,
+            1
+          ],
+          [
+            31,
+            3
+          ],
+          [
+            30,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 58909,
+        "target": [
+          28,
+          44
+        ],
+        "types": [
+          3010,
+          3908
+        ],
+        "slots": [
+          16,
+          153,
+          190,
+          229
+        ],
+        "training_design_support": 1,
+        "bricks": 69,
+        "contacts": 259,
+        "distinct_parts": 7,
+        "type_names": [
+          "3003",
+          "3034"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            34,
+            1
+          ],
+          [
+            33,
+            3
+          ],
+          [
+            32,
+            0
+          ],
+          [
+            31,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 11552,
+        "target": [
+          24,
+          84
+        ],
+        "types": [
+          3898,
+          4655
+        ],
+        "slots": [
+          135
+        ],
+        "training_design_support": 0,
+        "bricks": 88,
+        "contacts": 296,
+        "distinct_parts": 25,
+        "type_names": [
+          "3031",
+          "3069b"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            26,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 11552,
+        "target": [
+          50,
+          53
+        ],
+        "types": [
+          3794,
+          7529
+        ],
+        "slots": [
+          51
+        ],
+        "training_design_support": 1,
+        "bricks": 88,
+        "contacts": 296,
+        "distinct_parts": 25,
+        "type_names": [
+          "3023b",
+          "41770"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            11,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 522,
+        "kind": "novel",
+        "row": 22297,
+        "target": [
+          28,
+          30
+        ],
+        "types": [
+          3913,
+          12567
+        ],
+        "slots": [
+          7,
+          61,
+          78,
+          79,
+          120,
+          134,
+          135,
+          184
+        ],
+        "training_design_support": 0,
+        "bricks": 61,
+        "contacts": 244,
+        "distinct_parts": 18,
+        "type_names": [
+          "3035",
+          "88930"
+        ],
+        "covered": [
+          7,
+          61,
+          78,
+          79,
+          120,
+          134,
+          135,
+          184
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 7,
+            "nodes": [
+              28,
+              30
+            ],
+            "slots": [
+              184,
+              135,
+              120,
+              79,
+              61,
+              134,
+              7,
+              78
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            69,
+            6
+          ],
+          [
+            65,
+            4
+          ],
+          [
+            70,
+            7
+          ],
+          [
+            62,
+            3
+          ],
+          [
+            61,
+            2
+          ],
+          [
+            66,
+            5
+          ],
+          [
+            58,
+            1
+          ],
+          [
+            57,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 22297,
+        "target": [
+          44,
+          52
+        ],
+        "types": [
+          2946,
+          6450
+        ],
+        "slots": [
+          45,
+          111,
+          143,
+          226
+        ],
+        "training_design_support": 1,
+        "bricks": 61,
+        "contacts": 244,
+        "distinct_parts": 18,
+        "type_names": [
+          "3001",
+          "3710"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            12,
+            4
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            6
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 40308,
+        "target": [
+          13,
+          61
+        ],
+        "types": [
+          2598,
+          4363
+        ],
+        "slots": [
+          91
+        ],
+        "training_design_support": 0,
+        "bricks": 62,
+        "contacts": 144,
+        "distinct_parts": 9,
+        "type_names": [
+          "26604",
+          "3068b"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 36,
+        "kind": "familiar",
+        "row": 40308,
+        "target": [
+          2,
+          14
+        ],
+        "types": [
+          4197,
+          4363
+        ],
+        "slots": [
+          136
+        ],
+        "training_design_support": 1,
+        "bricks": 62,
+        "contacts": 144,
+        "distinct_parts": 9,
+        "type_names": [
+          "30414",
+          "3068b"
+        ],
+        "covered": [
+          136
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 103,
+            "nodes": [
+              14,
+              3,
+              59,
+              2
+            ],
+            "slots": [
+              35,
+              16,
+              31,
+              136
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            21,
+            3
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 25613,
+        "target": [
+          23,
+          43
+        ],
+        "types": [
+          3385,
+          8107
+        ],
+        "slots": [
+          16,
+          64,
+          75,
+          80,
+          119,
+          188
+        ],
+        "training_design_support": 0,
+        "bricks": 60,
+        "contacts": 200,
+        "distinct_parts": 15,
+        "type_names": [
+          "3009",
+          "4477"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            30,
+            5
+          ],
+          [
+            33,
+            8
+          ],
+          [
+            31,
+            6
+          ],
+          [
+            32,
+            7
+          ],
+          [
+            34,
+            9
+          ],
+          [
+            35,
+            10
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 279,
+        "kind": "familiar",
+        "row": 25613,
+        "target": [
+          53,
+          56
+        ],
+        "types": [
+          5676,
+          8107
+        ],
+        "slots": [
+          2,
+          63,
+          66,
+          103,
+          108,
+          156,
+          162,
+          197
+        ],
+        "training_design_support": 2,
+        "bricks": 60,
+        "contacts": 200,
+        "distinct_parts": 15,
+        "type_names": [
+          "3460",
+          "4477"
+        ],
+        "covered": [
+          2,
+          63,
+          66,
+          103,
+          108,
+          156,
+          162,
+          197
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "copy",
+            "rule": 1,
+            "nodes": [
+              53,
+              56,
+              16
+            ],
+            "reference": [
+              52,
+              57,
+              18
+            ],
+            "slots": [
+              103,
+              162,
+              156,
+              2,
+              197,
+              63,
+              66,
+              108,
+              81,
+              182,
+              85
+            ]
+          }
+        ],
+        "core_hit": false,
+        "ports": [
+          [
+            32,
+            10
+          ],
+          [
+            34,
+            12
+          ],
+          [
+            35,
+            13
+          ],
+          [
+            29,
+            7
+          ],
+          [
+            36,
+            14
+          ],
+          [
+            31,
+            9
+          ],
+          [
+            30,
+            8
+          ],
+          [
+            33,
+            11
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 36226,
+        "target": [
+          5,
+          6
+        ],
+        "types": [
+          5933,
+          8102
+        ],
+        "slots": [
+          59
+        ],
+        "training_design_support": 0,
+        "bricks": 68,
+        "contacts": 121,
+        "distinct_parts": 20,
+        "type_names": [
+          "3623",
+          "44728"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            7,
+            6
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 36226,
+        "target": [
+          31,
+          35
+        ],
+        "types": [
+          9020,
+          12958
+        ],
+        "slots": [
+          19
+        ],
+        "training_design_support": 1,
+        "bricks": 68,
+        "contacts": 121,
+        "distinct_parts": 20,
+        "type_names": [
+          "54200",
+          "93274"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            12,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 17194,
+        "target": [
+          55,
+          57
+        ],
+        "types": [
+          3476,
+          9630
+        ],
+        "slots": [
+          117
+        ],
+        "training_design_support": 0,
+        "bricks": 75,
+        "contacts": 276,
+        "distinct_parts": 11,
+        "type_names": [
+          "3010",
+          "6111"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            28,
+            3
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 17194,
+        "target": [
+          43,
+          72
+        ],
+        "types": [
+          3908,
+          7402
+        ],
+        "slots": [
+          231
+        ],
+        "training_design_support": 1,
+        "bricks": 75,
+        "contacts": 276,
+        "distinct_parts": 11,
+        "type_names": [
+          "3034",
+          "4162"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            27,
+            14
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 413,
+        "target": [
+          2,
+          8
+        ],
+        "types": [
+          3798,
+          3908
+        ],
+        "slots": [
+          142
+        ],
+        "training_design_support": 0,
+        "bricks": 99,
+        "contacts": 177,
+        "distinct_parts": 15,
+        "type_names": [
+          "3024",
+          "3034"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            35,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 8,
+        "kind": "familiar",
+        "row": 413,
+        "target": [
+          36,
+          37
+        ],
+        "types": [
+          3798,
+          13953
+        ],
+        "slots": [
+          5
+        ],
+        "training_design_support": 1,
+        "bricks": 99,
+        "contacts": 177,
+        "distinct_parts": 15,
+        "type_names": [
+          "3024",
+          "98138"
+        ],
+        "covered": [
+          5
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 42,
+            "nodes": [
+              35,
+              36,
+              37
+            ],
+            "slots": [
+              165,
+              5
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 47,
+        "kind": "novel",
+        "row": 52711,
+        "target": [
+          41,
+          45
+        ],
+        "types": [
+          1852,
+          14300
+        ],
+        "slots": [
+          65,
+          181
+        ],
+        "training_design_support": 0,
+        "bricks": 92,
+        "contacts": 192,
+        "distinct_parts": 22,
+        "type_names": [
+          "2412b",
+          "99207"
+        ],
+        "covered": [
+          65,
+          181
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 26,
+            "nodes": [
+              45,
+              41,
+              40
+            ],
+            "slots": [
+              65,
+              181,
+              179,
+              188
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            8,
+            0
+          ],
+          [
+            10,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 55,
+        "kind": "familiar",
+        "row": 52711,
+        "target": [
+          22,
+          25
+        ],
+        "types": [
+          3794,
+          14300
+        ],
+        "slots": [
+          118,
+          136
+        ],
+        "training_design_support": 6,
+        "bricks": 92,
+        "contacts": 192,
+        "distinct_parts": 22,
+        "type_names": [
+          "3023b",
+          "99207"
+        ],
+        "covered": [
+          118,
+          136
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 26,
+            "nodes": [
+              22,
+              24,
+              25
+            ],
+            "slots": [
+              18,
+              107,
+              136,
+              118
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            11,
+            2
+          ],
+          [
+            9,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 20,
+        "kind": "novel",
+        "row": 42132,
+        "target": [
+          44,
+          46
+        ],
+        "types": [
+          2755,
+          8102
+        ],
+        "slots": [
+          58
+        ],
+        "training_design_support": 0,
+        "bricks": 71,
+        "contacts": 121,
+        "distinct_parts": 11,
+        "type_names": [
+          "28192",
+          "44728"
+        ],
+        "covered": [
+          58
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "copy",
+            "rule": 0,
+            "nodes": [
+              44,
+              46
+            ],
+            "reference": [
+              43,
+              52
+            ],
+            "slots": [
+              58
+            ]
+          }
+        ],
+        "core_hit": false,
+        "ports": [
+          [
+            11,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 12,
+        "kind": "familiar",
+        "row": 42132,
+        "target": [
+          35,
+          36
+        ],
+        "types": [
+          2755,
+          3798
+        ],
+        "slots": [
+          8
+        ],
+        "training_design_support": 1,
+        "bricks": 71,
+        "contacts": 121,
+        "distinct_parts": 11,
+        "type_names": [
+          "28192",
+          "3024"
+        ],
+        "covered": [
+          8
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 42,
+            "nodes": [
+              37,
+              36,
+              35
+            ],
+            "slots": [
+              92,
+              8
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 57794,
+        "target": [
+          35,
+          37
+        ],
+        "types": [
+          5901,
+          9020
+        ],
+        "slots": [
+          14
+        ],
+        "training_design_support": 0,
+        "bricks": 70,
+        "contacts": 140,
+        "distinct_parts": 25,
+        "type_names": [
+          "3622",
+          "54200"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            7,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 24,
+        "kind": "familiar",
+        "row": 57794,
+        "target": [
+          62,
+          63
+        ],
+        "types": [
+          6450,
+          10132
+        ],
+        "slots": [
+          121
+        ],
+        "training_design_support": 2,
+        "bricks": 70,
+        "contacts": 140,
+        "distinct_parts": 25,
+        "type_names": [
+          "3710",
+          "6541"
+        ],
+        "covered": [
+          121
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 148,
+            "nodes": [
+              66,
+              62,
+              61,
+              63
+            ],
+            "slots": [
+              21,
+              3,
+              121
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            5,
+            6
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 62777,
+        "target": [
+          39,
+          43
+        ],
+        "types": [
+          1923,
+          9378
+        ],
+        "slots": [
+          2
+        ],
+        "training_design_support": 0,
+        "bricks": 61,
+        "contacts": 114,
+        "distinct_parts": 18,
+        "type_names": [
+          "2431",
+          "6019"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 62777,
+        "target": [
+          10,
+          12
+        ],
+        "types": [
+          3073,
+          3190
+        ],
+        "slots": [
+          53
+        ],
+        "training_design_support": 1,
+        "bricks": 61,
+        "contacts": 114,
+        "distinct_parts": 18,
+        "type_names": [
+          "3004",
+          "3005"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 51078,
+        "target": [
+          15,
+          73
+        ],
+        "types": [
+          3913,
+          6373
+        ],
+        "slots": [
+          16
+        ],
+        "training_design_support": 0,
+        "bricks": 93,
+        "contacts": 224,
+        "distinct_parts": 29,
+        "type_names": [
+          "3035",
+          "3665b"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            55,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 51078,
+        "target": [
+          78,
+          84
+        ],
+        "types": [
+          3794,
+          6582
+        ],
+        "slots": [
+          183
+        ],
+        "training_design_support": 6,
+        "bricks": 93,
+        "contacts": 224,
+        "distinct_parts": 29,
+        "type_names": [
+          "3023b",
+          "3795"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 16,
+        "kind": "novel",
+        "row": 40386,
+        "target": [
+          34,
+          36
+        ],
+        "types": [
+          826,
+          13953
+        ],
+        "slots": [
+          16
+        ],
+        "training_design_support": 0,
+        "bricks": 65,
+        "contacts": 88,
+        "distinct_parts": 11,
+        "type_names": [
+          "15573",
+          "98138"
+        ],
+        "covered": [
+          16
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "copy",
+            "rule": 0,
+            "nodes": [
+              36,
+              34
+            ],
+            "reference": [
+              29,
+              27
+            ],
+            "slots": [
+              16
+            ]
+          }
+        ],
+        "core_hit": false,
+        "ports": [
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 10,
+        "kind": "familiar",
+        "row": 40386,
+        "target": [
+          12,
+          14
+        ],
+        "types": [
+          3798,
+          12370
+        ],
+        "slots": [
+          1
+        ],
+        "training_design_support": 1,
+        "bricks": 65,
+        "contacts": 88,
+        "distinct_parts": 11,
+        "type_names": [
+          "3024",
+          "87087"
+        ],
+        "covered": [
+          1
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 42,
+            "nodes": [
+              16,
+              14,
+              12
+            ],
+            "slots": [
+              23,
+              1
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 13338,
+        "target": [
+          46,
+          51
+        ],
+        "types": [
+          7303,
+          8828
+        ],
+        "slots": [
+          6
+        ],
+        "training_design_support": 0,
+        "bricks": 66,
+        "contacts": 95,
+        "distinct_parts": 20,
+        "type_names": [
+          "4081b",
+          "50950"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 13338,
+        "target": [
+          48,
+          52
+        ],
+        "types": [
+          6374,
+          7303
+        ],
+        "slots": [
+          25
+        ],
+        "training_design_support": 1,
+        "bricks": 66,
+        "contacts": 95,
+        "distinct_parts": 20,
+        "type_names": [
+          "3666",
+          "4081b"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            16,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 99,
+        "kind": "novel",
+        "row": 26092,
+        "target": [
+          7,
+          8
+        ],
+        "types": [
+          4072,
+          12370
+        ],
+        "slots": [
+          49
+        ],
+        "training_design_support": 0,
+        "bricks": 84,
+        "contacts": 165,
+        "distinct_parts": 33,
+        "type_names": [
+          "3039",
+          "87087"
+        ],
+        "covered": [
+          49
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 143,
+            "nodes": [
+              7,
+              6,
+              8,
+              12
+            ],
+            "slots": [
+              22,
+              49,
+              37,
+              125
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 26092,
+        "target": [
+          68,
+          73
+        ],
+        "types": [
+          1923,
+          9589
+        ],
+        "slots": [
+          128
+        ],
+        "training_design_support": 1,
+        "bricks": 84,
+        "contacts": 165,
+        "distinct_parts": 33,
+        "type_names": [
+          "2431",
+          "6091"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 31516,
+        "target": [
+          58,
+          80
+        ],
+        "types": [
+          9696,
+          10132
+        ],
+        "slots": [
+          28
+        ],
+        "training_design_support": 0,
+        "bricks": 92,
+        "contacts": 97,
+        "distinct_parts": 8,
+        "type_names": [
+          "6141",
+          "6541"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            5,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 31516,
+        "target": [
+          0,
+          91
+        ],
+        "types": [
+          4898,
+          7137
+        ],
+        "slots": [
+          83
+        ],
+        "training_design_support": 1,
+        "bricks": 92,
+        "contacts": 97,
+        "distinct_parts": 8,
+        "type_names": [
+          "3070b",
+          "3958"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            85,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 35,
+        "kind": "novel",
+        "row": 52744,
+        "target": [
+          83,
+          84
+        ],
+        "types": [
+          2140,
+          3899
+        ],
+        "slots": [
+          101,
+          151
+        ],
+        "training_design_support": 0,
+        "bricks": 85,
+        "contacts": 185,
+        "distinct_parts": 32,
+        "type_names": [
+          "2454b",
+          "3032"
+        ],
+        "covered": [
+          101,
+          151
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 29,
+            "nodes": [
+              84,
+              83,
+              82
+            ],
+            "slots": [
+              151,
+              101,
+              170,
+              77
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            54,
+            4
+          ],
+          [
+            50,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 52744,
+        "target": [
+          54,
+          79
+        ],
+        "types": [
+          3073,
+          3774
+        ],
+        "slots": [
+          53,
+          127
+        ],
+        "training_design_support": 4,
+        "bricks": 85,
+        "contacts": 185,
+        "distinct_parts": 32,
+        "type_names": [
+          "3004",
+          "3022"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            5,
+            3
+          ],
+          [
+            4,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 29275,
+        "target": [
+          0,
+          2
+        ],
+        "types": [
+          6437,
+          7396
+        ],
+        "slots": [
+          77,
+          168
+        ],
+        "training_design_support": 0,
+        "bricks": 95,
+        "contacts": 186,
+        "distinct_parts": 24,
+        "type_names": [
+          "3700",
+          "41539"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            9,
+            5
+          ],
+          [
+            8,
+            6
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 29275,
+        "target": [
+          0,
+          45
+        ],
+        "types": [
+          4655,
+          7396
+        ],
+        "slots": [
+          11,
+          151
+        ],
+        "training_design_support": 1,
+        "bricks": 95,
+        "contacts": 186,
+        "distinct_parts": 24,
+        "type_names": [
+          "3069b",
+          "41539"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            123,
+            0
+          ],
+          [
+            122,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 29210,
+        "target": [
+          0,
+          26
+        ],
+        "types": [
+          4178,
+          7396
+        ],
+        "slots": [
+          95,
+          101
+        ],
+        "training_design_support": 0,
+        "bricks": 67,
+        "contacts": 135,
+        "distinct_parts": 11,
+        "type_names": [
+          "3040b",
+          "41539"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            142,
+            0
+          ],
+          [
+            143,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 120,
+        "kind": "familiar",
+        "row": 29210,
+        "target": [
+          0,
+          16
+        ],
+        "types": [
+          3073,
+          7396
+        ],
+        "slots": [
+          4,
+          36
+        ],
+        "training_design_support": 2,
+        "bricks": 67,
+        "contacts": 135,
+        "distinct_parts": 11,
+        "type_names": [
+          "3004",
+          "41539"
+        ],
+        "covered": [
+          4,
+          36
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 96,
+            "nodes": [
+              0,
+              15,
+              16,
+              23
+            ],
+            "slots": [
+              92,
+              84,
+              4,
+              36,
+              81,
+              111
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            172,
+            2
+          ],
+          [
+            173,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 43618,
+        "target": [
+          5,
+          20
+        ],
+        "types": [
+          6437,
+          7396
+        ],
+        "slots": [
+          153,
+          179
+        ],
+        "training_design_support": 0,
+        "bricks": 79,
+        "contacts": 188,
+        "distinct_parts": 14,
+        "type_names": [
+          "3700",
+          "41539"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            9,
+            5
+          ],
+          [
+            8,
+            6
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 43618,
+        "target": [
+          17,
+          20
+        ],
+        "types": [
+          3073,
+          7396
+        ],
+        "slots": [
+          146,
+          170
+        ],
+        "training_design_support": 2,
+        "bricks": 79,
+        "contacts": 188,
+        "distinct_parts": 14,
+        "type_names": [
+          "3004",
+          "41539"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            5,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 44,
+        "kind": "novel",
+        "row": 51902,
+        "target": [
+          59,
+          60
+        ],
+        "types": [
+          7309,
+          12171
+        ],
+        "slots": [
+          44
+        ],
+        "training_design_support": 0,
+        "bricks": 77,
+        "contacts": 112,
+        "distinct_parts": 16,
+        "type_names": [
+          "4085c",
+          "85984"
+        ],
+        "covered": [
+          44
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "copy",
+            "rule": 1,
+            "nodes": [
+              57,
+              59,
+              60
+            ],
+            "reference": [
+              6,
+              4,
+              3
+            ],
+            "slots": [
+              4,
+              44
+            ]
+          }
+        ],
+        "core_hit": false,
+        "ports": [
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 36,
+        "kind": "familiar",
+        "row": 51902,
+        "target": [
+          29,
+          30
+        ],
+        "types": [
+          3794,
+          7293
+        ],
+        "slots": [
+          33
+        ],
+        "training_design_support": 14,
+        "bricks": 77,
+        "contacts": 112,
+        "distinct_parts": 16,
+        "type_names": [
+          "3023b",
+          "4070"
+        ],
+        "covered": [
+          33
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "copy",
+            "rule": 1,
+            "nodes": [
+              29,
+              30,
+              28
+            ],
+            "reference": [
+              26,
+              25,
+              24
+            ],
+            "slots": [
+              33,
+              43
+            ]
+          }
+        ],
+        "core_hit": false,
+        "ports": [
+          [
+            4,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 209,
+        "kind": "novel",
+        "row": 62923,
+        "target": [
+          0,
+          10
+        ],
+        "types": [
+          3908,
+          6437
+        ],
+        "slots": [
+          47,
+          127
+        ],
+        "training_design_support": 0,
+        "bricks": 93,
+        "contacts": 188,
+        "distinct_parts": 9,
+        "type_names": [
+          "3034",
+          "3700"
+        ],
+        "covered": [
+          47,
+          127
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 97,
+            "nodes": [
+              0,
+              18,
+              10,
+              20
+            ],
+            "slots": [
+              52,
+              137,
+              127,
+              47,
+              146,
+              131,
+              57,
+              30
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            28,
+            6
+          ],
+          [
+            26,
+            5
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 62923,
+        "target": [
+          19,
+          20
+        ],
+        "types": [
+          3073,
+          7396
+        ],
+        "slots": [
+          49,
+          167
+        ],
+        "training_design_support": 2,
+        "bricks": 93,
+        "contacts": 188,
+        "distinct_parts": 9,
+        "type_names": [
+          "3004",
+          "41539"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            4,
+            60
+          ],
+          [
+            5,
+            59
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 55232,
+        "target": [
+          39,
+          41
+        ],
+        "types": [
+          3190,
+          4000
+        ],
+        "slots": [
+          61
+        ],
+        "training_design_support": 0,
+        "bricks": 81,
+        "contacts": 196,
+        "distinct_parts": 36,
+        "type_names": [
+          "3005",
+          "3037"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 49,
+        "kind": "familiar",
+        "row": 55232,
+        "target": [
+          44,
+          70
+        ],
+        "types": [
+          3794,
+          4178
+        ],
+        "slots": [
+          27
+        ],
+        "training_design_support": 1,
+        "bricks": 81,
+        "contacts": 196,
+        "distinct_parts": 36,
+        "type_names": [
+          "3023b",
+          "3040b"
+        ],
+        "covered": [
+          27
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 120,
+            "nodes": [
+              44,
+              45,
+              71,
+              70
+            ],
+            "slots": [
+              5,
+              93,
+              29,
+              27
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 24,
+        "kind": "novel",
+        "row": 48834,
+        "target": [
+          50,
+          57
+        ],
+        "types": [
+          2276,
+          7258
+        ],
+        "slots": [
+          37
+        ],
+        "training_design_support": 0,
+        "bricks": 64,
+        "contacts": 112,
+        "distinct_parts": 18,
+        "type_names": [
+          "25269",
+          "4032a"
+        ],
+        "covered": [
+          37
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 142,
+            "nodes": [
+              50,
+              52,
+              57,
+              49
+            ],
+            "slots": [
+              4,
+              37,
+              84
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            7,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 20,
+        "kind": "familiar",
+        "row": 48834,
+        "target": [
+          29,
+          35
+        ],
+        "types": [
+          495,
+          3794
+        ],
+        "slots": [
+          69,
+          104
+        ],
+        "training_design_support": 3,
+        "bricks": 64,
+        "contacts": 112,
+        "distinct_parts": 18,
+        "type_names": [
+          "14704",
+          "3023b"
+        ],
+        "covered": [
+          69,
+          104
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 29,
+            "nodes": [
+              29,
+              35,
+              30
+            ],
+            "slots": [
+              104,
+              69,
+              51,
+              58
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            8,
+            1
+          ],
+          [
+            7,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 47685,
+        "target": [
+          19,
+          21
+        ],
+        "types": [
+          3904,
+          4363
+        ],
+        "slots": [
+          54,
+          150
+        ],
+        "training_design_support": 0,
+        "bricks": 79,
+        "contacts": 178,
+        "distinct_parts": 15,
+        "type_names": [
+          "3033",
+          "3068b"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            134,
+            2
+          ],
+          [
+            128,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 47,
+        "kind": "familiar",
+        "row": 47685,
+        "target": [
+          72,
+          73
+        ],
+        "types": [
+          3798,
+          6373
+        ],
+        "slots": [
+          64
+        ],
+        "training_design_support": 1,
+        "bricks": 79,
+        "contacts": 178,
+        "distinct_parts": 15,
+        "type_names": [
+          "3024",
+          "3665b"
+        ],
+        "covered": [
+          64
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "copy",
+            "rule": 1,
+            "nodes": [
+              73,
+              72,
+              46
+            ],
+            "reference": [
+              35,
+              24,
+              13
+            ],
+            "slots": [
+              64,
+              88
+            ]
+          }
+        ],
+        "core_hit": false,
+        "ports": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 25,
+        "kind": "novel",
+        "row": 45633,
+        "target": [
+          3,
+          28
+        ],
+        "types": [
+          6580,
+          7137
+        ],
+        "slots": [
+          75
+        ],
+        "training_design_support": 0,
+        "bricks": 73,
+        "contacts": 144,
+        "distinct_parts": 8,
+        "type_names": [
+          "3794a",
+          "3958"
+        ],
+        "covered": [
+          75
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 125,
+            "nodes": [
+              3,
+              18,
+              37,
+              28
+            ],
+            "slots": [
+              122,
+              104,
+              75
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            65,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 15,
+        "kind": "familiar",
+        "row": 45633,
+        "target": [
+          12,
+          48
+        ],
+        "types": [
+          6450,
+          6580
+        ],
+        "slots": [
+          65
+        ],
+        "training_design_support": 1,
+        "bricks": 73,
+        "contacts": 144,
+        "distinct_parts": 8,
+        "type_names": [
+          "3710",
+          "3794a"
+        ],
+        "covered": [
+          65
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 38,
+            "nodes": [
+              12,
+              48,
+              49
+            ],
+            "slots": [
+              65,
+              59
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            12,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 228,
+        "kind": "novel",
+        "row": 16962,
+        "target": [
+          16,
+          35
+        ],
+        "types": [
+          200,
+          2946
+        ],
+        "slots": [
+          75,
+          252
+        ],
+        "training_design_support": 0,
+        "bricks": 64,
+        "contacts": 480,
+        "distinct_parts": 9,
+        "type_names": [
+          "11211",
+          "3001"
+        ],
+        "covered": [
+          75,
+          252
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "copy",
+            "rule": 1,
+            "nodes": [
+              16,
+              35,
+              36
+            ],
+            "reference": [
+              2,
+              47,
+              48
+            ],
+            "slots": [
+              75,
+              252,
+              376,
+              347,
+              55,
+              152,
+              310,
+              316,
+              1,
+              457
+            ]
+          }
+        ],
+        "core_hit": false,
+        "ports": [
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            6
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 16962,
+        "target": [
+          1,
+          2
+        ],
+        "types": [
+          200,
+          3757
+        ],
+        "slots": [
+          357,
+          443
+        ],
+        "training_design_support": 1,
+        "bricks": 64,
+        "contacts": 480,
+        "distinct_parts": 9,
+        "type_names": [
+          "11211",
+          "3020"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            16,
+            4
+          ],
+          [
+            18,
+            3
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 48853,
+        "target": [
+          2,
+          32
+        ],
+        "types": [
+          3798,
+          3908
+        ],
+        "slots": [
+          37
+        ],
+        "training_design_support": 0,
+        "bricks": 100,
+        "contacts": 188,
+        "distinct_parts": 15,
+        "type_names": [
+          "3024",
+          "3034"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            36,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 48853,
+        "target": [
+          2,
+          49
+        ],
+        "types": [
+          3908,
+          9696
+        ],
+        "slots": [
+          154
+        ],
+        "training_design_support": 1,
+        "bricks": 100,
+        "contacts": 188,
+        "distinct_parts": 15,
+        "type_names": [
+          "3034",
+          "6141"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            1,
+            11
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 43,
+        "kind": "novel",
+        "row": 43033,
+        "target": [
+          48,
+          49
+        ],
+        "types": [
+          1852,
+          2109
+        ],
+        "slots": [
+          26,
+          40
+        ],
+        "training_design_support": 0,
+        "bricks": 61,
+        "contacts": 81,
+        "distinct_parts": 17,
+        "type_names": [
+          "2412b",
+          "2450"
+        ],
+        "covered": [
+          26,
+          40
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 26,
+            "nodes": [
+              48,
+              50,
+              49
+            ],
+            "slots": [
+              23,
+              47,
+              40,
+              26
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            14,
+            1
+          ],
+          [
+            13,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 27,
+        "kind": "familiar",
+        "row": 43033,
+        "target": [
+          41,
+          42
+        ],
+        "types": [
+          3073,
+          5901
+        ],
+        "slots": [
+          51,
+          54
+        ],
+        "training_design_support": 1,
+        "bricks": 61,
+        "contacts": 81,
+        "distinct_parts": 17,
+        "type_names": [
+          "3004",
+          "3622"
+        ],
+        "covered": [
+          51,
+          54
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 29,
+            "nodes": [
+              41,
+              42,
+              45
+            ],
+            "slots": [
+              51,
+              54,
+              35,
+              11
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            4
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 3,
+        "kind": "novel",
+        "row": 30991,
+        "target": [
+          58,
+          82
+        ],
+        "types": [
+          6374,
+          12171
+        ],
+        "slots": [
+          143
+        ],
+        "training_design_support": 0,
+        "bricks": 86,
+        "contacts": 159,
+        "distinct_parts": 26,
+        "type_names": [
+          "3666",
+          "85984"
+        ],
+        "covered": [
+          143
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 46,
+            "nodes": [
+              58,
+              82,
+              23
+            ],
+            "slots": [
+              143,
+              38
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            21,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 30991,
+        "target": [
+          23,
+          34
+        ],
+        "types": [
+          6373,
+          6374
+        ],
+        "slots": [
+          131
+        ],
+        "training_design_support": 1,
+        "bricks": 86,
+        "contacts": 159,
+        "distinct_parts": 26,
+        "type_names": [
+          "3665b",
+          "3666"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            2,
+            10
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 23,
+        "kind": "novel",
+        "row": 64601,
+        "target": [
+          73,
+          76
+        ],
+        "types": [
+          3798,
+          14300
+        ],
+        "slots": [
+          45
+        ],
+        "training_design_support": 0,
+        "bricks": 83,
+        "contacts": 199,
+        "distinct_parts": 24,
+        "type_names": [
+          "3024",
+          "99207"
+        ],
+        "covered": [
+          45
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 142,
+            "nodes": [
+              73,
+              77,
+              76,
+              70
+            ],
+            "slots": [
+              108,
+              45,
+              110
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            10,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 27,
+        "kind": "familiar",
+        "row": 64601,
+        "target": [
+          2,
+          9
+        ],
+        "types": [
+          3476,
+          12370
+        ],
+        "slots": [
+          62
+        ],
+        "training_design_support": 1,
+        "bricks": 83,
+        "contacts": 199,
+        "distinct_parts": 24,
+        "type_names": [
+          "3010",
+          "87087"
+        ],
+        "covered": [
+          62
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "copy",
+            "rule": 1,
+            "nodes": [
+              19,
+              9,
+              2
+            ],
+            "reference": [
+              18,
+              10,
+              1
+            ],
+            "slots": [
+              141,
+              62
+            ]
+          }
+        ],
+        "core_hit": false,
+        "ports": [
+          [
+            3,
+            5
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 28991,
+        "target": [
+          19,
+          76
+        ],
+        "types": [
+          1870,
+          2946
+        ],
+        "slots": [
+          333
+        ],
+        "training_design_support": 0,
+        "bricks": 98,
+        "contacts": 578,
+        "distinct_parts": 14,
+        "type_names": [
+          "2420",
+          "3001"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            12,
+            3
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 28991,
+        "target": [
+          19,
+          92
+        ],
+        "types": [
+          2946,
+          3794
+        ],
+        "slots": [
+          113,
+          291
+        ],
+        "training_design_support": 3,
+        "bricks": 98,
+        "contacts": 578,
+        "distinct_parts": 14,
+        "type_names": [
+          "3001",
+          "3023b"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            16,
+            2
+          ],
+          [
+            14,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 18761,
+        "target": [
+          9,
+          31
+        ],
+        "types": [
+          3774,
+          3798
+        ],
+        "slots": [
+          19
+        ],
+        "training_design_support": 0,
+        "bricks": 92,
+        "contacts": 183,
+        "distinct_parts": 16,
+        "type_names": [
+          "3022",
+          "3024"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            8,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 18761,
+        "target": [
+          60,
+          73
+        ],
+        "types": [
+          3798,
+          7396
+        ],
+        "slots": [
+          61
+        ],
+        "training_design_support": 3,
+        "bricks": 92,
+        "contacts": 183,
+        "distinct_parts": 16,
+        "type_names": [
+          "3024",
+          "41539"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            1,
+            25
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 37660,
+        "target": [
+          44,
+          45
+        ],
+        "types": [
+          3794,
+          9734
+        ],
+        "slots": [
+          57
+        ],
+        "training_design_support": 0,
+        "bricks": 66,
+        "contacts": 148,
+        "distinct_parts": 31,
+        "type_names": [
+          "3023b",
+          "61678"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 37660,
+        "target": [
+          48,
+          50
+        ],
+        "types": [
+          278,
+          3798
+        ],
+        "slots": [
+          92
+        ],
+        "training_design_support": 2,
+        "bricks": 66,
+        "contacts": 148,
+        "distinct_parts": 31,
+        "type_names": [
+          "11477",
+          "3024"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 22,
+        "kind": "novel",
+        "row": 6637,
+        "target": [
+          7,
+          8
+        ],
+        "types": [
+          4000,
+          9020
+        ],
+        "slots": [
+          63
+        ],
+        "training_design_support": 0,
+        "bricks": 65,
+        "contacts": 163,
+        "distinct_parts": 18,
+        "type_names": [
+          "3037",
+          "54200"
+        ],
+        "covered": [
+          63
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 125,
+            "nodes": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "slots": [
+              63,
+              71,
+              22
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            11,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 6637,
+        "target": [
+          24,
+          49
+        ],
+        "types": [
+          4898,
+          7396
+        ],
+        "slots": [
+          72
+        ],
+        "training_design_support": 1,
+        "bricks": 65,
+        "contacts": 163,
+        "distinct_parts": 18,
+        "type_names": [
+          "3070b",
+          "41539"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            138,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 29398,
+        "target": [
+          4,
+          6
+        ],
+        "types": [
+          2098,
+          2886
+        ],
+        "slots": [
+          4
+        ],
+        "training_design_support": 0,
+        "bricks": 74,
+        "contacts": 169,
+        "distinct_parts": 25,
+        "type_names": [
+          "2445",
+          "2921"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            57,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 20,
+        "kind": "familiar",
+        "row": 29398,
+        "target": [
+          9,
+          10
+        ],
+        "types": [
+          3190,
+          7293
+        ],
+        "slots": [
+          12
+        ],
+        "training_design_support": 2,
+        "bricks": 74,
+        "contacts": 169,
+        "distinct_parts": 25,
+        "type_names": [
+          "3005",
+          "4070"
+        ],
+        "covered": [
+          12
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "copy",
+            "rule": 0,
+            "nodes": [
+              9,
+              10
+            ],
+            "reference": [
+              8,
+              11
+            ],
+            "slots": [
+              12
+            ]
+          }
+        ],
+        "core_hit": false,
+        "ports": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 59,
+        "kind": "novel",
+        "row": 63099,
+        "target": [
+          32,
+          38
+        ],
+        "types": [
+          5178,
+          9480
+        ],
+        "slots": [
+          131,
+          149
+        ],
+        "training_design_support": 0,
+        "bricks": 79,
+        "contacts": 204,
+        "distinct_parts": 14,
+        "type_names": [
+          "32028",
+          "60594"
+        ],
+        "covered": [
+          131,
+          149
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 96,
+            "nodes": [
+              42,
+              38,
+              43,
+              32
+            ],
+            "slots": [
+              11,
+              100,
+              169,
+              153,
+              131,
+              149
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            5
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 77,
+        "kind": "familiar",
+        "row": 63099,
+        "target": [
+          24,
+          25
+        ],
+        "types": [
+          5178,
+          6450
+        ],
+        "slots": [
+          15,
+          32
+        ],
+        "training_design_support": 1,
+        "bricks": 79,
+        "contacts": 204,
+        "distinct_parts": 14,
+        "type_names": [
+          "32028",
+          "3710"
+        ],
+        "covered": [
+          15,
+          32
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 26,
+            "nodes": [
+              24,
+              22,
+              25
+            ],
+            "slots": [
+              7,
+              24,
+              32,
+              15
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            13,
+            1
+          ],
+          [
+            12,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 34966,
+        "target": [
+          23,
+          37
+        ],
+        "types": [
+          5901,
+          6580
+        ],
+        "slots": [
+          201
+        ],
+        "training_design_support": 0,
+        "bricks": 95,
+        "contacts": 282,
+        "distinct_parts": 13,
+        "type_names": [
+          "3622",
+          "3794a"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            5,
+            3
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 34966,
+        "target": [
+          61,
+          88
+        ],
+        "types": [
+          3317,
+          5933
+        ],
+        "slots": [
+          70
+        ],
+        "training_design_support": 1,
+        "bricks": 95,
+        "contacts": 282,
+        "distinct_parts": 13,
+        "type_names": [
+          "3008",
+          "3623"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            29,
+            2
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 15344,
+        "target": [
+          9,
+          40
+        ],
+        "types": [
+          3774,
+          3798
+        ],
+        "slots": [
+          111
+        ],
+        "training_design_support": 0,
+        "bricks": 85,
+        "contacts": 183,
+        "distinct_parts": 15,
+        "type_names": [
+          "3022",
+          "3024"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            6,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 15344,
+        "target": [
+          32,
+          51
+        ],
+        "types": [
+          3794,
+          5676
+        ],
+        "slots": [
+          65
+        ],
+        "training_design_support": 6,
+        "bricks": 85,
+        "contacts": 183,
+        "distinct_parts": 15,
+        "type_names": [
+          "3023b",
+          "3460"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            22,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 925,
+        "target": [
+          35,
+          36
+        ],
+        "types": [
+          2109,
+          8828
+        ],
+        "slots": [
+          99,
+          118
+        ],
+        "training_design_support": 0,
+        "bricks": 77,
+        "contacts": 155,
+        "distinct_parts": 35,
+        "type_names": [
+          "2450",
+          "50950"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            14,
+            1
+          ],
+          [
+            13,
+            3
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 925,
+        "target": [
+          55,
+          57
+        ],
+        "types": [
+          3757,
+          12171
+        ],
+        "slots": [
+          46,
+          74
+        ],
+        "training_design_support": 3,
+        "bricks": 77,
+        "contacts": 155,
+        "distinct_parts": 35,
+        "type_names": [
+          "3020",
+          "85984"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            12,
+            0
+          ],
+          [
+            11,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 2147,
+        "target": [
+          73,
+          74
+        ],
+        "types": [
+          3700,
+          3794
+        ],
+        "slots": [
+          99
+        ],
+        "training_design_support": 0,
+        "bricks": 77,
+        "contacts": 127,
+        "distinct_parts": 16,
+        "type_names": [
+          "30162",
+          "3023b"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            5,
+            4
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 31,
+        "kind": "familiar",
+        "row": 2147,
+        "target": [
+          48,
+          49
+        ],
+        "types": [
+          3794,
+          3798
+        ],
+        "slots": [
+          125
+        ],
+        "training_design_support": 15,
+        "bricks": 77,
+        "contacts": 127,
+        "distinct_parts": 16,
+        "type_names": [
+          "3023b",
+          "3024"
+        ],
+        "covered": [
+          125
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 146,
+            "nodes": [
+              48,
+              49,
+              50,
+              51
+            ],
+            "slots": [
+              125,
+              11,
+              30
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 57914,
+        "target": [
+          53,
+          54
+        ],
+        "types": [
+          200,
+          3936
+        ],
+        "slots": [
+          55,
+          173
+        ],
+        "training_design_support": 0,
+        "bricks": 70,
+        "contacts": 209,
+        "distinct_parts": 24,
+        "type_names": [
+          "11211",
+          "3036"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            8,
+            29
+          ],
+          [
+            9,
+            23
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "familiar",
+        "row": 57914,
+        "target": [
+          2,
+          9
+        ],
+        "types": [
+          3899,
+          4655
+        ],
+        "slots": [
+          51,
+          61
+        ],
+        "training_design_support": 1,
+        "bricks": 70,
+        "contacts": 209,
+        "distinct_parts": 24,
+        "type_names": [
+          "3032",
+          "3069b"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            57,
+            2
+          ],
+          [
+            56,
+            0
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 0,
+        "kind": "novel",
+        "row": 56039,
+        "target": [
+          22,
+          27
+        ],
+        "types": [
+          3762,
+          7303
+        ],
+        "slots": [
+          16
+        ],
+        "training_design_support": 0,
+        "bricks": 63,
+        "contacts": 136,
+        "distinct_parts": 22,
+        "type_names": [
+          "3021",
+          "4081b"
+        ],
+        "covered": [],
+        "full_coverage": false,
+        "calls": [],
+        "core_hit": false,
+        "ports": [
+          [
+            10,
+            1
+          ]
+        ]
+      },
+      {
+        "target_removal_bits": 9,
+        "kind": "familiar",
+        "row": 56039,
+        "target": [
+          24,
+          41
+        ],
+        "types": [
+          3794,
+          7111
+        ],
+        "slots": [
+          91
+        ],
+        "training_design_support": 1,
+        "bricks": 63,
+        "contacts": 136,
+        "distinct_parts": 22,
+        "type_names": [
+          "3023b",
+          "3938"
+        ],
+        "covered": [
+          91
+        ],
+        "full_coverage": true,
+        "calls": [
+          {
+            "method": "local",
+            "rule": 38,
+            "nodes": [
+              24,
+              41,
+              42
+            ],
+            "slots": [
+              91,
+              8
+            ]
+          }
+        ],
+        "core_hit": true,
+        "ports": [
+          [
+            7,
+            2
+          ]
+        ]
+      }
+    ]
+  }
+}

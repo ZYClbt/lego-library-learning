@@ -1,0 +1,73 @@
+{
+  "coverage": [
+    {
+      "cohort": "novel",
+      "target": "novel",
+      "n": 14,
+      "hits": 3,
+      "full": 3,
+      "core_hits": 1,
+      "unique_pairs": 14,
+      "hit_rate": 0.21428571428571427,
+      "interval": [
+        0.07571386712693184,
+        0.47589230586600295
+      ],
+      "removal_bits": 127
+    },
+    {
+      "cohort": "familiar",
+      "target": "familiar",
+      "n": 14,
+      "hits": 3,
+      "full": 3,
+      "core_hits": 2,
+      "unique_pairs": 14,
+      "hit_rate": 0.21428571428571427,
+      "interval": [
+        0.07571386712693184,
+        0.47589230586600295
+      ],
+      "removal_bits": 215
+    },
+    {
+      "cohort": "within",
+      "target": "novel",
+      "n": 80,
+      "hits": 26,
+      "full": 26,
+      "core_hits": 19,
+      "unique_pairs": 77,
+      "hit_rate": 0.325,
+      "interval": [
+        0.23244161844358174,
+        0.43359472689385276
+      ],
+      "removal_bits": 1936
+    },
+    {
+      "cohort": "within",
+      "target": "familiar",
+      "n": 80,
+      "hits": 36,
+      "full": 36,
+      "core_hits": 27,
+      "unique_pairs": 77,
+      "hit_rate": 0.45,
+      "interval": [
+        0.34577689184711224,
+        0.5588049211064404
+      ],
+      "removal_bits": 1827
+    }
+  ],
+  "paired": {
+    "difference": -0.125,
+    "interval": [
+      -0.2625,
+      0.0125
+    ],
+    "discordant_novel": 11,
+    "discordant_familiar": 21
+  }
+}
