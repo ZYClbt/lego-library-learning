@@ -10,4 +10,9 @@
 #SBATCH --output=.cache/lego/benchmark/%x-%j.log
 set -eu
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2
-exec /mnt/nfs_project_a/yichao/conda_data/envs/zimage/bin/python -u experiments/proposer_comparison/infer.py
+case "${1:-free}" in
+    free) script=infer.py ;;
+    constrained) script=constrained.py ;;
+    *) exit 2 ;;
+esac
+exec /mnt/nfs_project_a/yichao/conda_data/envs/zimage/bin/python -u "experiments/proposer_comparison/$script"
