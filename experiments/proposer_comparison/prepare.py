@@ -1,4 +1,4 @@
-"""Freeze two training partitions, lossless panel prompts and four testing cohorts."""
+"""Freeze two training partitions, lossless panel prompts and the two original testing cohorts."""
 import hashlib
 import json
 import os
@@ -7,7 +7,6 @@ from language import HERE, prompt
 
 sys.path.insert(0, os.path.join(HERE, '../server_baselines'))
 from cohorts import split_rows, graphs
-from component_subset import arrays, get_graph
 from streams import STEMS, w
 
 CACHE = '.cache/lego/benchmark/panels'
@@ -42,37 +41,20 @@ def main():
     panels = []
     for seed in (966, 967):
         order = sorted(training, key=lambda r: rank(seed, r))
-        for start in range(0, len(order), 4):
-            rows = order[start:start+4]
-            key = f'{seed}-{start//4:02d}'
+        for start in range(0, len(order), 8):
+            rows = order[start:start+8]
+            key = f'{seed}-{start//8:02d}'
             question = prompt('\n'.join(records[r] for r in rows))
             with open(os.path.join(CACHE, key+'.txt'), 'w') as out:
                 out.write(question)
             panels.append(dict(key=key, rows=rows, sha256=hashlib.sha256(question.encode()).hexdigest()))
-    novel = json.load(open(os.path.join(HERE, '../novel_pairs/split.json')))
-    used = set(sum(splits.values(), []))
-    for arm in ('pairs', 'within'):
-        used.update(p[k]['row'] for p in novel[arm] for k in ('novel', 'familiar'))
-    full = arrays('sft')
-    def inventory(g):
-        return tuple(sorted(map(int, g['part_ids'])))
-    inventories = {inventory(get_graph(full, r)) for r in used}
-    holdout = []
-    for r in sorted(range(len(full['node_ptr'])-1), key=lambda r: rank(968,r)):
-        if r in used or not 60 <= full['node_ptr'][r+1]-full['node_ptr'][r] <= 120:
-            continue
-        g = get_graph(full, r)
-        kinds = g['edge_kind']
-        inv = inventory(g)
-        if not len(kinds) or 5*(kinds<=1).sum() < 4*len(kinds) or inv in inventories:
-            continue
-        holdout.append(r)
-        inventories.add(inv)
-        if len(holdout)==320:
-            break
-    assert len(training)==80 and len(holdout)==320
-    cohorts = {f'new{i//80+1}':holdout[i:i+80] for i in range(0,320,80)}
-    cohorts.update({k:splits[k] for k in ('historical','fresh')})
+    cohorts = {k:splits[k] for k in ('historical','fresh')}
+    assert len(training)==80 and len(panels)==20
+    assert all(len(p['rows'])==8 for p in panels)
+    for seed in (966,967):
+        assert sorted(r for p in panels if p['key'].startswith(str(seed)) for r in p['rows'])==sorted(training)
+    assert all(len(rows)==80 for rows in cohorts.values())
+    assert len(set(training)|set(cohorts['historical'])|set(cohorts['fresh']))==240
     write_json(os.path.join(HERE,'design.json'),dict(panels=panels, cohorts=cohorts))
 
 

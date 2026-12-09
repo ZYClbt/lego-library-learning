@@ -1,6 +1,6 @@
 # Matched 27B proposal comparison
 
-Qwen3.6-27B, Gemma 3 27B IT and coverage-based program search receive 80 identical complete training graphs in two fixed partitions. Their frozen libraries are tested on 320 further designs and two previous cohorts of 80 designs each. The main outcome is additional net storage saved by construction rules over the existing codec. See the [protocol](protocol.md) and [panel and test row manifest](design.json).
+Qwen3.6-27B, Gemma 3 27B IT and coverage-based program search receive 80 identical complete training graphs in two fixed shuffled partitions, eight designs per prompt. Their frozen libraries are tested on the original two cohorts of 80 designs each. The main outcome is additional net storage saved by construction rules over the existing codec. See the [protocol](protocol.md) and [panel and test row manifest](design.json).
 
 From the repository root, after the data and baseline setup in the project README:
 

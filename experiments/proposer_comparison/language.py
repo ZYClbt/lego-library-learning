@@ -11,7 +11,7 @@ RULES = {f'COPY/{shape}/{minimum}': (shape, minimum) for shape, minimum in itert
 RULES.update({f'RUN/{a}/{b}/{m}': (a, b, m) for a,b,m in itertools.product((1,2,4), (-4,-2,-1,1,2,4), (2,3,4))})
 
 def prompt(records: str) -> str:
-    return """You are proposing reusable executable LEGO construction rules. Study all four complete training graphs below.
+    return """You are proposing reusable executable LEGO construction rules. Study all eight complete training graphs below.
 You have up to TEN proposals. Choose rules likely to save storage on other designs. A useful library can combine
 multi-brick constructions and contact coding. Avoid redundant variants when a more general rule suffices.
 Return exactly one JSON array of up to ten distinct quoted rule strings, in priority order. No explanation.

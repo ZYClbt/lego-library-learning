@@ -129,13 +129,14 @@ def measure(names, data, plans, offers, dictionary, base, baseline):
     if not names:
         # The empty extension is exactly the already decoded baseline stream.
         return dict(total=baseline['total_bits'], net=0, verified=baseline['verified'], calls={},
-                    graph_support={}, supplement_bits=0, sha256=baseline['packed_sha256'],
+                    examples={}, graph_support={}, supplement_bits=0, sha256=baseline['packed_sha256'],
                     by_row={row:0 for row in data})
     specs=[definition(name) for name in names]
     program=prepare_program(specs)
     writer=w.Writer()
     header(writer,dictionary,*base,program)
     w.gamma(writer,len(data))
+    examples={}
     usage=Counter()
     support=Counter()
     by_row={}
@@ -143,6 +144,10 @@ def measure(names, data, plans, offers, dictionary, base, baseline):
         chosen=pack(g,dictionary,base,specs,plans[row],as_matches(names,offers[row]))
         usage.update(names[x.rule] for x in chosen)
         support.update({names[x.rule] for x in chosen})
+        for call in chosen:
+            rule=names[call.rule]
+            if rule not in examples:
+                examples[rule]=dict(row=row,source=call.source,target=call.target,slots=call.slots)
         before=len(writer.data)
         graph_body(writer,dictionary,base,specs,g,plans[row],chosen)
         by_row[row]=baseline['by_row'][str(row)]-(len(writer.data)-before)
@@ -159,16 +164,13 @@ def measure(names, data, plans, offers, dictionary, base, baseline):
     net=baseline['total_bits']-reader.pos
     assert sum(by_row.values())-supplement_bits==net
     return dict(total=reader.pos,net=net,verified=len(data),calls={r:usage[r] for r in names},
-                graph_support={r:support[r] for r in names}, supplement_bits=supplement_bits,
+                examples=examples,graph_support={r:support[r] for r in names}, supplement_bits=supplement_bits,
                 sha256=hashlib.sha256(payload).hexdigest(),by_row=by_row)
 
 
 def main(methods):
     from matched import measure as measure_core
-    from cohorts import graphs, split_rows
-    from component_subset import arrays, get_graph
-    sys.path.insert(0,os.path.join(HERE,'../novel_pairs'))
-    from evaluate_transfer import build_calls
+    from cohorts import split_rows
 
     manifest, digest = design()
     libraries = {m:read_json(os.path.join(HERE,m+'.json')) for m in methods}
@@ -176,28 +178,17 @@ def main(methods):
     union = sorted({r for lib in libraries.values() for r in lib['frozen']})
     train,_,rules,helpers = dataset('train')
     dictionary = fit_dictionary(train.values())
-    frozen = read_json('experiments/dsl_bits/frozen.json')
-    c.pool = list(map(c.nested,frozen['patterns']))
-    c.target_id = frozen['target_id']
-    records,_ = c.load_records(graphs('train'),split_rows()['train'],c.stems)
-    c.base = c.propose(records)
-    c.defs = [c.fields(r) for r in c.base]
-    assert all(c.defs[i]==rule for i,rule in rules.items())
     base = rules,helpers,upper_definitions()
-    full = arrays('sft')
+    assert manifest['cohorts']=={k:split_rows()[k] for k in ('historical','fresh')}
     historical = read_json('experiments/compression_controls/matched.json')
     output = {m:{} for m in methods}
     for cohort, ids in manifest['cohorts'].items():
-        if cohort in historical:
-            data,calls,_,_ = dataset(cohort)
-        else:
-            data,calls = build_calls([get_graph(full,row) for row in ids],ids,rules,helpers)
+        data,calls,_,_ = dataset(cohort)
         assert list(data)==ids
         roots = root_calls(data,calls,base[2])
         plans = {r:choose_calls(g,dictionary,*base,calls.get(r,()),roots[r]) for r,g in data.items()}
         baseline = measure_core(data,dictionary,*base,plans)
-        if cohort in historical:
-            assert baseline['packed_sha256']==historical[cohort]['learned']['packed_sha256']
+        assert baseline['packed_sha256']==historical[cohort]['learned']['packed_sha256']
         baseline['by_row'] = {str(r):v for r,v in baseline['by_row'].items()}
         offers = {r:offers_for(g,union) for r,g in data.items()}
         for method,lib in libraries.items():

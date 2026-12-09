@@ -48,7 +48,7 @@ def main(label):
         message=[dict(role='user',content=[dict(type='text',text=question)])]
         batch=tokenizer.apply_chat_template(message,add_generation_prompt=True,return_tensors='pt',
                                             return_dict=True,enable_thinking=False).to('cuda:0')
-        # (1, T) int64 - full, untruncated chat tokens for four ordered training designs.
+        # (1, T) int64 - full, untruncated chat tokens for eight ordered training designs.
         length=batch['input_ids'].shape[-1]
         print(label,panel['key'],length,flush=True)
         with torch.inference_mode():
