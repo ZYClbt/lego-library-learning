@@ -16,8 +16,8 @@ MODEL = '/mnt/ddn/shared/models/Gemma/gemma-3-12b-it'
 def main():
     torch.manual_seed(966)
     tokenizer = AutoTokenizer.from_pretrained(MODEL, local_files_only=True)
-    model = Gemma3ForConditionalGeneration.from_pretrained(MODEL, dtype=torch.bfloat16, device_map={'':'cuda:0'},
-                                                          local_files_only=True, attn_implementation='sdpa')
+    model = Gemma3ForConditionalGeneration.from_pretrained(MODEL, dtype=torch.bfloat16,
+                                                          local_files_only=True, attn_implementation='sdpa').to('cuda:0')
     model.eval()
     question = prompt()
     batch = tokenizer.apply_chat_template([{'role':'user','content':[{'type':'text','text':question}]}],
