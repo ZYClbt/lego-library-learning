@@ -10,11 +10,8 @@ SHAPES = {
 RULES = {f'COPY/{shape}/{minimum}': (shape, minimum) for shape, minimum in itertools.product(SHAPES, (1, 2, 4))}
 RULES.update({f'RUN/{a}/{b}/{m}': (a, b, m) for a,b,m in itertools.product((1,2,4), (-4,-2,-1,1,2,4), (2,3,4))})
 
-def prompt() -> str:
-    with open(os.path.join(HERE, '../whole_graph_pilot/prompt.txt')) as source:
-        instruction, records = source.read().split('\nGraph ', 1)
-    schema = instruction[instruction.index('Brick IDs are'):]
-    return """You are proposing reusable executable LEGO construction rules. Study all three complete training graphs below.
+def prompt(records: str) -> str:
+    return """You are proposing reusable executable LEGO construction rules. Study all four complete training graphs below.
 You have up to TEN proposals. Choose rules likely to save storage on other designs. A useful library can combine
 multi-brick constructions and contact coding. Avoid redundant variants when a more general rule suffices.
 Return exactly one JSON array of up to ten distinct quoted rule strings, in priority order. No explanation.
@@ -28,4 +25,5 @@ Sorted by source port, their ports step by a on the source (1, 2, or 4) and by b
 (-4, -2, -1, 1, 2, or 4). Yaw is constant, flip false, rotation zero. All links in both
 operations exclude pairs with any reverse-direction or non-stud contact. Uncovered records are stored.
 Your input uses attribute kind 0 for stud contacts. Pick only rules justified by these graphs.
-""" + schema + '\nGraph ' + records
+Brick IDs are zero-based positions in the brick list, shown as part/color. Each contact is sourceBrick.port>destinationBrick.port:attributeID. Both lists retain input order. Attribute tuples store kind, yaw, flip and rotation.
+""" + records

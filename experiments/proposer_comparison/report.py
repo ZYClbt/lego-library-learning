@@ -1,69 +1,84 @@
-"""Render the proposal lists and their held-out storage scores for presentation."""
+"""Report full-codec scores and graph-level paired uncertainty on the new test designs."""
 import json
 import os
 
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.colors import ListedColormap
 import numpy as np
 
-HERE=os.path.dirname(os.path.abspath(__file__))
+from freeze import design
+from language import HERE
 
-def read(path):
-    with open(path) as f:
+LABELS = {'qwen27':'Qwen3.6-27B','gemma27':'Gemma 3 27B IT','program_search':'Program search'}
+
+
+def read(name):
+    with open(os.path.join(HERE,name+'.json')) as f:
         return json.load(f)
 
+
+def pooled(scores, cohorts, family):
+    net = sum(scores[c][family]['net'] for c in cohorts)
+    bits = sum(scores[c]['baseline_bits'] for c in cohorts)
+    calls = sum(sum(scores[c][family]['calls'].values()) for c in cohorts)
+    return 100*net/bits,net,calls
+
+
 def main():
-    names=('constrained','program_search')
-    libraries=[read(os.path.join(HERE,n+'.json'))['frozen'] for n in names]
-    rules=sorted(set().union(*libraries))
-    metrics=read(os.path.join(HERE,'constrained_metrics.json'))
-    matched=read(os.path.join(HERE,'../compression_controls/matched.json'))
-    fig,(selected,performance)=plt.subplots(1,2,figsize=(13,7.3),gridspec_kw={'width_ratios':[.86,1.6]})
-    fig.subplots_adjust(left=.22,right=.97,top=.81,bottom=.16,wspace=.46)
-    fig.suptitle('Which rules did Gemma and program search select?',x=.035,y=.975,ha='left',fontsize=22,fontweight='bold')
-    fig.text(.035,.885,'Identical three training designs and 72-rule language. Gemma used grammar-constrained decoding. Each proposer could nominate ten rules.',fontsize=12)
-    # (R, 2) uint8 - rule nominated by the language model or the symbolic search.
-    flags=np.array([[r in lib for lib in libraries] for r in rules],dtype=np.uint8)
-    selected.imshow(flags,cmap=ListedColormap(['#eef1f2','#255467']),vmin=0,vmax=1,aspect='auto',interpolation='nearest')
-    shapes={'pair':'Brick pair','chain2':'Three-brick chain','chain3':'Four-brick chain',
-            'fork':'Two branches out','merge':'Two branches in','fork_chain':'Branch plus chain'}
-    def friendly(rule):
-        family,*params=rule.split('/')
-        if family=='COPY':
-            return f'{shapes[params[0]]} · ≥{params[1]} / link'
-        return f'Port steps ({int(params[0]):+d}, {int(params[1]):+d}) · ≥{params[2]}'
-    selected.set(xticks=[0,1],xticklabels=['Gemma','Search'],yticks=range(len(rules)),yticklabels=[friendly(r) for r in rules])
-    selected.xaxis.tick_top()
-    selected.tick_params(length=0,pad=5,labelsize=10)
-    for i,r in enumerate(rules):
-        for j,name in enumerate(names):
-            if flags[i,j]:
-                number=sum(metrics[s][name]['all']['calls'][r] for s in ('historical','fresh'))
-                selected.text(j,i,str(number),ha='center',va='center',color='white',fontsize=10,weight='bold')
-    positions=np.array([0,1,2,3.5,4.5,5.5])
-    cases=[(s,f) for s in ('historical','fresh') for f in ('all','COPY','RUN')]
-    values={}
-    for j,name in enumerate(names):
-        values[name]=[100*metrics[s][name][f]['net']/matched[s]['learned']['total_bits'] for s,f in cases]
-        bars=performance.barh(positions+(j-.5)*.34,values[name],height=.29,color=('#257a70','#a2592e')[j],
-                              label=('Gemma 3 12B','Program search')[j])
-        performance.bar_label(bars,fmt='%.2f',fontsize=9,padding=3)
-    all_values=sum(values.values(),[])
-    performance.set_xlim(min(0,min(all_values))-1.6,max(0,max(all_values))+1.4)
-    performance.set(yticks=positions,yticklabels=['Historical · all','Copies','Port runs','Fresh · all','Copies','Port runs'],
-                    xlabel='Net savings over the existing library (%)')
-    performance.axvline(0,color='#36444b',lw=.8)
-    performance.axhline(2.74,color='#c3cbd0',lw=.9)
-    performance.invert_yaxis()
-    performance.legend(frameon=False,loc='lower left',bbox_to_anchor=(0,1.005),ncol=2,fontsize=10)
-    for axis in (selected,performance):
-        axis.spines[['top','right','bottom','left']].set_visible(False)
-    fig.text(.035,.048,'Left: selected rules; numbers count actual calls across 160 holdout designs. Blank = unselected.  Right: each family pays its own decoder cost.',fontsize=10)
-    for extension in ('pdf','png'):
-        fig.savefig(os.path.join(HERE,'comparison.'+extension),dpi=180)
+    metrics={m:read(m+'_scores') for m in LABELS}
+    libraries={m:read(m)['frozen'] for m in LABELS}
+    manifest,digest=design()
+    for m in LABELS:
+        assert read(m)['design_sha256']==digest
+        for c,rows in manifest['cohorts'].items():
+            assert metrics[m][c]['baseline_sha256']==metrics['program_search'][c]['baseline_sha256']
+            assert all(metrics[m][c][f]['verified']==len(rows) for f in ('COPY','RUN','all'))
+    new=[c for c in manifest['cohorts'] if c.startswith('new')]
+    out=['# Frozen 27B proposer results','','Positive percentages mean additional net savings over the existing library. Each batch of 80 pays for its library and decoder. All 480 designs were decoded exactly for every method and rule condition.','',
+         '| Test set | Proposer | Construction only | Contact runs only | Combined | Construction calls¹ |',
+         '|---|---|---:|---:|---:|---:|']
+    for subset,groups in [('New (320)',new),('Historical (80)',['historical']),('Fresh (80)',['fresh'])]:
+        for m,label in LABELS.items():
+            v=[pooled(metrics[m],groups,f) for f in ('COPY','RUN','all')]
+            out.append(f'| {subset} | {label} | {v[0][0]:+.2f}% | {v[1][0]:+.2f}% | {v[2][0]:+.2f}% | {v[0][2]:,} |')
+    out.extend(['','¹ Calls in the construction-only stream. Each family is encoded and charged separately.','',
+                '## Construction-only differences across new designs','',
+                'Paired, stratified bootstrap of graph-body savings with 10,000 draws (seed 969). Results are extra bits saved per design relative to program search. The four observed library-cost differences are held fixed. Intervals reflect sampling of designs within batches, conditional on the frozen lists.',''])
+    rng=np.random.default_rng(969)
+    # (4, 10000, 80) int64 - bootstrap design indices within each fixed test cohort.
+    indices=rng.integers(0,80,(len(new),10000,80))
+    for m in ('qwen27','gemma27'):
+        bootstrap=np.zeros(10000)
+        for j,c in enumerate(new):
+            x,y=(metrics[k][c]['COPY'] for k in (m,'program_search'))
+            delta=np.array([x['by_row'][str(r)]-y['by_row'][str(r)] for r in manifest['cohorts'][c]])
+            bootstrap+=delta[indices[j]].sum(axis=1)-(x['supplement_bits']-y['supplement_bits'])
+        low,high=np.percentile(bootstrap/320,[2.5,97.5])
+        point=(pooled(metrics[m],new,'COPY')[1]-pooled(metrics['program_search'],new,'COPY')[1])/320
+        out.append(f'- {LABELS[m]} minus program search: {point:+.1f} bits/design (95% interval {low:+.1f} to {high:+.1f}).')
+    out+=['','![Nominated rules and net savings](comparison.png)','']
+    with open(os.path.join(HERE,'results.md'),'w') as f:
+        f.write('\n'.join(out))
+    rules=sorted(set().union(*libraries.values()))
+    fig,(left,right)=plt.subplots(1,2,figsize=(11,max(5.4,len(rules)*.28)),layout='constrained',gridspec_kw={'width_ratios':[1,1.4]})
+    # (rules, proposers) bool - membership in each frozen final library.
+    flags=np.array([[r in lib for lib in libraries.values()] for r in rules])
+    left.imshow(flags,aspect='auto',cmap=matplotlib.colors.ListedColormap(['#f2f4f6','#206068']),vmin=0,vmax=1)
+    left.set(xticks=range(3),xticklabels=['Qwen','Gemma','Search'],yticks=range(len(rules)),yticklabels=rules,title='Frozen nominations')
+    x=np.arange(3)
+    for i,(m,label) in enumerate(LABELS.items()):
+        values=[pooled(metrics[m],new,f)[0] for f in ('COPY','RUN','all')]
+        bars=right.bar(x+(i-1)*.27,values,.255,label=label,color=['#177d73','#5474a5','#b36032'][i])
+        right.bar_label(bars,fmt='%.1f',fontsize=8,padding=2)
+    right.axhline(0,color='#424752',linewidth=.8)
+    right.margins(y=.16)
+    right.set(xticks=x,xticklabels=['Constructions','Contact runs','Both'],ylabel='Net savings over existing codec (%)',title='320 new held-out designs')
+    right.legend(loc='upper center',bbox_to_anchor=(.5,-.07),ncol=2,frameon=False)
+    for fmt in ('png','pdf'):
+        fig.savefig(os.path.join(HERE,'comparison.'+fmt),dpi=170)
     plt.close(fig)
+
 
 if __name__=='__main__':
     main()

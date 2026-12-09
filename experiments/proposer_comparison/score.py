@@ -9,7 +9,8 @@ from collections import Counter
 
 import numpy as np
 
-from language import HERE, prompt
+from language import HERE
+from freeze import design, save
 from match import as_matches, definition, offers_for
 from evaluate import (BitCount, c, choose_calls, dataset, exact, fit_dictionary, graph_codec, header, read_json,
                       root_calls, upper_definitions, w)
@@ -162,39 +163,56 @@ def measure(names, data, plans, offers, dictionary, base, baseline):
                 sha256=hashlib.sha256(payload).hexdigest(),by_row=by_row)
 
 
-def main(model_file='language_model'):
-    models={name:read_json(os.path.join(HERE,name+'.json')) for name in (model_file,'program_search')}
-    assert all(m['prompt_sha256']==hashlib.sha256(prompt().encode()).hexdigest() for m in models.values())
-    union=sorted(set().union(*(m['frozen'] for m in models.values())))
-    dictionary=fit_dictionary(dataset('train')[0].values())
-    frozen=read_json('experiments/compression_controls/matched.json')
-    output={}
-    for split in ('historical','fresh'):
-        data,calls,rs,hs=dataset(split)
-        base=rs,hs,upper_definitions()
-        roots=root_calls(data,calls,base[2])
-        plans={row:choose_calls(g,dictionary,*base,calls.get(row,()),roots[row]) for row,g in data.items()}
-        baseline=frozen[split]['learned']
-        offers={}
-        for row,g in data.items():
-            counter=BitCount()
-            graph_codec(counter,dictionary,*base,g,*plans[row])
-            assert counter.size==baseline['by_row'][str(row)]
-            offers[row]=offers_for(g,union)
-        output[split]={}
-        for name,m in models.items():
-            output[split][name]={}
-            for family in ('all','COPY','RUN'):
-                names=[r for r in m['frozen'] if family=='all' or r.startswith(family+'/')]
-                metric=measure(names,data,plans,offers,dictionary,base,baseline)
-                output[split][name][family]=metric
-                print(split,name,family,metric['net'],flush=True)
-    with open(os.path.join(HERE,'metrics.json' if model_file=='language_model' else 'constrained_metrics.json'),'w') as f:
-        json.dump(output,f,indent=2)
-        f.write('\n')
+def main(methods):
+    from matched import measure as measure_core
+    from cohorts import graphs, split_rows
+    from component_subset import arrays, get_graph
+    sys.path.insert(0,os.path.join(HERE,'../novel_pairs'))
+    from evaluate_transfer import build_calls
+
+    manifest, digest = design()
+    libraries = {m:read_json(os.path.join(HERE,m+'.json')) for m in methods}
+    assert all(lib['design_sha256']==digest for lib in libraries.values())
+    union = sorted({r for lib in libraries.values() for r in lib['frozen']})
+    train,_,rules,helpers = dataset('train')
+    dictionary = fit_dictionary(train.values())
+    frozen = read_json('experiments/dsl_bits/frozen.json')
+    c.pool = list(map(c.nested,frozen['patterns']))
+    c.target_id = frozen['target_id']
+    records,_ = c.load_records(graphs('train'),split_rows()['train'],c.stems)
+    c.base = c.propose(records)
+    c.defs = [c.fields(r) for r in c.base]
+    assert all(c.defs[i]==rule for i,rule in rules.items())
+    base = rules,helpers,upper_definitions()
+    full = arrays('sft')
+    historical = read_json('experiments/compression_controls/matched.json')
+    output = {m:{} for m in methods}
+    for cohort, ids in manifest['cohorts'].items():
+        if cohort in historical:
+            data,calls,_,_ = dataset(cohort)
+        else:
+            data,calls = build_calls([get_graph(full,row) for row in ids],ids,rules,helpers)
+        assert list(data)==ids
+        roots = root_calls(data,calls,base[2])
+        plans = {r:choose_calls(g,dictionary,*base,calls.get(r,()),roots[r]) for r,g in data.items()}
+        baseline = measure_core(data,dictionary,*base,plans)
+        if cohort in historical:
+            assert baseline['packed_sha256']==historical[cohort]['learned']['packed_sha256']
+        baseline['by_row'] = {str(r):v for r,v in baseline['by_row'].items()}
+        offers = {r:offers_for(g,union) for r,g in data.items()}
+        for method,lib in libraries.items():
+            result = dict(baseline_bits=baseline['total_bits'],baseline_sha256=baseline['packed_sha256'])
+            for family in ('COPY','RUN','all'):
+                names = [r for r in lib['frozen'] if family=='all' or r.startswith(family+'/')]
+                result[family] = measure(names,data,plans,offers,dictionary,base,baseline)
+            output[method][cohort] = result
+            print(method,cohort,result['COPY']['net'],result['all']['net'],flush=True)
+    for method,result in output.items():
+        save(os.path.join(HERE,method+'_scores.json'),result)
+
 
 if __name__=='__main__':
     import argparse
-    parser=argparse.ArgumentParser()
-    parser.add_argument('--model-file',choices=('language_model','constrained'),default='language_model')
-    main(parser.parse_args().model_file)
+    p=argparse.ArgumentParser()
+    p.add_argument('methods',nargs='+',choices=('qwen27','gemma27','program_search'))
+    main(p.parse_args().methods)
