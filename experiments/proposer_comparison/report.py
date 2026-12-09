@@ -45,19 +45,19 @@ def main():
             out.append(f'| {subset} | {label} | {v[0][0]:+.2f}% | {v[1][0]:+.2f}% | {v[2][0]:+.2f}% | {v[0][2]:,} |')
     out.extend(['','¹ Calls in the construction-only stream. Each family is encoded and charged separately.','',
                 '## Construction-only differences across the original held-out designs','',
-                'Paired, stratified bootstrap of graph-body savings with 10,000 draws (seed 969). Results are extra bits saved per design relative to program search. The two observed library-cost differences are held fixed. Intervals reflect sampling of designs within batches, conditional on the frozen lists.',''])
+                'Paired, stratified bootstrap of graph-body savings with 10,000 draws (seed 969). Results are extra bits saved per design between each pair of methods. The two observed library-cost differences are held fixed. Intervals reflect sampling of designs within batches, conditional on the frozen lists.',''])
     rng=np.random.default_rng(969)
     # (2, 10000, 80) int64 - bootstrap design indices within each fixed test cohort.
     indices=rng.integers(0,80,(len(cohorts),10000,80))
-    for m in ('qwen27','gemma27'):
+    for m,reference in [('qwen27','program_search'),('gemma27','program_search'),('gemma27','qwen27')]:
         bootstrap=np.zeros(10000)
         for j,c in enumerate(cohorts):
-            x,y=(metrics[k][c]['COPY'] for k in (m,'program_search'))
+            x,y=(metrics[k][c]['COPY'] for k in (m,reference))
             delta=np.array([x['by_row'][str(r)]-y['by_row'][str(r)] for r in manifest['cohorts'][c]])
             bootstrap+=delta[indices[j]].sum(axis=1)-(x['supplement_bits']-y['supplement_bits'])
         low,high=np.percentile(bootstrap/160,[2.5,97.5])
-        point=(pooled(metrics[m],cohorts,'COPY')[1]-pooled(metrics['program_search'],cohorts,'COPY')[1])/160
-        out.append(f'- {LABELS[m]} minus program search: {point:+.1f} bits/design (95% interval {low:+.1f} to {high:+.1f}).')
+        point=(pooled(metrics[m],cohorts,'COPY')[1]-pooled(metrics[reference],cohorts,'COPY')[1])/160
+        out.append(f'- {LABELS[m]} minus {LABELS[reference]}: {point:+.1f} bits/design (95% interval {low:+.1f} to {high:+.1f}).')
     out.extend(['','## Which rules were used?','',
                 'COPY reuses a matching assembly elsewhere in the same design. Pair, chain, fork and merge describe the directed connections among its bricks. The last number is the minimum number of contacts per link. RUN stores a progression of ports for two bricks using two step sizes and a minimum length. Both families can appear in the combined stream.','',
                 '| Proposer | Frozen COPY / RUN | COPY / RUN calls in combined streams | Rules used / selected | Designs with positive construction-body savings |',
@@ -117,7 +117,7 @@ def main():
     for i,(m,label) in enumerate(LABELS.items()):
         values=[pooled(metrics[m],cohorts,f)[0] for f in ('COPY','RUN','all')]
         bars=right.bar(x+(i-1)*.27,values,.255,label=label,color=['#177d73','#5474a5','#b36032'][i])
-        right.bar_label(bars,fmt='%.1f',fontsize=8,padding=2)
+        right.bar_label(bars,fmt='%.2f',fontsize=8,padding=2)
     right.axhline(0,color='#424752',linewidth=.8)
     right.margins(y=.16)
     right.set(xticks=x,xticklabels=['Constructions','Contact runs','Both'],ylabel='Net savings over existing codec (%)',title='160 held-out designs')

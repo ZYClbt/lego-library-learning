@@ -31,6 +31,10 @@ def main(label):
                     transformers=transformers.__version__,attention='sdpa',dtype='bfloat16',sampling=False,
                     thinking=False if label=='qwen27' else None,max_new_tokens=256,seed=966,
                     gpu=torch.cuda.get_device_name(),decoding='grammar-constrained greedy, 0 to 10 unique rules')
+    generation_options = {}
+    if label == "gemma27":
+        generation_options["prefill_chunk_size"] = 2048
+        settings.update(generation_options)
     key = hashlib.sha256(json.dumps([digest,settings],sort_keys=True).encode()).hexdigest()[:16]
     torch.manual_seed(966)
     tokenizer = AutoTokenizer.from_pretrained(directory,local_files_only=True)
@@ -54,7 +58,8 @@ def main(label):
         with torch.inference_mode():
             generated=model.generate(**batch,do_sample=False,max_new_tokens=256,use_cache=True,
                                      eos_token_id=tokenizer.eos_token_id,pad_token_id=tokenizer.eos_token_id,
-                                     prefix_allowed_tokens_fn=Menu(tokenizer,length,tokenizer.eos_token_id))
+                                     prefix_allowed_tokens_fn=Menu(tokenizer,length,tokenizer.eos_token_id),
+                                     **generation_options)
         raw=tokenizer.decode(generated[0,length:],skip_special_tokens=True)
         item=dict(**panel,rules=json.loads(raw),raw=raw,input_tokens=length,output_tokens=generated.shape[-1]-length,
                   job=os.environ['SLURM_JOB_ID'])

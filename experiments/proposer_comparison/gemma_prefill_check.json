@@ -1,0 +1,68 @@
+{
+  "966-00": {
+    "prompt_sha256": "7e9bfb4589060d72932444a81a690cb02985e5cb3ac64388dc6fc4606f742727",
+    "single_prefill": {
+      "job": "454799",
+      "rules": [
+        "COPY/chain3/1",
+        "RUN/2/4/2",
+        "COPY/chain2/1",
+        "RUN/2/1/2",
+        "COPY/chain2/4",
+        "RUN/4/2/2",
+        "COPY/chain3/4",
+        "RUN/4/1/2",
+        "COPY/fork/4",
+        "RUN/2/2/2"
+      ]
+    },
+    "chunked_prefill": {
+      "job": "454801",
+      "rules": [
+        "COPY/chain3/1",
+        "RUN/2/4/2",
+        "COPY/chain2/1",
+        "RUN/2/1/2",
+        "COPY/chain2/4",
+        "RUN/4/2/2",
+        "COPY/fork/4",
+        "RUN/4/1/2",
+        "COPY/chain2/2",
+        "RUN/2/2/2"
+      ]
+    }
+  },
+  "966-01": {
+    "prompt_sha256": "37d00c638b123f468176fa1928fbc8c5e3a84e8ae5b170b29bfce763c09136af",
+    "single_prefill": {
+      "job": "454799",
+      "rules": [
+        "COPY/chain3/1",
+        "RUN/2/4/2",
+        "COPY/chain2/1",
+        "RUN/2/1/2",
+        "COPY/fork/1",
+        "RUN/4/2/4",
+        "COPY/chain2/4",
+        "RUN/4/1/4",
+        "COPY/fork_chain/1",
+        "RUN/2/2/2"
+      ]
+    },
+    "chunked_prefill": {
+      "job": "454801",
+      "rules": [
+        "COPY/chain3/1",
+        "RUN/2/4/2",
+        "COPY/chain2/1",
+        "RUN/2/1/2",
+        "COPY/fork/1",
+        "RUN/4/2/4",
+        "COPY/chain2/4",
+        "RUN/4/1/4",
+        "COPY/fork_chain/1",
+        "RUN/2/2/2"
+      ]
+    }
+  }
+}
