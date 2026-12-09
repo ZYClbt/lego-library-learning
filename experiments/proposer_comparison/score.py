@@ -162,8 +162,8 @@ def measure(names, data, plans, offers, dictionary, base, baseline):
                 sha256=hashlib.sha256(payload).hexdigest(),by_row=by_row)
 
 
-def main():
-    models={name:read_json(os.path.join(HERE,name+'.json')) for name in ('language_model','program_search')}
+def main(model_file='language_model'):
+    models={name:read_json(os.path.join(HERE,name+'.json')) for name in (model_file,'program_search')}
     assert all(m['prompt_sha256']==hashlib.sha256(prompt().encode()).hexdigest() for m in models.values())
     union=sorted(set().union(*(m['frozen'] for m in models.values())))
     dictionary=fit_dictionary(dataset('train')[0].values())
@@ -189,9 +189,12 @@ def main():
                 metric=measure(names,data,plans,offers,dictionary,base,baseline)
                 output[split][name][family]=metric
                 print(split,name,family,metric['net'],flush=True)
-    with open(os.path.join(HERE,'metrics.json'),'w') as f:
+    with open(os.path.join(HERE,'metrics.json' if model_file=='language_model' else 'constrained_metrics.json'),'w') as f:
         json.dump(output,f,indent=2)
         f.write('\n')
 
 if __name__=='__main__':
-    main()
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--model-file',choices=('language_model','constrained'),default='language_model')
+    main(parser.parse_args().model_file)
