@@ -58,6 +58,52 @@ def main():
         low,high=np.percentile(bootstrap/160,[2.5,97.5])
         point=(pooled(metrics[m],cohorts,'COPY')[1]-pooled(metrics['program_search'],cohorts,'COPY')[1])/160
         out.append(f'- {LABELS[m]} minus program search: {point:+.1f} bits/design (95% interval {low:+.1f} to {high:+.1f}).')
+    out.extend(['','## Which rules were used?','',
+                'COPY reuses a matching assembly elsewhere in the same design. Pair, chain, fork and merge describe the directed connections among its bricks. The last number is the minimum number of contacts per link. RUN stores a progression of ports for two bricks using two step sizes and a minimum length. Both families can appear in the combined stream.','',
+                '| Proposer | Frozen COPY / RUN | COPY / RUN calls in combined streams | Rules used / selected | Designs with positive construction-body savings |',
+                '|---|---:|---:|---:|---:|'])
+    for m,label in LABELS.items():
+        chosen=libraries[m]
+        ncopy=sum(r.startswith('COPY/') for r in chosen)
+        usage={r:sum(metrics[m][c]['all']['calls'][r] for c in cohorts) for r in chosen}
+        copies=sum(n for r,n in usage.items() if r.startswith('COPY/'))
+        positive=sum(v>0 for c in cohorts for v in metrics[m][c]['COPY']['by_row'].values())
+        out.append(f'| {label} | {ncopy} / {len(chosen)-ncopy} | {copies:,} / {sum(usage.values())-copies:,} | {sum(n>0 for n in usage.values())} / {len(chosen)} | {positive} / 160 |')
+    out.extend(['','### Sensitivity to training group composition','',
+                'There are ten panels in each shuffled pass. Each training design appears once per pass. Counts below describe repeated selections, conditional on the two partitions.','',
+                '| Proposer | Unique nominations across 20 panels | Mean nominations per panel | Most frequent nomination (panels) | Calls copying 3+ bricks in construction-only streams |',
+                '|---|---:|---:|---|---:|'])
+    for m,label in LABELS.items():
+        lib=read(m)
+        votes=lib['panel_votes']
+        top=max(votes,key=votes.get) if votes else None
+        top_text=f"`{top}` ({votes[top]}/20)" if top else 'none'
+        selections=sum(votes.values())
+        larger=sum(n for c in cohorts for r,n in metrics[m][c]['COPY']['calls'].items()
+                   if not r.startswith('COPY/pair/'))
+        out.append(f'| {label} | {len(votes)} | {selections/20:.1f} | {top_text} | {larger:,} |')
+    out.extend(['','### Examples from decoded holdout streams',''])
+    for m,label in LABELS.items():
+        for family in ('COPY','RUN'):
+            usage={r:sum(metrics[m][c][family]['calls'].get(r,0) for c in cohorts)
+                   for r in libraries[m] if r.startswith(family+'/')}
+            if not any(usage.values()):
+                out.append(f'- {label}, {family}: no calls.')
+                continue
+            rule=max(usage,key=usage.get)
+            ex=next(metrics[m][c][family]['examples'][rule] for c in cohorts if rule in metrics[m][c][family]['examples'])
+            slots=sum(map(len,ex['slots']))
+            description=(f"copied bricks {ex['source']} onto brick positions {ex['target']}" if family=='COPY'
+                         else f"encoded the contact sequence between brick positions {ex['target']}")
+            out.append(f"- {label}, {family}: its most-called rule, `{rule}`, was used {usage[rule]:,} times. In held-out row {ex['row']} it {description}, accounting for {slots} contact records.")
+    out.extend(['','## Accounting for library cost','',
+                '| Proposer | Reference bits (160) | Construction gross bits saved | Construction extension cost (bits) | Construction net bits saved |',
+                '|---|---:|---:|---:|---:|'])
+    for m,label in LABELS.items():
+        reference=sum(metrics[m][c]['baseline_bits'] for c in cohorts)
+        net=pooled(metrics[m],cohorts,'COPY')[1]
+        cost=sum(metrics[m][c]['COPY']['supplement_bits'] for c in cohorts)
+        out.append(f'| {label} | {reference:,} | {net+cost:,} | {cost:,} | {net:,} |')
     out+=['','![Nominated rules and net savings](comparison.png)','']
     with open(os.path.join(HERE,'results.md'),'w') as f:
         f.write('\n'.join(out))
