@@ -8,7 +8,7 @@ Can a library of reusable LEGO parts shorten descriptions of unseen assemblies? 
 
 | Question | Implementation | Results |
 |---|---|---|
-| RQ1. Savings beyond ordinary coding | [Core training](experiments/rq1/train.py), [evaluation](experiments/rq1/evaluate.py), [baselines](experiments/rq1/baselines.py) | [Table 1](results/README.md#rq1-compression-beyond-ordinary-coding) |
+| RQ1. Savings beyond ordinary coding | [Core training](experiments/rq1/train.py), [evaluation](experiments/rq1/evaluate.py), [baseline training](baselines/README.md), [baseline scoring](experiments/rq1/baselines.py) | [Table 1](results/README.md#rq1-compression-beyond-ordinary-coding) |
 | RQ2. Transfer to unseen connections | [Paired transfer](experiments/rq2/transfer.py) | [Table 2](results/README.md#rq2-transfer-to-unseen-connections) |
 | RQ3. Local proposals | [Validation](experiments/rq3/proposals.py), [selection](experiments/rq3/selection.py), [comparison](experiments/rq3/compare.py) | [Table 3](results/README.md#rq3-local-proposals) |
 | Discussion. Rule reuse | [Reporting](experiments/report.py) | [Frequency counts](results/README.md#local-rule-reuse) |

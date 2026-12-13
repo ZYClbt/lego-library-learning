@@ -3,9 +3,12 @@ import ast
 import collections
 from dataclasses import dataclass
 import json
+import os
+from pathlib import Path
 import struct
 import hashlib
 import numpy as np
+from baselines.common import KINDS
 from src.wire import exact
 from src.ordinary import dictionary_header, grouped_contacts
 from src.codec import graph_codec
@@ -15,8 +18,7 @@ from src.data import INPUTS, OUT, STEMS, save, study_graphs
 from src.ordinary import BitCount, fit_dictionary
 from src.codec import measure
 
-KINDS = ("stud", "hole", "hinge", "fixed", "ball", "axle")
-LIBRARIES = INPUTS / "baselines"
+LIBRARIES = Path(os.environ.get("LEGO_BASELINES", INPUTS / "baselines"))
 
 
 def raw_part(stream, node=(0, 0)) -> tuple:
