@@ -34,36 +34,53 @@ python -m experiments.report
 Use the [BrickNet SFT graph archive](https://github.com/kulits/BrickNet/blob/master/DATA.md) with authorized access. Place `sft.npz.xz` under `data/bricknet/`. The course tarball can be unpacked with the command below. The pinned BrickNet checkout provides the part catalogue and connector geometry.
 
 ```bash
-mkdir -p data/bricknet .cache/upstream logs
+mkdir -p data/bricknet .cache/upstream
 tar -xf ../bricknet-sft-data.tar -C data/bricknet --strip-components=1 bricknet-sft-data/sft.npz.xz
 git clone https://github.com/kulits/BrickNet.git .cache/upstream/bricknet
 git -C .cache/upstream/bricknet checkout 23ddd7b1b8759d4c0b20b2a920beef4f8129f82d
 python -m experiments.audit_data
 ```
 
-## Reproduce on Slurm
+## Reproduce on a CPU
 
-Activate the Python environment and make sure a C++17 compiler is available. The default job uses one CPU, no GPU and no external service. It trains the mixed library, scores all three core libraries and the frozen baselines, evaluates transfer, refits all local libraries from saved proposals and runs the checks. The two ablations use the supplied frozen libraries by default.
+Use Bash and a C++17 compiler (`g++`) with the Python environment and data above.
+From the repository root, run:
 
 ```bash
-mkdir -p logs
-squeue --me
-sbatch jobs/reproduce.sbatch
+bash scripts/reproduce.sh
 ```
 
-To refit a specific ablation, submit `sbatch jobs/train.sbatch fixed` or `sbatch jobs/train.sbatch parameterized` before the reproduction job. Wait for training to finish before evaluation. Use the partition configured for your cluster.
+The script checks the data, trains the mixed library and reuses the two supplied
+ablation libraries. It evaluates all three libraries, rescores the frozen
+baselines, checks transfer, and refits the three local libraries from the
+training graphs and saved proposals. It then rebuilds the report and runs
+the tests. The scripts run sequentially on CPU and make no API calls.
+
+Outputs default to `results/`. To keep the submitted results intact and check
+a fresh run against them, choose an empty output directory:
+
+```bash
+mkdir -p .cache
+out=$(mktemp -d "$PWD/.cache/replay.XXXXXXXX")
+LEGO_RESULTS="$out" bash scripts/reproduce.sh
+diff -qr results "$out"
+```
+
+The full run copies the two frozen ablation libraries into the output directory
+if absent. No output from `diff` means all files match byte for byte.
 
 ## Run individual stages
 
-The same CPU commands work in an allocated shell. Evaluation writes to `results/`. Training replaces only the selected library. The comparison uses the submitted proposals by default.
+Run the following from the repository root. Each training command replaces
+only the named library. The fixed and parameterized training steps are optional.
 
 ```bash
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-export LEGO_SELECTOR="$PWD/.cache/selector"
-g++ -std=c++17 -O3 experiments/rq1/selector.cpp -o "$LEGO_SELECTOR"
-python -m experiments.rq1.train mixed
-bash jobs/evaluate.sbatch
-bash jobs/compare.sbatch
+python -m experiments.audit_data
+bash scripts/train.sh mixed          # RQ1 core library
+bash scripts/train.sh fixed          # optional ablation
+bash scripts/train.sh parameterized  # optional ablation
+bash scripts/evaluate.sh             # RQ1 scoring and RQ2 transfer
+bash scripts/compare.sh              # RQ3, using saved proposals
 python -m experiments.report
 python -m unittest discover -s tests -v
 ```
