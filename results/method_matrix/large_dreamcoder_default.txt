@@ -1,5 +1,0 @@
-Typed 80 complete programs with 2182 primitives
-Inducing a grammar from 80 frontiers
-Starting score -360427.892392272
-DreamCoder induction exceeded 600 seconds
-exit 1 peak sampled RSS bytes 5736005632
